@@ -1,6 +1,7 @@
 {
-  "$description": "Design token contract (ADR 0008): primitives, semantic roles, component tokens. Every token has a white and a dark value in $extensions.modes; backgrounds name their foreground in $extensions.pair. Generated into each client by scripts/sync_contracts.py.",
+  "$description": "Design token contract (ADR 0008): primitives, semantic roles, component tokens. Every token has a white and a dark value in $extensions.modes; backgrounds name their foreground in $extensions.pair; a top-level group says in $extensions.kind whether it is the palette or a role (top-level tokens are roles, other groups are components). Generated into each client by scripts/sync_contracts.py.",
   "color": {
+    "$extensions": { "kind": "palette" },
     "red": {
       "300": { "$type": "color", "$extensions": { "modes": { "white": "#F08A82", "dark": "#F08A82" } } },
       "500": { "$type": "color", "$description": "Logo red.", "$extensions": { "modes": { "white": "#D63B32", "dark": "#D63B32" } } },
@@ -16,16 +17,25 @@
       "500": { "$type": "color", "$description": "Logo pitch green.", "$extensions": { "modes": { "white": "#5FA83A", "dark": "#5FA83A" } } },
       "700": { "$type": "color", "$extensions": { "modes": { "white": "#2E7D32", "dark": "#2E7D32" } } }
     },
+    "slate": {
+      "50": { "$type": "color", "$extensions": { "modes": { "white": "#F4F5F7", "dark": "#F4F5F7" } } },
+      "200": { "$type": "color", "$extensions": { "modes": { "white": "#D5D9E0", "dark": "#D5D9E0" } } },
+      "600": { "$type": "color", "$extensions": { "modes": { "white": "#4A5568", "dark": "#4A5568" } } },
+      "900": { "$type": "color", "$extensions": { "modes": { "white": "#1A202C", "dark": "#1A202C" } } }
+    },
     "neutral": {
       "0": { "$type": "color", "$extensions": { "modes": { "white": "#FFFFFF", "dark": "#FFFFFF" } } },
       "50": { "$type": "color", "$extensions": { "modes": { "white": "#F3F6F4", "dark": "#F3F6F4" } } },
       "100": { "$type": "color", "$extensions": { "modes": { "white": "#E8EDE9", "dark": "#E8EDE9" } } },
+      "200": { "$type": "color", "$extensions": { "modes": { "white": "#D3DAD5", "dark": "#D3DAD5" } } },
+      "700": { "$type": "color", "$extensions": { "modes": { "white": "#3A433D", "dark": "#3A433D" } } },
       "850": { "$type": "color", "$extensions": { "modes": { "white": "#1B211D", "dark": "#1B211D" } } },
       "900": { "$type": "color", "$extensions": { "modes": { "white": "#1B1F1C", "dark": "#1B1F1C" } } },
       "950": { "$type": "color", "$extensions": { "modes": { "white": "#121614", "dark": "#121614" } } }
     }
   },
   "space": {
+    "$extensions": { "kind": "palette" },
     "1": { "$type": "dimension", "$extensions": { "modes": { "white": "4px", "dark": "4px" } } },
     "2": { "$type": "dimension", "$extensions": { "modes": { "white": "8px", "dark": "8px" } } },
     "3": { "$type": "dimension", "$extensions": { "modes": { "white": "12px", "dark": "12px" } } },
@@ -34,17 +44,21 @@
     "6": { "$type": "dimension", "$extensions": { "modes": { "white": "32px", "dark": "32px" } } }
   },
   "radius": {
+    "$extensions": { "kind": "palette" },
     "sm": { "$type": "dimension", "$extensions": { "modes": { "white": "4px", "dark": "4px" } } },
     "md": { "$type": "dimension", "$extensions": { "modes": { "white": "8px", "dark": "8px" } } },
     "lg": { "$type": "dimension", "$extensions": { "modes": { "white": "16px", "dark": "16px" } } }
   },
   "icon": {
+    "$extensions": { "kind": "palette" },
     "size": {
       "md": { "$type": "dimension", "$extensions": { "modes": { "white": "20px", "dark": "20px" } } }
     }
   },
   "font": {
+    "$extensions": { "kind": "palette" },
     "family": {
+      "$extensions": { "bundled": ["Inter"] },
       "base": { "$type": "fontFamily", "$extensions": { "modes": { "white": "Inter", "dark": "Inter" } } }
     },
     "weight": {
@@ -64,15 +78,19 @@
   "on-surface-variant": { "$type": "color", "$extensions": { "modes": { "white": "{color.neutral.900}", "dark": "{color.neutral.100}" } } },
   "primary": { "$type": "color", "$extensions": { "modes": { "white": "{color.green.700}", "dark": "{color.green.300}" }, "pair": "on-primary" } },
   "on-primary": { "$type": "color", "$extensions": { "modes": { "white": "{color.neutral.0}", "dark": "{color.neutral.950}" } } },
+  "corner-radius": { "$type": "dimension", "$description": "Base corner of the web components (shadcn --radius, ADR 0010).", "$extensions": { "modes": { "white": "{radius.md}", "dark": "{radius.md}" } } },
+  "outline": { "$type": "color", "$description": "Borders and input outlines.", "$extensions": { "modes": { "white": "{color.neutral.200}", "dark": "{color.neutral.700}" } } },
   "error": { "$type": "color", "$extensions": { "modes": { "white": "{color.red.600}", "dark": "{color.red.300}" }, "pair": "on-error" } },
   "on-error": { "$type": "color", "$extensions": { "modes": { "white": "{color.neutral.0}", "dark": "{color.neutral.950}" } } },
   "team": {
+    "$extensions": { "kind": "role" },
     "red": { "$type": "color", "$extensions": { "modes": { "white": "{color.red.500}", "dark": "{color.red.300}" }, "pair": "team.on-red" } },
     "on-red": { "$type": "color", "$extensions": { "modes": { "white": "{color.neutral.0}", "dark": "{color.neutral.950}" } } },
     "blue": { "$type": "color", "$extensions": { "modes": { "white": "{color.blue.700}", "dark": "{color.blue.300}" }, "pair": "team.on-blue" } },
     "on-blue": { "$type": "color", "$extensions": { "modes": { "white": "{color.neutral.0}", "dark": "{color.neutral.950}" } } }
   },
   "radar": {
+    "$extensions": { "kind": "role" },
     "grid": { "$type": "color", "$extensions": { "modes": { "white": "{color.blue.500}", "dark": "{color.blue.500}" } } },
     "red": { "$type": "color", "$extensions": { "modes": { "white": "{color.red.500}", "dark": "{color.red.500}" } } },
     "blue": { "$type": "color", "$extensions": { "modes": { "white": "{color.blue.500}", "dark": "{color.blue.500}" } } }
@@ -84,6 +102,13 @@
     "padding": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.4}", "dark": "{space.4}" } } },
     "font": { "$type": "fontFamily", "$extensions": { "modes": { "white": "{font.family.base}", "dark": "{font.family.base}" } } },
     "size": { "$type": "dimension", "$extensions": { "modes": { "white": "{font.size.body}", "dark": "{font.size.body}" } } }
+  },
+  "home": {
+    "background-image": { "$type": "image", "$description": "Decoration slot behind the home screen (ADR 0008 section 3): empty in white and dark, set by a seasonal theme.", "$extensions": { "modes": { "white": null, "dark": null }, "variant": "XL" } },
+    "background-scrim": { "$type": "color", "$description": "Layer over the background image so the text can be read; drawn only over an image.", "$extensions": { "modes": { "white": "#FFFFFFCC", "dark": "#121614CC" }, "pair": "page.text", "over": "home.background-image" } }
+  },
+  "app": {
+    "favicon": { "$type": "image", "$description": "Web favicon (ADR 0008 section 6): empty in white and dark, so the build's favicon is shown.", "$extensions": { "modes": { "white": null, "dark": null }, "variant": "XS" } }
   },
   "nav": {
     "background": { "$type": "color", "$extensions": { "modes": { "white": "{surface-variant}", "dark": "{surface-variant}" }, "pair": "nav.item.label.color" } },
@@ -143,7 +168,69 @@
     "padding-inline": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.5}", "dark": "{space.5}" } } },
     "radius": { "$type": "dimension", "$extensions": { "modes": { "white": "{radius.md}", "dark": "{radius.md}" } } }
   },
+  "date-time-picker": {
+    "$description": "The DateTimePicker field and its picker (requirement 0018). Android and iOS draw them; the web draws the shadcn names, so the backoffice keeps its fixed theme.",
+    "field": {
+      "background": { "$type": "color", "$extensions": { "modes": { "white": "{surface}", "dark": "{surface}" }, "pair": "date-time-picker.field.text.color" } },
+      "border": { "$type": "color", "$extensions": { "modes": { "white": "{outline}", "dark": "{outline}" } } },
+      "text": {
+        "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface}", "dark": "{on-surface}" } } }
+      },
+      "placeholder": {
+        "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface-variant}", "dark": "{on-surface-variant}" } } }
+      },
+      "radius": { "$type": "dimension", "$extensions": { "modes": { "white": "{radius.md}", "dark": "{radius.md}" } } },
+      "padding": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.3}", "dark": "{space.3}" } } }
+    },
+    "label": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface}", "dark": "{on-surface}" } } }
+    },
+    "error": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{error}", "dark": "{error}" } } }
+    },
+    "selected": {
+      "background": { "$type": "color", "$extensions": { "modes": { "white": "{primary}", "dark": "{primary}" }, "pair": "date-time-picker.selected.text.color" } },
+      "text": {
+        "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-primary}", "dark": "{on-primary}" } } }
+      }
+    },
+    "gap": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.2}", "dark": "{space.2}" } } }
+  },
+  "language-picker": {
+    "$description": "The language field of the web's Profile (requirement 0026): its label over the shared native select.",
+    "label": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface}", "dark": "{on-surface}" } } }
+    },
+    "gap": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.2}", "dark": "{space.2}" } } },
+    "padding-block": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.4}", "dark": "{space.4}" } } }
+  },
   "connection-gate": {
     "min-height": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.6}", "dark": "{space.6}" } } }
+  },
+  "backoffice": {
+    "background": { "$type": "color", "$description": "Fixed backoffice theme (ADR 0007, ADR 0010): shadcn roles, the same value in white and dark.", "$extensions": { "modes": { "white": "{color.slate.50}", "dark": "{color.slate.50}" }, "pair": "backoffice.foreground" } },
+    "foreground": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.900}", "dark": "{color.slate.900}" } } },
+    "card": { "$type": "color", "$extensions": { "modes": { "white": "{color.neutral.0}", "dark": "{color.neutral.0}" }, "pair": "backoffice.card-foreground" } },
+    "card-foreground": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.900}", "dark": "{color.slate.900}" } } },
+    "popover": { "$type": "color", "$extensions": { "modes": { "white": "{color.neutral.0}", "dark": "{color.neutral.0}" }, "pair": "backoffice.popover-foreground" } },
+    "popover-foreground": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.900}", "dark": "{color.slate.900}" } } },
+    "primary": { "$type": "color", "$extensions": { "modes": { "white": "{color.blue.700}", "dark": "{color.blue.700}" }, "pair": "backoffice.primary-foreground" } },
+    "primary-foreground": { "$type": "color", "$extensions": { "modes": { "white": "{color.neutral.0}", "dark": "{color.neutral.0}" } } },
+    "secondary": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.50}", "dark": "{color.slate.50}" }, "pair": "backoffice.secondary-foreground" } },
+    "secondary-foreground": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.900}", "dark": "{color.slate.900}" } } },
+    "muted": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.50}", "dark": "{color.slate.50}" }, "pair": "backoffice.muted-foreground" } },
+    "muted-foreground": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.600}", "dark": "{color.slate.600}" } } },
+    "accent": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.200}", "dark": "{color.slate.200}" }, "pair": "backoffice.accent-foreground" } },
+    "accent-foreground": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.900}", "dark": "{color.slate.900}" } } },
+    "destructive": { "$type": "color", "$extensions": { "modes": { "white": "{color.red.600}", "dark": "{color.red.600}" } } },
+    "border": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.200}", "dark": "{color.slate.200}" } } },
+    "input": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.600}", "dark": "{color.slate.600}" } } },
+    "ring": { "$type": "color", "$extensions": { "modes": { "white": "{color.blue.700}", "dark": "{color.blue.700}" } } },
+    "sidebar": { "$type": "color", "$extensions": { "modes": { "white": "{color.neutral.0}", "dark": "{color.neutral.0}" }, "pair": "backoffice.sidebar-foreground" } },
+    "sidebar-foreground": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.900}", "dark": "{color.slate.900}" } } },
+    "sidebar-accent": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.50}", "dark": "{color.slate.50}" }, "pair": "backoffice.sidebar-primary" } },
+    "sidebar-primary": { "$type": "color", "$extensions": { "modes": { "white": "{color.blue.700}", "dark": "{color.blue.700}" } } },
+    "radius": { "$type": "dimension", "$extensions": { "modes": { "white": "{radius.md}", "dark": "{radius.md}" } } },
+    "font": { "$type": "fontFamily", "$extensions": { "modes": { "white": "{font.family.base}", "dark": "{font.family.base}" } } }
   }
 }

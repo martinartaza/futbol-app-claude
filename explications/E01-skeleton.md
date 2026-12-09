@@ -577,7 +577,7 @@ En los dos la suite completa dio verde, sin regresiones.
 | 0007 F-9: el stub de UI tests de iOS llegaba a release | Refactor | `#if DEBUG`. |
 | 0007 F-10: el BFF mandaba versión 1 sin `BUILD_NUMBER` | Refactor | Falla si falta. |
 | 0007 F-11: "Actualizar" cerraba la app sin Play Store | Refactor | Cae a la web de Play. |
-| 0007 F-12 a F-15: caché de settings entre procesos, `Actor`, costo de consultas, navegación a Ingresar | Requerimiento | Preguntas abiertas de la E02 y la E04. |
+| 0007 F-12 a F-15: caché de settings entre procesos, `Actor`, costo de consultas, navegación a Ingresar | Requerimiento | Preguntas abiertas de la E02 y la E05. |
 | 0007 F-16: la campanita de iOS no se marcaba | Refactor | Barra `Navigation` arriba, como Android (encontrado probando a mano). |
 | 0009 F-1 a F-6: host fijo en un documento, fila "Releases", ADR 0004 sección 7, recarga del worker, lectura de `BACKEND_HOST` en el deploy, marcas de ngrok | Refactor | Documentos y `deploy.sh` corregidos. |
 
@@ -599,7 +599,7 @@ En los dos la suite completa dio verde, sin regresiones.
   (0005 AC-8) y la web en Vercel contra staging (0008 AC-6). El CI de los cuatro
   repositorios dio verde sobre `v0.1.9`.
 - E02 (backoffice): la caché de settings entre procesos y `Actor` en `app_config.set()`.
-- E04 (cuentas): el costo de las consultas y la navegación a Ingresar en Android e iOS.
+- E05 (cuentas): el costo de las consultas y la navegación a Ingresar en Android e iOS.
 - `docs/production-readiness.md`: publicación de builds y deploy del backend desde CI,
   backups, monitoreo.
 
@@ -607,4 +607,15 @@ En los dos la suite completa dio verde, sin regresiones.
 
 | Pieza | Hoy | Cambió en |
 |---|---|---|
-| Toda esta épica | Igual que en esta épica. | — |
+| Toda esta épica | Igual que en esta épica, salvo las filas de abajo. | — |
+| Componentes de la web (`src/ui/`, CSS modules) | Pasaron a `src/components/` con shadcn/ui y Tailwind 4; `src/ui/` y los `.module.css` (también `ConnectionGate.module.css`) ya no existen. | E02 (`v0.2.2`) |
+| Configuración (`app_config`) | La caché vence a los 30 segundos, los secrets de proveedores se guardan cifrados y cada cambio deja historial y un evento. | E02 (`v0.2.4`) |
+| Lint de la web (`tools/eslint-plugin-local.mjs`) | Suma la regla `no-literal-style` de iTuc. | E02 (`v0.2.2`) |
+| Sesión del request (`app/db/session.py`) | Es una `SerialAsyncSession`: sus operaciones de base van de a una, así que una consulta con varios campos raíz comparte la transacción sin fallar (bug B001). | E03 (`v0.3.9`) |
+| Consumidores del worker (`app/consumers.py`) | `build_consumers(settings)` arma los consumidores y `build_jobs` los jobs periódicos (`app/events/jobs.py`); ya no hay una lista fija `CONSUMERS`. | E03 (`v0.3.2`) |
+| `AppShell` en iOS | Vive en el target `Shell` (`Packages/Shell/AppShell.swift`), porque la capa `UI` no puede importar las features. | E03 (`v0.3.1`) |
+| Pantallas de la web | `SignInScreen` está en `src/features/accounts/` y `ConnectionError` en `src/features/health/`; `src/app/(shell)/sections.tsx` ya no existe y el marco es `src/components/AppShell.tsx`. | E03 (`v0.3.1`) |
+| Tema de las apps (`AppTheme`) | En los tres clientes dibuja la base del tema de temporada vigente y le aplica sus overrides; si no hay tema, sigue al dispositivo. | E03 (`v0.3.3`, `v0.3.5`) |
+| Textos de las pantallas | Ningún texto está fijo: cada uno es una clave de `texts/base.json` leída con el accesor generado (`Texts.kt`, `Texts.swift`, `texts.ts`), editable desde el backoffice; "Próximamente" es un texto rico con variables. Una regla de lint por cliente rechaza textos literales. | E04 (`v0.4.1`, `v0.4.2`) |
+| Idioma de la web (`src/app/layout.tsx`) | `lang` ya no es fijo: el idioma sale de la cookie `language` o de `Accept-Language`, comparado con los idiomas ofrecidos. | E04 (`v0.4.3`, `v0.4.7`) |
+| Tipografía Inter (`inter.ttf`, `Inter.ttf`) | Rearmada desde Inter 4.1 con Latin Extended-A; `sync_contracts.py` verifica que cubra los caracteres de los textos. | E04 (`v0.4.7`) |

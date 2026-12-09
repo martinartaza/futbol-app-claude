@@ -44,8 +44,14 @@ sequenceDiagram
 
 ## Screens
 
-Each screen or widget and its states: loading, empty, error, data, offline,
-"Próximamente".
+One screen sheet per screen (ADR 0012 section 5, skill `interface-design`):
+
+| Screen | Floorplan | Primary action | Parts and tabs | Saving model | States | Rule exceptions |
+|---|---|---|---|---|---|---|
+| ... | `FormScreen` | `Guardar` | One form | Explicit | Loading, error, no permission | None |
+
+Then, per screen, what each state says and shows (loading, empty, error, offline, no
+permission, "Próximamente").
 
 ## Data model
 

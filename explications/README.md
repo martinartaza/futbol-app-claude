@@ -53,9 +53,14 @@ Repite el código y cuesta tokens, así que depende de la tarea:
 
 ```mermaid
 flowchart LR
-    E01[E01 Esqueleto de los cuatro proyectos]
+    E01[E01 Esqueleto de los cuatro proyectos] --> E02[E02 Backoffice]
+    E02 --> E03[E03 Temas dinámicos]
+    E03 --> E04[E04 Textos configurables e idiomas]
 ```
 
 | Épica | Explicación | Versión | En una línea |
 |---|---|---|---|
 | E01 | [`E01-skeleton.md`](E01-skeleton.md) | `v0.1` | Backend, eventos, contratos compartidos, los tres clientes y staging, andando de punta a punta. |
+| E02 | [`E02-backoffice.md`](E02-backoffice.md) | `v0.2` | Backoffice con ruta secreta, operadores, configuración con secrets cifrados y la web en el stack de iTuc. |
+| E03 | [`E03-dynamic-themes.md`](E03-dynamic-themes.md) | `v0.3` | Catálogo de componentes, imágenes, temas de temporada editables con fondo y favicon, e íconos de la app por versión. |
+| E04 | [`E04-configurable-texts-and-languages.md`](E04-configurable-texts-and-languages.md) | `v0.4` | Cada texto de las apps como clave editable, idiomas creados desde el backoffice, vista del traductor y selector de idioma en las tres apps. |

@@ -1,0 +1,800 @@
+{
+  "keys": {
+    "coming-soon.body": {
+      "type": "rich",
+      "variables": {
+        "screen": "text",
+        "app.version": "text"
+      },
+      "where": "catalogue:ComingSoon",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Próximamente.",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " Estamos preparando "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "screen"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "; tenés la versión "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "app.version"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Coming soon.",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " We are getting "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "screen"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " ready; you have version "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "app.version"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "navigation.home": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:AppShell",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Inicio"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Home"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "navigation.groups": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:AppShell",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Grupos"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Groups"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "navigation.network": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:AppShell",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Contactos"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Contacts"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "navigation.feed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:AppShell",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Novedades"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "News"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "navigation.profile": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:AppShell",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Perfil"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Profile"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "navigation.notifications": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:AppShell",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Notificaciones"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Notifications"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "connection-error.message": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ConnectionError",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos conectar con el servidor"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not reach the server"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "connection-error.retry": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ConnectionError",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reintentar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Try again"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "update.message": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:UpdateScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Hay una versión nueva de la app"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A new version of the app is available"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "update.action": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:UpdateScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Actualizar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Update"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sign-in.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SignInScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ingresar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sign in"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "date-time-picker.title-date": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:DateTimePicker",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Elegí una fecha"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Choose a date"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "date-time-picker.title-time": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:DateTimePicker",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Elegí una hora"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Choose a time"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "date-time-picker.title-date-time": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:DateTimePicker",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Elegí fecha y hora"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Choose a date and time"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "date-time-picker.accept": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:DateTimePicker",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Elegir"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Choose"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "date-time-picker.cancel": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:DateTimePicker",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancelar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancel"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "date-time-picker.time": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:DateTimePicker",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Hora"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Time"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "language.label": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:LanguagePicker",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Idioma"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Language"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "language.name": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:LanguagePicker",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Español (Argentina)"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "English"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "language.system": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:LanguagePicker",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Idioma del sistema"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "System language"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

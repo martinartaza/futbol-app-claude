@@ -48,7 +48,7 @@ Files a module does not need are not created.
 | A business rule | `service.py` |
 | A SQL query | `repository.py` |
 | A call to a social login provider, push service, storage, real-time transport... | an adapter behind a port |
-| A value the backoffice can change | a declared setting of `app_config` (never a secret), never `get_settings()` directly |
+| A value the backoffice can change | a declared setting of `app_config` (provider secrets encrypted), never `get_settings()` directly |
 | A cron task | `modules/<m>/jobs.py` |
 
 ## Import rules
@@ -84,6 +84,9 @@ flowchart TD
      transaction per relay batch and one per delivery (the consumer's work, the
      processed mark and `done` together); a failed attempt is recorded in a second
      transaction after the rollback.
+   - Periodic jobs (`app/events/jobs.py`, run by `app/events/worker.py`, requirement
+     0016): one transaction per job run; a failing run is logged and tried again after
+     its interval.
 
 Rules 1 to 7 are import-linter contracts in `backend/pyproject.toml`
 (`[tool.importlinter]`), run by the Stop hook. A broken contract means the code is in the
@@ -130,9 +133,14 @@ lines, add two lines".
 
 ## Backoffice (ADR 0007)
 
-- The operator comes from the environment (`BACKOFFICE_PATH`, `BACKOFFICE_USER`,
-  `BACKOFFICE_PASSWORD`); it is not a user. Without a valid session every backoffice
-  route answers 404.
+- The super admin comes from the environment (`BACKOFFICE_PATH`, `BACKOFFICE_USER`,
+  `BACKOFFICE_PASSWORD`, `BACKOFFICE_SESSION_SECRET`); operators live in the database
+  (module `backoffice_auth`). Neither is a user. Without a valid session the admin
+  endpoint (`app/api/admin_router.py`) answers 404, except a lone `signIn`.
+- Every admin field names exactly one permission with
+  `extensions=[requires(Permission.X)]` (`app/core/backoffice_permissions.py`); sign-in and
+  the session query are the only public fields. A module's admin types are added to
+  `app/api/admin_schema.py`, and the admin schema is exported again.
 - `admin_api.py` resolvers call the same service functions as the client API, with
   `Actor.backoffice`. Never a repository or model directly.
 - Services take an `Actor` (user or backoffice). Permission checks let the backoffice
@@ -140,8 +148,10 @@ lines, add two lines".
   stays empty for the backoffice.
 - The admin schema is separate from the client schema, served at
   `/<BACKOFFICE_PATH>/graphql`, exported to `admin_schema.graphql` (generated).
-- Settings: declared in code (key, type, default, validation) in `app_config`;
-  secrets stay in the environment.
+- Settings: declared in code (key, type, default, validation) in `app_config`, cached
+  30 seconds per process; provider secrets are declared `secret` and stored encrypted
+  (`SETTINGS_ENCRYPTION_KEY`), write-only; infrastructure secrets stay in the
+  environment.
 
 ## Images (ADR 0009)
 
@@ -150,11 +160,14 @@ lines, add two lines".
   `STORAGE_BACKEND`).
 - Tables reference images with a foreign key `image_id` to `images`; they store keys,
   never URLs. URLs are built from `IMAGES_BASE_URL` when answering (`url(size:)`).
-- Uploads: `requestImageUpload(purpose)` returns a signed URL (HMAC with
+- Uploads: `requestImageUpload(contentType, byteSize)` returns a signed URL (HMAC with
   `IMAGES_SIGNING_KEY` on disk, presigned on S3), the client `PUT`s, then
-  `confirmImageUpload`. Image bytes never travel in GraphQL.
+  `confirmImageUpload`. Image bytes never travel in GraphQL. An image has no purpose:
+  a use is a foreign key in the using module, which lists and checks the images that
+  meet its requirements (width, height, transparency, format).
 - The worker processes `image.uploaded`: real type, HEIC, EXIF removed, orientation,
-  WebP variants, original deleted; `ready` or `rejected`. An image never changes.
+  a lossless master (never served) and the fixed WebP variants, original deleted;
+  `ready` or `rejected`. An image never changes.
 - Provider pictures from social login are copied into storage; their URLs never reach
   clients. Account deletion deletes the files.
 

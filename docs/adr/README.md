@@ -41,6 +41,10 @@ file keeps the number with a short "removed" note.
 | [0004](0004-native-clients-and-repositories.md) | Three native clients and one repository per project | accepted |
 | [0005](0005-social-login-and-sessions.md) | Social login behind a port, backend sessions with rotating refresh tokens | accepted |
 | [0006](0006-events-live-updates-and-push.md) | Events behind a port, live updates over WebSocket, push through FCM | accepted |
-| [0007](0007-backoffice.md) | Backoffice: an operator outside user accounts, acting through the services | accepted |
+| [0007](0007-backoffice.md) | Backoffice: operators outside user accounts, acting through the services | accepted |
 | [0008](0008-dynamic-themes.md) | Dynamic themes: white and dark in code, seasonal themes edited in the backoffice | accepted |
 | [0009](0009-images.md) | Images: an ObjectStorage port, server disk first, signed uploads and pre-generated variants | accepted |
+| [0010](0010-web-components-from-ituc.md) | Web components: the iTuc catalog on shadcn/ui, Base UI and Tailwind 4, fed by the design tokens | accepted |
+| [0011](0011-configurable-texts-and-languages.md) | Configurable texts and languages: one key contract, Spanish and English in code, more languages edited in the backoffice | accepted |
+| [0012](0012-screen-design-floorplans-and-interaction-rules.md) | Screen design: fixed floorplans and numbered interaction rules from professional standards, in the three clients | accepted |
+| [0013](0013-project-identity-from-the-environment.md) | Project identity from each project's .env, code under the fixed namespace app.base | proposed |

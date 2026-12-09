@@ -1,10 +1,11 @@
 ---
 id: E02
 title: Backoffice and app configuration
-status: defining
+status: done
+version: v0.2
 origin: Bootstrap session, 2026-11-03 (the Django admin of the previous app was how the developer tested the whole system)
-adrs: ["0002", "0006"]
-requirements: []
+adrs: ["0002", "0005", "0007", "0010"]
+requirements: ["0010", "0011", "0012", "0013", "0014"]
 depends_on: [E01]
 ---
 
@@ -12,47 +13,66 @@ depends_on: [E01]
 
 ## What is wanted
 
-A backoffice in the web client to see and operate the whole system: watch connections,
-invitations and votes, act on them, configure the app, and follow how events move.
+A backoffice in the web client to see and operate the whole system and to configure
+the app. This epic builds its base: access for a super admin and operators, the list
+component every later section uses, and the first settings (social login providers and
+minimum app versions).
 "En Django cada interacción que hacía en la red la podía ver en el admin, manejarla,
 simular comportamiento… fue la manera de probar todo el sistema."
 
 ## Why
 
 It is the developer's main tool to test and operate a social system with many crossed
-states.
+states, and the place where the app's credentials and settings are loaded without a
+deploy.
 
 ## What is already decided
 
-- Access as in iTuc: a secret path, a user and a password read from the backend's
-  `.env`; a full-access operator separate from user accounts, available before social
-  login exists.
+- Access as in iTuc: a secret path; a super admin whose user and password come from
+  the backend's `.env`; operators stored in the database with their own password and a
+  role. Neither is a user account, so the backoffice works before social login exists.
+- Roles: `super_admin` (everything) and `operator`. In this epic an operator can sign
+  in but holds no permission yet: its menu is empty. Later sections decide what
+  operators get.
 - Hardening: rate limit and temporary lockout on the backoffice sign-in, `HttpOnly`
   short-lived session cookie over HTTPS, the internal web route answers 404 when asked
   directly.
 - Every backoffice action goes through the owning module's service: history, outbox
   events, notifications and live updates happen exactly as for a user action. History
-  rows record the actor `backoffice` (no `changed_by_id`).
-- A settings store for values the backoffice can change (non-secret ones; secrets stay
-  in the environment).
-- Minimum app version per platform (ADR 0003 section 5).
-- A view of outbox events, consumer positions and dead letters (ADR 0006).
-- Its own design rules: a fixed theme (never the dynamic themes of E03) and its own
-  component catalog under the reuse guard.
+  rows record the actor `backoffice` and who acted (an operator's email or
+  `super-admin`).
+- Every backoffice list is a `DataList`; one list or one form per page or tab; adding
+  and editing in a dialog (ADR 0007 sections 9 and 10). The operators section is the
+  first `DataList`.
+- Settings store: settings cached 30 seconds per process; provider secrets encrypted
+  with a key from the environment, write-only in the backoffice.
+- Social login settings: one tab per provider, **GitHub and Google** first, each with
+  its credentials, an enabled switch and the callback URL to paste in the provider's
+  console, built from the host in use (never stored). The rest of the providers come
+  later.
+- Minimum app version per platform (ADR 0003 section 5), as a form.
+- A fixed backoffice theme (never the dynamic themes of E03). Its components are
+  copied from iTuc's admin on shadcn/ui (ADR 0010).
 - **Every later epic adds its backoffice section**, so the backoffice always covers the
   newest feature.
+- The event machinery views (outbox, consumers, dead letters) belong to E08.
+
+## Requirements (planned)
+
+| # | Requirement |
+|---|---|
+| 0010 | Backoffice access: super admin sign-in, sessions, roles and permissions, admin schema, web shell with the fixed theme |
+| 0011 | Web components from iTuc: the web moves to shadcn/ui, Base UI and Tailwind 4 (ADR 0010); the app's `ui` and the backoffice of 0010 rebuilt from the iTuc pieces |
+| 0012 | Operators: table, the first `DataList` with add, edit and remove in dialogs, operator sign-in, the `Actor` with who acted |
+| 0013 | Settings: login providers (GitHub, Google) with encrypted secrets and the callback URL, minimum versions, 30-second cache |
+| 0014 | Closing ticket |
 
 ## Open questions
 
-- The backoffice ADR (0007): API surface for admin operations, the web routing of the
-  secret path, the settings store shape.
-- Settings cache across processes: `app_config` caches per process and only the
-  writing process clears it, so a backoffice change reaches one API process (a TTL, or
-  a reload on an outbox event). From the E01 review (0007 F-12).
-- `app_config.set()` takes `ChangedBy`; it moves to the `Actor` of ADR 0007 when this
-  epic introduces it. From the E01 review (0007 F-13).
+- None at the moment.
 
 ## Impact on the architecture
 
-ADR 0007; module `app_config` (settings, minimum version); admin operations in each
-module; the `/admin` section of `web/`.
+ADR 0007, ADR 0010; module `backoffice_auth` (super admin, operators, roles, sessions); module
+`app_config` (settings, secrets, minimum version); `app/core/listing.py`; admin
+operations in each module; the backoffice routes and `src/backoffice/` of `web/`.

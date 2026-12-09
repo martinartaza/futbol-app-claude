@@ -9,7 +9,7 @@ tag `v0.1.7`.
   verde, sin regresiones.
 - **`architecture-reviewer`** una vez sobre todo el diff de la épica: 15 hallazgos. El
   usuario aprobó corregir F-1 a F-11 en este ticket; F-12 a F-15 quedaron como preguntas
-  abiertas de la E02 y la E04.
+  abiertas de la E02 y la E05.
 - **CI de iOS** (AC-9 del 0006): el primer `tests.yml` falló porque `macos-latest`
   (imagen `macos-26-arm64`) trae Xcode 26 y no tiene el simulador de iOS 27.2. Se pasó
   a la imagen `xcode-27` (preview de GitHub) eligiendo Xcode 27.2, el mismo build que en

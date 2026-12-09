@@ -25,7 +25,11 @@ day-to-day rulebook for the three clients; the rules are the same, the folders d
 6. **The backend only through Apollo with generated types**: operations live in the
    feature that uses them, with colocated fragments per component; types and the
    persisted-operations manifest are generated from the synced `schema.graphql`.
-   Hand-written copies of backend types are not allowed.
+   Hand-written copies of backend types are not allowed. One exception on the web: a
+   server component that must have the data before the first paint (the theme in force,
+   `src/core/theme/active-theme.ts`) reads it with `fetch` from the same generated
+   operation and types, with the client headers, since Apollo Client lives in the
+   browser.
 7. **State ownership**: business data is fetched (Apollo cache); local state only for
    the UI; device storage only through the `core` preferences module; tokens only
    through `core` secure storage (Android Keystore, iOS Keychain, web per the login
@@ -37,7 +41,35 @@ day-to-day rulebook for the three clients; the rules are the same, the folders d
 9. **Every request sends platform and `versionCode`**; `UPGRADE_REQUIRED` opens the
    update screen (ADR 0003 section 5).
 10. **Unfinished screens say "Próximamente"** instead of pretending.
-11. **Boundaries are checked by tools**, never by memory (see each platform).
+11. **Texts only through the text layer (ADR 0011)**: every text a person reads is a
+   key of `texts/base.json` read through its generated accessor, never a literal; the
+   app's language is the user's choice, else the device's matched to the active
+   languages, else `en`; overrides come from the `texts(language)` query, cached, and
+   unknown keys are ignored. Numbers and dates are formatted by the platform for the
+   app's language. The client sends the user's language at sign-in and when it changes.
+12. **Boundaries are checked by tools**, never by memory (see each platform).
+13. **Screens are designed by ADR 0012** (skill `interface-design`): each screen is one
+   of the five floorplan components (Android `ui/screen/`, iOS `UI/Screen/`, web
+   `src/components/screen/`) and has its screen sheet in the requirement.
+
+## Platform first (ADR 0012 section 7)
+
+The platform's own components and APIs before a library or a hand-written one; a custom
+control keeps role, focus and keyboard. The same concept on each client:
+
+| Concept | Web | Android (Compose) | iOS (SwiftUI) |
+|---|---|---|---|
+| Screen-to-screen transition with a shared element | View Transitions | `SharedTransitionLayout`, `sharedElement` | `matchedGeometryEffect`, `navigationTransition(.zoom)` |
+| Animate appearing and leaving | `@starting-style`, `transition-behavior` | `AnimatedVisibility` | `.transition()` |
+| Reduced motion | `prefers-reduced-motion` | the system animation scale | `accessibilityReduceMotion` |
+| Adapt to the space available | container queries | window size classes, `BoxWithConstraints` | `ViewThatFits`, size classes |
+| Native controls in our colour | `accent-color`, `color-scheme` | Material 3 `ColorScheme` from the tokens | `.tint` from the tokens |
+| Text that follows the system size | `rem` | `sp` | Dynamic Type |
+| Tabs inside a screen | Base UI `Tabs` | `PrimaryTabRow` | segmented `Picker` |
+| Add or edit a record | dialog | full-screen dialog or bottom sheet | `.sheet` |
+
+On the web, new product UI follows the skill `modern-web-guidance` and targets Baseline
+"Widely available" (newer features behind `@supports` or a feature check).
 
 ## Android (`android/`)
 
@@ -82,11 +114,12 @@ ios/Packages/             one local Swift package with one target per layer:
 ```text
 web/src/app/              Next.js App Router routes: thin, server components by default
 web/src/features/<feature>/   components, hooks, operations; index.ts is the public entry
-web/src/ui/               generic components, theme (generated CSS tokens)
+web/src/components/ui/    shadcn and iTuc primitives, shared by app and backoffice (ADR 0010)
+web/src/styles/           theme.css: shadcn names over our token roles
 web/src/core/             Apollo client, auth, preferences
 web/src/generated/        graphql-codegen types and tokens (generated)
 web/src/app/backoffice/   backoffice routes, reached only through the secret path rewrite
-web/src/backoffice/       backoffice screens per module and its own ui/ (fixed theme)
+web/src/backoffice/       backoffice screens per module and the iTuc admin pieces (data-list, shell)
 ```
 
 - Backoffice (ADR 0007): middleware rewrites `/<BACKOFFICE_PATH>/...` to

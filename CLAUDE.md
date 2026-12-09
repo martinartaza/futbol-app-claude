@@ -56,6 +56,7 @@ documents as fixed values. Local today: `local-fulbito` (web) and `api.local-ful
 | `ios/` | iOS app: Swift + SwiftUI + Apollo iOS. Own git repository. ADR 0004. |
 | `web/` | Web client: Next.js + TypeScript + Apollo Client, on Vercel. Own git repository. ADR 0004. |
 | `design-tokens/` | The one source of colours, fonts, radii, spacing; generated into each client by `scripts/sync_contracts.py`. |
+| `texts/` | The one source of text keys (type, variables, where edited, `es-AR` and `en` values); generated into each client and the backend by `scripts/sync_contracts.py`. ADR 0011. |
 | `requirements/` | Numbered requirement files: `pending` → `approved` → `done`. |
 | `bugs/` | Bug files `BNNN-slug.md`: `reported` → `reproduced` → `fixed` (or `requirement`). |
 | `docs/adr/` | Architecture decision records: `proposed` → `accepted` → `superseded`. |
@@ -104,15 +105,24 @@ documents as fixed values. Local today: `local-fulbito` (web) and `api.local-ful
   port with FCM (Android, and iOS through APNs). ADR 0006 (accepted); skill
   `backend-architecture`.
 - **Backoffice**: one operator from the backend `.env` (secret path, user, password),
-  not a user; separate admin GraphQL schema; actions through the same services with an
+  and operators in the database with roles, not users; separate admin GraphQL schema; actions through the same services with an
   `Actor`, so history and events happen as for users; declared settings in `app_config`
-  (no secrets); fixed theme; every feature adds its backoffice section. ADR 0007
+  (provider secrets encrypted, infrastructure secrets only in the environment); fixed theme; every feature adds its backoffice section. ADR 0007
   (accepted); skills `backend-architecture`, `new-module`, `app-architecture`.
 - **Dynamic themes**: one token tree by component (W3C format) in `design-tokens/`,
   white and dark bundled in the apps following the system setting, decoration slots
   empty in both, seasonal themes as overrides edited in the backoffice (contrast check,
   preview, testers first, dates) and applied at run time, unknown tokens ignored,
-  bundled fonts only. ADR 0008 (accepted); skill `theming`.
+  bundled fonts only; a seasonal theme's base is white or dark, edited in the catalogue; one
+  component catalogue per client (preview and screenshot tests); app icons chosen per
+  store release and bundled by `scripts/release.py`. ADR 0008 (accepted); skill `theming`.
+
+- **Web components from iTuc**: shadcn/ui on Base UI and Tailwind 4, as in iTuc;
+  every web component is first copied from iTuc (`components/ui/`,
+  `features/admin/components/`) with minimal change, then shadcn, then written;
+  Tailwind reads the design tokens, default palette removed, no arbitrary values; the
+  backoffice re-binds the shadcn names to its fixed tokens. ADR 0010 (accepted);
+  skills `reuse-components`, `theming`, `app-architecture`.
 
 - **Images**: an `images` module with an `ObjectStorage` port, the server disk first
   and an S3-compatible bucket by configuration later; tables store keys, never URLs;
@@ -120,13 +130,34 @@ documents as fixed values. Local today: `local-fulbito` (web) and `api.local-ful
   served by a static file server with immutable caching; provider pictures copied.
   ADR 0009 (accepted); skill `backend-architecture`.
 
+- **Configurable texts and languages**: one contract of text keys in `texts/` (plain
+  or rich, typed variables, where each is edited), `es-AR` and `en` bundled, more
+  Western Latin-script languages created in the backoffice with one fallback, overrides
+  in `app_config` applied at run time, rich text as a TipTap document drawn natively,
+  each text edited where it belongs (catalogue entry or feature section) plus a
+  translator view, gender-neutral copy. ADR 0011 (accepted);
+  skills `app-architecture`, `english-code`, `theming`.
+
+- **Screen design from professional standards**: five floorplans (`ListScreen`,
+  `DetailScreen`, `FormScreen`, `WizardScreen`, `OverviewScreen`) as components in the
+  three clients, actions placed per platform, numbered interaction rules with their
+  source (one part per screen or tab, one Guardar per form, one primary action, every
+  state designed, WCAG 2.2 AA), a screen sheet approved in each requirement, each
+  mistake found becomes a rule; platform components first; the web targets Baseline
+  "Widely available" and follows the vendored modern web guidance for new product UI;
+  iTuc stays the source of the backoffice and the shared primitives. ADR 0012
+  (accepted); skills `interface-design`, `modern-web-guidance`, `app-architecture`,
+  `reuse-components`.
+
 **Done for a UI ticket** = it works on Android, iOS and web, in white and in dark (six
 checks), with screenshot tests per theme. ADR 0008 section 7.
 
 ## Store identity (never change)
 
 The app keeps the identity of the existing Play Store listing, so no new app (and no new
-14-day closed test) is needed:
+14-day closed test with its testers) is needed. That is the only reason: the previous
+app has no users, nothing of it is kept for them, and the first release does not need
+its features.
 
 - `applicationId` / package name: `com.sebastianartaza.fulbito`;
 - the **upload key** (keystore in `secrets/`, git-ignored);
@@ -233,7 +264,8 @@ it.
 Skills: `new-requirement`, `implement-requirement`, `fix-bug`, `close-epic`, `new-adr`,
 `testing`,
 `comment-style`, `english-code`, `write-explication`, `backend-architecture`,
-`new-module`, `migrations`, `app-architecture`, `theming`, `reuse-components`.
+`new-module`, `migrations`, `app-architecture`, `theming`, `reuse-components`,
+`interface-design`, `modern-web-guidance`.
 
 Agents: `architecture-reviewer` (read-only review of an epic's whole diff, in its
 closing ticket).

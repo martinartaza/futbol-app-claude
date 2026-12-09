@@ -52,7 +52,8 @@ a fake for tests and contract tests for every adapter (ADR 0001 section 3).
 | Production and staging | Google; Apple when the iOS app is published |
 | Local | GitHub, plus the development login (section 6) |
 
-The enabled providers come from settings per environment. *Why*: adding or removing a
+The enabled providers and their credentials come from the settings store, edited in
+the backoffice; client secrets are stored encrypted (ADR 0007 section 5). *Why*: adding or removing a
 provider is one adapter and one setting, never a change in other modules.
 
 ### 2. One user, many identities

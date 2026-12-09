@@ -45,9 +45,21 @@
           "edit": "deny"
         },
         {
+          "glob": "app/src/main/java/com/sebastianartaza/fulbito/ui/text/generated/*",
+          "generator": "sync_contracts",
+          "how": "Change texts/base.json and run `python3 scripts/sync_contracts.py` from the workspace root (requirement 0024).",
+          "edit": "deny"
+        },
+        {
           "glob": "gradle/wrapper/*",
           "generator": "gradle wrapper",
           "how": "Change the Gradle version with `./gradlew wrapper --gradle-version <version>` from android/.",
+          "edit": "deny"
+        },
+        {
+          "glob": "release-icons/src/main/**",
+          "generator": "release",
+          "how": "Set the release's icons in the backoffice (Versiones) and run `python3 scripts/release.py <version>` from the workspace root (requirement 0022).",
           "edit": "deny"
         }
       ]
@@ -105,6 +117,17 @@
           "edit": "deny"
         },
         {
+          "glob": "Packages/UI/Text/Generated/*",
+          "generator": "sync_contracts",
+          "how": "Change texts/base.json and run `python3 scripts/sync_contracts.py` from the workspace root (requirement 0024).",
+          "edit": "deny"
+        },
+        {
+          "glob": "Packages/API/Generated/Schema/CustomScalars/*",
+          "generator": "apollo-ios-cli",
+          "how": "Apollo creates each custom scalar once as a typealias and never overwrites it: edit it by hand only to read a scalar the typealias cannot (requirement 0024, JSON)."
+        },
+        {
           "glob": "Packages/API/Generated/**",
           "generator": "apollo-ios-cli",
           "how": "Run `./apollo-ios-cli generate` from ios/Packages/ after changing an operation or the schema (install it once with `swift package --allow-writing-to-package-directory --allow-network-connections all apollo-cli-install`).",
@@ -120,6 +143,24 @@
           "glob": "LintRules/Package.resolved",
           "generator": "swift package",
           "how": "Change dependencies in LintRules/Package.swift and run `swift package resolve` from ios/LintRules/.",
+          "edit": "deny"
+        },
+        {
+          "glob": "App/ReleaseIcons.xcassets/**",
+          "generator": "release",
+          "how": "Set the release's icons in the backoffice (Versiones) and run `python3 scripts/release.py <version>` from the workspace root (requirement 0022).",
+          "edit": "deny"
+        },
+        {
+          "glob": "Config/ReleaseIcons.xcconfig",
+          "generator": "release",
+          "how": "Set the release's icons in the backoffice (Versiones) and run `python3 scripts/release.py <version>` from the workspace root (requirement 0022).",
+          "edit": "deny"
+        },
+        {
+          "glob": "App/Generated/ReleaseIcons.swift",
+          "generator": "release",
+          "how": "Set the release's icons in the backoffice (Versiones) and run `python3 scripts/release.py <version>` from the workspace root (requirement 0022).",
           "edit": "deny"
         }
       ]
@@ -161,9 +202,9 @@
       ],
       "reuse_guard": {
         "globs": [
-          "src/ui/**/*.tsx",
+          "src/components/**/*.tsx",
           "src/features/**/components/**/*.tsx",
-          "src/backoffice/ui/**/*.tsx"
+          "src/backoffice/**/*.tsx"
         ],
         "hint": "Reuse, extend with a prop or compose an existing component (skill reuse-components); keep the name it has in Android and iOS."
       },
@@ -172,6 +213,24 @@
           "glob": "src/generated/tokens.*",
           "generator": "sync_contracts",
           "how": "Change design-tokens/base.json and run `python3 scripts/sync_contracts.py` from the workspace root (requirement 0003).",
+          "edit": "deny"
+        },
+        {
+          "glob": "src/generated/texts.ts",
+          "generator": "sync_contracts",
+          "how": "Change texts/base.json and run `python3 scripts/sync_contracts.py` from the workspace root (requirement 0024).",
+          "edit": "deny"
+        },
+        {
+          "glob": "src/generated/tailwind-theme.css",
+          "generator": "sync_contracts",
+          "how": "Change design-tokens/base.json and run `python3 scripts/sync_contracts.py` from the workspace root (ADR 0010).",
+          "edit": "deny"
+        },
+        {
+          "glob": "src/generated/catalogue-docs.ts",
+          "generator": "sync_contracts",
+          "how": "Change the doc block above the component and run `python3 scripts/sync_contracts.py` from the workspace root (requirement 0015).",
           "edit": "deny"
         },
         {
@@ -184,6 +243,18 @@
           "glob": "src/generated/graphql/*",
           "generator": "graphql-codegen",
           "how": "Run `pnpm codegen` from web/ after changing an operation or the schema.",
+          "edit": "deny"
+        },
+        {
+          "glob": "src/generated/admin_schema.graphql",
+          "generator": "sync_contracts",
+          "how": "Export the backend admin schema, then run `python3 scripts/sync_contracts.py` from the workspace root (ADR 0007 section 3).",
+          "edit": "deny"
+        },
+        {
+          "glob": "src/generated/admin-graphql/*",
+          "generator": "graphql-codegen",
+          "how": "Run `pnpm codegen` from web/ after changing a backoffice operation or the admin schema.",
           "edit": "deny"
         },
         {
@@ -235,6 +306,24 @@
           "glob": "admin_schema.graphql",
           "generator": "strawberry export-schema",
           "how": "Export it with `uv run strawberry export-schema app.api.admin_schema:schema --output admin_schema.graphql` from backend/ (ADR 0007 section 3).",
+          "edit": "deny"
+        },
+        {
+          "glob": "app/modules/app_config/token_contract.json",
+          "generator": "sync_contracts",
+          "how": "Change design-tokens/base.json and run `python3 scripts/sync_contracts.py` from the workspace root (requirement 0019).",
+          "edit": "deny"
+        },
+        {
+          "glob": "app/modules/app_config/text_contract.json",
+          "generator": "sync_contracts",
+          "how": "Change texts/base.json and run `python3 scripts/sync_contracts.py` from the workspace root (requirement 0024).",
+          "edit": "deny"
+        },
+        {
+          "glob": "app/modules/app_config/generated_texts.py",
+          "generator": "sync_contracts",
+          "how": "Change texts/base.json and run `python3 scripts/sync_contracts.py` from the workspace root (requirement 0024).",
           "edit": "deny"
         },
         {

@@ -22,12 +22,16 @@ Always English:
 
 Always Spanish (Rioplatense):
 
-- Text the user reads: UI copy, error messages shown on screen, push notifications,
-  push notification and email bodies.
 - Business data: team names, field names, city names.
 - Explications (`explications/`) and the conversation.
 
-The border: if a person reads it in the product, Spanish. If a program reads it, English.
+Text the user reads (UI copy, errors shown on screen, push and notification bodies) is
+**never a literal in code**: it is a key of `texts/base.json` with its `es-AR`
+(Rioplatense, gender-neutral) and `en` values, read through the generated accessor
+(ADR 0011). Key ids are English (`match.invitation.message`).
+
+The border: if a person reads it in the product, it is a text key with Spanish and
+English values. If a program reads it, English.
 
 ## Glossary
 

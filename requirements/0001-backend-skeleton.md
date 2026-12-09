@@ -47,13 +47,13 @@ requirement 0002.
 
 **Out of scope**
 
-- Login, users and every business module (E04 onwards).
+- Login, users and every business module (E05 onwards).
 - The outbox, the `EventBus` and the worker process (requirement 0002).
 - The backoffice and its admin schema (E02); here the minimum version is changed only
   through the `app_config` service (tests) or its default.
 - Persisted operations: they arrive with the first client skeleton that sends them.
-- The static image server of ADR 0009 (with E04).
-- GraphQL subscriptions and the live channel (E07).
+- The static image server of ADR 0009 (with E05).
+- GraphQL subscriptions and the live channel (E08).
 - Staging and production deployment.
 
 ## Behaviour

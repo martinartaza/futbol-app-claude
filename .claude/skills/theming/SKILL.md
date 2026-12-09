@@ -23,7 +23,8 @@ theme layer, which resolves: active seasonal override → bundled white or dark 
   (`home.title.color`, `tab.label.color`, `avatar.radius`), which reference roles.
 - `scripts/sync_contracts.py` generates in each client the typed accessors (a missing
   token does not compile) and the bundled white and dark values: Compose theme
-  (android), SwiftUI theme (ios), CSS custom properties (web). Generated files are
+  (android), SwiftUI theme (ios), CSS custom properties and a Tailwind theme (web;
+  `src/styles/theme.css` maps the shadcn names onto our roles, ADR 0010). Generated files are
   `"edit": "deny"`: change the JSON and regenerate. It also publishes the contract the
   backoffice editor shows.
 
@@ -43,9 +44,24 @@ the matching foreground. Pairs are checked for WCAG AA contrast.
 2. Decide its **decoration slots** (`avatar.corner-badge`, `home.background-image`):
    asset tokens, empty in white and dark. Draw a slot only when it has a value.
 3. Regenerate (`sync_contracts.py`), use the tokens through the theme layer.
-4. Screenshot tests in white and dark: Roborazzi (android), swift-snapshot-testing
-   (ios), Playwright screenshots (web).
-5. Done = works on Android, iOS and web, in white and dark (six checks).
+4. Add its **catalogue entry** in each client (ADR 0008 section 9, requirement 0015),
+   named after the component, rendering the real component in its states:
+   - web: `src/catalogue/entries/<Name>.tsx` (`component`, `kind`, `states`) and its
+     line in `src/catalogue/index.ts`; the doc block above the component is generated
+     into `src/generated/catalogue-docs.ts` by `sync_contracts.py`;
+   - android: one `internal` `<Component><State>Preview` per state (detekt flags
+     private ones as unused), annotated
+     `@ThemePreviews` and wrapped in `PreviewTheme` (`ui/theme/ThemePreviews.kt`);
+   - ios: a `<Component>Entry: CatalogueEntry` under `#if DEBUG` next to the view, and
+     its `CatalogueListing(<Component>Entry.self)` in `Packages/Catalogue/Catalogue.swift`.
+   `sync_contracts.py --check` names every component without its entry. Private
+   helpers and the stateful wrappers (`*Destination`, `*Gate`, `*Layer`) need none; a screen
+   with state is split into the wrapper and a stateless screen that gets the entry.
+5. Its texts are keys of `texts/base.json` in `es-AR` and `en`, with their `where`
+   (ADR 0011); never a literal.
+6. Screenshot tests over the catalogue entries, in `es-AR` white and dark: Roborazzi
+   (android), swift-snapshot-testing (ios), Playwright screenshots (web).
+7. Done = works on Android, iOS and web, in white and dark (six checks).
 
 The component appears in the backoffice theme editor by itself; the editor is never
 changed per component.
@@ -78,6 +94,10 @@ never from the code.
 
 A lint rule per client fails on literals outside the generated theme, written with each
 skeleton: a detekt rule (android), the `ios/LintRules` rule `no-literal-design-values` (ios), ESLint and Stylelint
-rules (web). `sync_contracts.py` checks the contract; backend tests reject seasonal
+rules (web: also iTuc's `no-literal-style`, no arbitrary colours, radii, shadows or
+fonts in Tailwind classes such as `bg-[#c9a040]` and no colours in inline `style`;
+layout lengths and grid templates such as `h-[18.4px]` or `grid-cols-[auto_1fr]` are
+allowed; Tailwind's default palette is removed).
+`sync_contracts.py` checks the contract; backend tests reject seasonal
 themes with unknown tokens, wrong types or failing contrast; the
 `architecture-reviewer` checks item 22.

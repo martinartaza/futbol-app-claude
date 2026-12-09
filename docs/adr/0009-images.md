@@ -11,7 +11,7 @@ superseded_by: null
 
 ## Context
 
-- Images appear in several epics: profile photos (E04), decorations of seasonal themes
+- Images appear in several epics: profile photos (E05), decorations of seasonal themes
   uploaded in the backoffice (E03), and later group crests, pitch photos and feed
   images.
 - The app starts with few users and must keep hosting costs low; it runs on one server
@@ -33,12 +33,12 @@ sequenceDiagram
     participant S as ObjectStorage
     participant W as Worker
     participant F as Static file server
-    App->>API: requestImageUpload(purpose)
+    App->>API: requestImageUpload(contentType, byteSize)
     API-->>App: signed upload URL and headers
     App->>S: PUT original
     App->>API: confirmImageUpload(id)
     API->>W: image.uploaded event
-    W->>S: variants in WebP
+    W->>S: master and variants in WebP
     W->>API: image ready or rejected
     App->>F: GET variant by key
 ```
@@ -63,8 +63,9 @@ configuration when there are many.
 
 ### 3. Uploads go directly to storage with a signed URL
 
-- `requestImageUpload(purpose)` returns a URL and headers that are valid for a few
-  minutes, limited to one content type and a maximum size per purpose.
+- `requestImageUpload(contentType, byteSize)` returns a URL and headers that are valid
+  for a few minutes, limited to that content type and size. Every image follows the
+  same rules: JPEG, PNG, WebP or HEIC, up to 10 MB.
 - With `LocalFileStorage` the URL points to a backend upload endpoint that checks an
   HMAC signature. With S3 it is a presigned URL. The client does the same `PUT` in both
   cases.
@@ -75,18 +76,26 @@ configuration when there are many.
 *Why*: the client contract does not change when the storage does, and with S3 the photo
 bytes never pass through the backend.
 
-### 4. One `images` table; images never change
+### 4. One `images` table; an image has no use until it is chosen for one
 
 `images` has these columns:
 - id;
 - `uploaded_by` (the actor, ADR 0007);
-- purpose (`avatar`, `theme_asset`...);
 - status: `pending` → `ready` or `rejected`, and `deleted` (section 8);
-- original width and height;
-- the variants generated.
+- the facts a use checks: width and height (upright), whether it has transparency, and
+  the format it was uploaded in;
+- the master and the variants generated.
 
-Other tables reference an image with a foreign key `image_id` (ADR 0002). An image is
-never changed: a new photo is a new image, and the reference moves to it.
+An image is uploaded without saying what it is for. A use (a theme decoration, an app
+icon, a profile photo) is a foreign key `image_id` in the table of what uses it (ADR
+0002), and each use states its own requirements (for example an app icon: square, at
+least 1024 px, no transparency for iOS). Choosing an image for a use lists only the
+images that meet them, and the service of the using module checks them again.
+
+Images uploaded from the backoffice form the backoffice's library; a user's images
+(their profile photo) are used only by that user.
+
+An image is never changed: a new photo is a new image, and the reference moves to it.
 
 ### 5. The worker processes and generates fixed variants
 
@@ -95,32 +104,38 @@ On `image.uploaded` (ADR 0006), the worker:
 - converts HEIC;
 - removes EXIF metadata;
 - applies the orientation;
-- generates fixed variants in WebP (`SMALL` 128 px, `MEDIUM` 256 px, `LARGE` 512 px,
-  per purpose);
+- keeps a **master**: lossless WebP, at most 2048 px on its longest side, never served;
+- generates the same fixed variants for every image in WebP, by longest side and never
+  upscaled: `XS` 128, `S` 256, `M` 512, `L` 1280 and `XL` 1920 px;
 - deletes the original;
 - marks the image `ready`.
 
-A file that fails any check is marked `rejected`. Libraries: Pillow and pillow-heif.
+A use that needs another file derives it from the master when the image is chosen for
+it: the app icon's lossless PNGs at the store sizes (ADR 0008 section 10). A file that
+fails any check is marked `rejected`. Libraries: Pillow and pillow-heif.
 
-*Why*: one place applies privacy and size rules, and fixed sizes need no image service
-running.
+*Why*: one place applies privacy and size rules; fixed sizes need no image service
+running; the master, already without EXIF, gives any later size or format without asking
+for the photo again.
 
 ### 6. Serving
 
-- A small static file server (Caddy or nginx) reads the images volume read-only behind
-  Traefik.
+- Caddy, a service of the backend compose, reads the images volume read-only behind
+  Traefik on its own host, and serves only the variants (never the original, the master
+  or a directory listing).
 - Responses carry `Cache-Control: public, max-age=31536000, immutable`.
 - Keys contain the image id, which cannot be guessed, and since an image never changes,
   caches never go stale.
 - GraphQL exposes `url(size: ImageSize)`, and each client picks the size for the
   screen density.
 - While an image is not `ready`, or when it was rejected, clients show the fallback of
-  its purpose (initials for an avatar, nothing for a decoration slot).
+  the place that uses it (initials for an avatar, nothing for a decoration slot).
 
 ### 7. Profile picture from social login
 
-On sign-up, the worker copies the provider's picture into storage as a normal image of
-purpose `avatar`. Provider URLs are never shown to clients. *Why*: provider URLs change
+On sign-up, the worker copies the provider's picture into storage as a normal image, used
+as the profile photo; the user can replace it with a photo uploaded from the camera or
+the gallery through the same signed upload. Provider URLs are never shown to clients. *Why*: provider URLs change
 or expire, and loading them tells the provider who views each profile.
 
 ### 8. Moderation and deletion
@@ -162,13 +177,15 @@ Good:
 - No storage provider or cost at the start.
 - The change to a bucket is configuration plus one copy, invisible to the apps.
 - Privacy rules (EXIF, provider URLs, deletion) apply in one place.
+- A new size or format comes from the master, without asking for the photo again.
 
 Bad:
 
 - While images are on the server disk, uploads pass through the backend, and the disk
   is a limit to watch (about 30 KB per variant).
 - The images volume must be included in the server backup with the database.
-- Adding a new size means regenerating variants for existing images.
+- The master is kept for every image, the largest file of each (lossless, up to 2048
+  px).
 
 ## Alternatives considered
 

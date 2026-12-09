@@ -44,10 +44,10 @@ a failing event never blocks the next ones.
 
 **Out of scope**
 
-- Business events and consumers: they arrive with the modules that need them (E04
+- Business events and consumers: they arrive with the modules that need them (E05
   onwards).
-- GraphQL subscriptions, the live channel and push (E07).
-- The backoffice section for events and dead letters (ADR 0007 section 6), in E02.
+- GraphQL subscriptions, the live channel and push (E08).
+- The backoffice section for events and dead letters (ADR 0007 section 6), in E08.
 - An adapter for another broker (ADR 0006 section 4).
 
 ## Behaviour

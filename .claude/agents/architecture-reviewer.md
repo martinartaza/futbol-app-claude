@@ -119,6 +119,16 @@ Stack-specific items (ADR 0004, skills `app-architecture`, `theming`,
     foreign key to `images`; image bytes in GraphQL; a provider picture URL shown to
     clients; an upload accepted without a valid, unexpired signature, type and size; a
     variant served with EXIF.
+24. **Screen design (ADR 0012, skill `interface-design`)**: a new screen that does not
+    use a floorplan component; a screen or tab with two forms or two lists, or a list
+    under other content; a form with more than one `Guardar` or mixed saving models; a
+    button labelled `OK` or `Aceptar`; more than one primary action; a destructive
+    action without confirmation or `Deshacer`; a record added or edited inline; a
+    screen without its loading, empty or error state; a field without a visible label;
+    an icon-only button without an accessible name; a requirement with UI and no
+    screen sheet, or a rule exception without its reason. On the web, new product UI
+    using a feature outside Baseline "Widely available" without `@supports` or a
+    feature check.
 
 ## Report
 

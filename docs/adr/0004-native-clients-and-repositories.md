@@ -124,6 +124,24 @@ Work is delivered by epic, and versions follow it: `v0.E.T`.
 *Why*: per-ticket runs stay fast as the suite grows, the full suite and the
 architecture review see the epic's design as a whole, once, and the explication tells
 how the epic's new piece was built instead of repeating each ticket's diff.
+
+**Store versions** are apart from the `v0.E.T` tags: a store version is published when
+the developer decides, not per ticket.
+
+- **One version name for both platforms**, `MAJOR.MINOR.PATCH` (`1.2.0`): Android
+  `versionName`, iOS Version (`MARKETING_VERSION`). It is also the release's name in the
+  backoffice (ADR 0008 section 10).
+- **One shared build counter**: the same integer is Android `versionCode` and iOS Build
+  (`CURRENT_PROJECT_VERSION`); the release script sets both to one above the higher of
+  the two, so it goes up with every store release.
+- **The release script** (`scripts/release.py <version name>`) raises the counter,
+  writes both numbers in `android/app/build.gradle.kts` and in `ios/project.yml`, reads
+  the release's app icons from the admin API, with credentials from the environment,
+  and generates the icon resources (ADR 0008 section 10). The numbers are never edited
+  by hand.
+
+*Why*: one number names the same release in both stores, and the script keeps the
+counter rising without the developer tracking two schemes.
 ### 7. Environments: local and staging
 
 - **Local**: backend and web behind the local Traefik, with the local certificate.

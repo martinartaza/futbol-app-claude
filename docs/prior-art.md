@@ -74,6 +74,18 @@ Reference: IMDb's weighted rating formula; any text on Bayesian estimation.
 account and inherits that record when signing up. Used: group guests (ADR 0002 section
 9). Reference: no formal name; a product practice of shared-expense and team apps.
 
+**Half-open interval.** A period includes its start and excludes its end, `[start,
+end)`, so two periods that follow each other never overlap and a period's length is end
+minus start. Used: the start and end of seasonal themes (requirement 0017). Reference:
+Edsger W. Dijkstra, "Why numbering should start at zero" (EWD 831, 1982); PostgreSQL
+range types, whose default bounds are `[)`.
+
+**Optimistic Offline Lock.** An edit that spans several requests sends the version it
+read, and the save is refused when the record's version moved in between, so two
+editors never overwrite each other silently. Used: saving a seasonal theme's overrides
+(requirement 0019). Reference: Martin Fowler, *Patterns of Enterprise Application
+Architecture* (2002), "Optimistic Offline Lock"; HTTP `If-Match` with ETags (RFC 9110).
+
 ## Authorisation and login
 
 **Role-based access control (RBAC) with scopes.** Permissions come from roles, and a
@@ -89,6 +101,44 @@ Authorization System" (2019).
 invalidates the old one; reusing an old one revokes the session. Used: ADR 0005
 section 4. Reference: OAuth 2.0 Security Best Current Practice (IETF, published as
 RFC 9700).
+
+**Role-based access control with named permissions.** Roles are sets of named
+permissions and every protected operation names one permission. Used: backoffice roles
+(`super_admin`, `operator`), ADR 0007 section 1. Reference: NIST RBAC model (Ferraiolo
+and Kuhn, 1992; ANSI INCITS 359-2004).
+
+**Argon2id password hashing.** A memory-hard password hash. Used: backoffice operators,
+ADR 0007 section 1. Reference: RFC 9106; winner of the Password Hashing Competition
+(2015); OWASP Password Storage Cheat Sheet.
+
+**Session versioning (token revocation by version).** A counter stored with the
+account and copied into each session; raising it invalidates every open session.
+Used: backoffice operators, ADR 0007 section 2. Reference: no formal name; a common
+practice for stateless sessions (iTuc ADR 0022).
+
+**Application-level field encryption with an external key.** Sensitive values are
+encrypted by the application before they reach the database, with a key kept outside
+it. Used: provider secrets in the settings store, ADR 0007 section 5. Reference: Fernet
+specification (`cryptography` library); Rails encrypted attributes.
+
+**Write-only secret fields.** A secret can be replaced but never read back; the screen
+shows only that one is saved and its last characters. Used: the backoffice settings,
+ADR 0007 section 5. Reference: no formal name; how GitHub and cloud consoles show
+saved secrets.
+
+**Cache-aside with expiration (TTL).** A process reads through its cache and drops a
+value after a fixed time. Used: the settings store, 30 seconds, ADR 0007 section 5.
+Reference: Microsoft Azure Architecture Center, "Cache-Aside pattern".
+
+**Trusted proxy for the client address.** `X-Forwarded-For` is believed only when it
+comes from a known proxy; here the proxy proves itself with a shared secret header.
+Used: the backoffice sign-in lockout, ADR 0007 section 2. Reference: RFC 7239
+(Forwarded HTTP Extension), its security considerations; OWASP Authentication Cheat
+Sheet on throttling by IP.
+
+**Cookie scoped by path.** A cookie sent only to the part of the site that needs it.
+Used: the backoffice session cookie on `/<BACKOFFICE_PATH>`, ADR 0007 section 2.
+Reference: RFC 6265 (HTTP State Management Mechanism), the `Path` attribute.
 
 ## Events
 
@@ -140,7 +190,60 @@ section 6. Reference: Relay Cursor Connections Specification.
 not exceptions. Used: ADR 0003 section 8. Reference: Marc-André Giroux, *Production
 Ready GraphQL*.
 
+**Offset (page-number) pagination.** Pages addressed by number with a total count.
+Used: backoffice lists of the admin schema, ADR 0007 section 9. Reference: SQL
+`LIMIT`/`OFFSET`; Django's `Paginator`.
+
+**Server-side sorting and filtering against an allow-list.** The server sorts and
+filters only by the columns each query declares; any other key is refused. Used:
+`app/core/listing.py`, ADR 0007 section 9. Reference: no formal name; OWASP's advice
+to validate sort and filter parameters against an allow-list.
+
 ## Clients and design
+
+**Floorplans.** A fixed set of screen types (list, object, form, wizard, overview),
+each with fixed places for title, back, primary and secondary actions. Used: ADR 0012
+section 2. Reference: SAP Fiori design guidelines (2013: list report, object page,
+wizard, overview page); IBM Common User Access (1987) window types.
+
+**Professional interaction guidelines.** Written rules for forms, actions, dialogs and
+feedback that enterprise software converged on. Used: the numbered rules of ADR 0012
+section 4. Reference: IBM CUA (1987); Apple Human Interface Guidelines (1987 on); The
+Windows Interface Guidelines for Software Design (1995) and Windows Vista UX
+Guidelines (2007, property sheets and commit buttons); Shneiderman's eight golden
+rules (1986); Alan Cooper, About Face (1995); Steve Krug, Don't Make Me Think (2000);
+Jenifer Tidwell, Designing Interfaces (2005); Material 3 (2021); IBM Carbon (2017).
+
+**Usability heuristics and response times.** Ten general principles for interface
+design, and the 0.1 s / 1 s / 10 s limits for feedback. Used: ADR 0012 rules
+R-SCREEN-5, R-FORM-6, R-ACTION-2, R-STATE-2. Reference: Jakob Nielsen, "10 Usability
+Heuristics" (1994) and "Response Times: The 3 Important Limits" (1993).
+
+**Web form design.** Labels above fields, optional fields marked, one column,
+validation after interaction. Used: ADR 0012 rules R-FORM-4 and R-FORM-5. Reference:
+Luke Wroblewski, Web Form Design (2008); WCAG 2.2 success criteria 3.3.1 and 3.3.3.
+
+**Accessibility standard.** Contrast, focus, names, target sizes. Used: ADR 0012 rules
+R-A11Y-1 to 3. Reference: W3C WCAG 2.2 (2023); WAI-ARIA Authoring Practices Guide.
+
+**Platform first.** Native components and APIs of each platform before libraries or
+hand-written controls. Used: ADR 0012 section 7, skill `app-architecture`. Reference:
+Material 3 (Android), Apple Human Interface Guidelines (iOS); for the web, the Modern
+Web Guidance corpus (Google Chrome, Microsoft Edge, Mozilla, MDN, 2026).
+
+**Baseline.** A browser-support target defined by when a feature works in every major
+browser ("Newly available", then "Widely available" about 30 months later). Used: ADR
+0012 section 8. Reference: W3C WebDX Community Group, the `web-features` project.
+
+**CRUD list with master-detail.** A grid of records with a toolbar to add, a row to
+open the detail and actions per row. Used: the backoffice `DataList`, ADR 0007
+sections 9 and 10. Reference: the data-entry screens of Delphi and Access; Django
+admin's change list.
+
+**Declarative column configuration.** A list is built by declaring its columns (key,
+label, type, sortable, filterable) instead of writing each screen. Used: `DataList`,
+ADR 0007 section 9. Reference: Django admin's `list_display` and `list_filter`;
+react-admin's `<Datagrid>`.
 
 **Design tokens.** Named design values (colours, sizes, fonts) defined once and
 generated for every platform. Used: ADR 0004 section 5, ADR 0008. Reference: Salesforce
@@ -173,6 +276,32 @@ drawn, empty by default. Used: `avatar.corner-badge`, `home.background-image` (A
 section 3). Reference: no formal name for themes; akin to slots in UI component models
 (Web Components `<slot>`, Vue slots).
 
+**Theme inheritance and duplication.** A theme names a parent and declares only what
+it changes; a new theme may also start as a copy of another. Used: a seasonal theme's
+base (white, dark or follow the device) and "duplicate" (ADR 0008 section 4).
+Reference: Android themes and styles (`parent`); WordPress child themes; Shopify
+themes, "Duplicate".
+
+**Component-Driven Development (component catalogue).** Every UI component has an
+entry that renders the real component in its states; the entries are the catalogue,
+the visual tests and the documentation. Used: the component catalogue of each client,
+also the theme preview (ADR 0008 section 9); on web each entry is drawn in its own
+iframe, as Storybook separates its manager from the preview. Reference: Tom Coleman,
+"Component-Driven Development" (Chromatic, around 2017); Storybook ("Manager and
+Preview"); ComposablePreviewScanner (Sergio Sastre) for screenshots of Compose previews.
+
+**Alternate app icons.** An app switches its home-screen icon among icons bundled in
+the build. Used: seasonal app icons (ADR 0008 section 10). Reference: Apple,
+`setAlternateIconName` (iOS 10.3); Android `activity-alias` with
+`PackageManager.setComponentEnabledSetting`. Choosing them per store release in a
+backoffice has no formal name.
+
+**Immutable releases (release manifest).** A record per store version says what the
+build carries, and it cannot change once uploaded. Used: releases and their app icons,
+locked per platform (ADR 0008 section 10). Reference: Semantic Versioning 2.0.0
+(semver.org), "the contents of that version MUST NOT be modified"; npm, which refuses
+to republish a version.
+
 **Release toggles and staged rollout.** A change is switched on by configuration, first
 for a small audience, then for everyone, within dates. Used: seasonal themes for testers
 first (ADR 0008 section 4). Reference: Pete Hodgson, "Feature Toggles (aka Feature
@@ -199,6 +328,90 @@ github.com/swiftlang/swift-syntax); ESLint's rule model on ESTree.
 **Launch-time test configuration.** UI tests start the app with an environment variable
 that selects a fixed answer instead of the network. Used: `BACKEND_STUB` in the iOS UI
 tests (requirement 0006). Reference: Apple, XCTest `XCUIApplication.launchEnvironment`.
+
+**Open-code components (shadcn/ui).** UI components copied into the project and
+edited as our own code instead of installed as a package. Used: web
+`src/components/ui/`, ADR 0010. Reference: shadcn/ui documentation (ui.shadcn.com).
+
+**Headless UI components.** Unstyled components that bring behaviour and
+accessibility (focus, keyboard, ARIA) and leave the look to the project. Used: Base UI
+under shadcn, ADR 0010. Reference: Base UI (base-ui.com); WAI-ARIA Authoring
+Practices Guide (W3C).
+
+**Utility-first CSS.** Small single-purpose classes composed in the markup, with a
+theme of variables. Used: Tailwind 4 over the design tokens, ADR 0010. Reference:
+Adam Wathan, "CSS Utility Classes and Separation of Concerns" (2017).
+
+**Internationalisation with message catalogues.** Every text is a key with a value per
+language; variables and plurals follow a message format, and numbers and dates are
+formatted per language. Used: `texts/base.json`, ADR 0011. Reference: Unicode CLDR
+(plural rules, formats); ICU MessageFormat; IETF BCP 47 (language tags).
+
+**Component explorer with controls.** Each component is drawn alone in its states, and
+its properties are edited in a panel under it with the change drawn at once. Used: the
+backoffice catalogue as theme editor, the theme and its base side by side, a control per
+token type (requirement 0019, ADR 0008 sections 4 and 9). Reference: Storybook,
+"Controls" addon (storybook.js.org).
+
+**Date format skeletons.** A screen asks for the fields it wants (`ddMMyyyy`, `HHmm`)
+and the platform turns them into the language's pattern (`dd/MM/yyyy`, `HH:mm` in
+es-AR). Used: `DateTimePicker` in the three clients (requirement 0018). Reference:
+Unicode UTS #35 (LDML), part 4 "Dates", date-time skeletons.
+
+**Locale fallback and matching.** A language without a text falls back to another; the
+device's language is matched against the available ones. Used: one fallback per created
+language, `es-ES` over `es-AR` (ADR 0011 sections 1 and 4). Reference: RFC 4647
+(lookup); Android resource fallback.
+
+**Over-the-air texts.** Texts and translations updated from a server over the bundled
+ones, without a release. Used: overrides in `app_config` (ADR 0011 section 3).
+Reference: Lokalise and Crowdin OTA SDKs.
+
+**In-context editing and side-by-side translation.** An operator edits a text where it
+appears; a translator works one language at a time next to a reference language. Used:
+`TranslatableText` and the translator view (ADR 0011 section 7). Reference: Phrase and
+Lokalise in-context editors; Shopify section settings and "Translate & Adapt".
+
+**Structured rich text.** Rich text stored as a document tree of a fixed schema and
+drawn by each platform, not as HTML. Used: rich text keys (ADR 0011 section 5).
+Reference: ProseMirror document model (TipTap); Sanity Portable Text; Contentful Rich
+Text.
+
+**Language selector with names in their own language.** The user picks the language
+from a list where each language is named in itself (`Español (Argentina)`, `English`),
+so anyone finds their own whatever the current one; the choice is kept and wins over
+the browser's `Accept-Language`. Used: the web's `LanguagePicker`, kept in a cookie
+(requirement 0026); Android and iOS use the system's per-app language. Reference: W3C
+Internationalization, "Language negotiation" and "Using language names in their own
+language" (Richard Ishida); Android per-app language preferences; Apple per-app
+language settings.
+
+**Translatable fields in a JSON map.** A displayed name stored as a map from language
+to text in one column. Used: radar skills and award categories (ADR 0011 section 8).
+Reference: spatie/laravel-translatable.
+
+**Cross-document messaging.** A page and a frame of the same origin talk through
+`window.postMessage`, each checking the sender's origin, instead of sharing state.
+Used: the catalogue page sends the theme editor's draft to the theme's frame
+(requirement 0019). Reference: HTML Living Standard, "Cross-document messaging"
+(WHATWG); Storybook's manager and preview channel.
+
+**Adaptive icons.** An Android launcher icon made of a foreground layer, a background
+layer and a monochrome layer; the launcher masks it to its own shape and shows only the
+central 66 dp of 108 dp. Used: ADR 0008 section 10, requirement 0022. Reference: Android
+Developers, "Adaptive icons" (Android 8.0, 2017; monochrome layer, Android 13, 2022).
+
+**One source image for every platform icon.** One foreground image and a background
+colour, from which every store icon is derived (adaptive layers for Android, an opaque
+square for iOS). Used: ADR 0008 section 10, requirement 0022. Reference: the generators
+`flutter_launcher_icons` (Flutter) and `@capacitor/assets` (Ionic Capacitor).
+
+**Alternate launcher icons.** Switching among icons bundled in the build: Android
+enables one `activity-alias` of the main activity and disables the others
+(`PackageManager.setComponentEnabledSetting`); iOS calls
+`UIApplication.setAlternateIconName`, and the system tells the user. Used: ADR 0008
+section 10, requirement 0022. Reference: Android `<activity-alias>` manifest element;
+Apple, "Alternate app icons" (iOS 10.3, 2017).
 
 ## Process
 

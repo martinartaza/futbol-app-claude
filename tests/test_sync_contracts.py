@@ -20,6 +20,7 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 SCHEMA = 'type Query {\n  """The backend\'s state."""\n  health: Health!\n}\n'
+ADMIN_SCHEMA = "type AdminQuery {\n  backofficeSession: String!\n}\n"
 GENERATED = Path("web/src/generated")
 
 
@@ -32,8 +33,9 @@ def color(white: str, dark: str, pair: str | None = None) -> dict[str, Any]:
 
 
 def valid_tokens() -> dict[str, Any]:
-    """A small valid tree: primitives, a role pair and a component token."""
+    """A small valid tree: primitives, a role pair, a component token and the bundled fonts."""
     return {
+        "font": {"family": {"$extensions": {"bundled": ["Inter"]}}},
         "color": {
             "neutral": {
                 "0": color("#FFFFFF", "#FFFFFF"),
@@ -87,12 +89,14 @@ def output(result: subprocess.CompletedProcess[str]) -> str:
 
 @pytest.fixture
 def workspace(tmp_path: Path) -> Path:
-    """A workspace with the scripts, a valid token tree, the backend schema and a web client."""
+    """A workspace with the scripts, a valid token tree, the backend's client and admin
+    schemas (the admin one since 0010) and a web client."""
     shutil.copytree(REPO / "scripts", tmp_path / "scripts")
     (tmp_path / "design-tokens").mkdir()
     write_tokens(tmp_path, valid_tokens())
     (tmp_path / "backend").mkdir()
     (tmp_path / "backend" / "schema.graphql").write_text(SCHEMA)
+    (tmp_path / "backend" / "admin_schema.graphql").write_text(ADMIN_SCHEMA)
     (tmp_path / "web").mkdir()
     return tmp_path
 
@@ -219,7 +223,13 @@ def test_ac7_two_runs_leave_the_same_files(workspace: Path) -> None:
     assert sync(workspace).returncode == 0
     second = {path.name: path.read_bytes() for path in (workspace / GENERATED).iterdir()}
     assert first == second
-    assert set(first) == {"tokens.css", "tokens.ts", "schema.graphql"}
+    assert set(first) == {
+        "tokens.css",
+        "tokens.ts",
+        "tailwind-theme.css",
+        "schema.graphql",
+        "admin_schema.graphql",
+    }
 
 
 def test_ac8_the_committed_token_tree_is_valid(workspace: Path) -> None:
