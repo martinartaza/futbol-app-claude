@@ -13,9 +13,10 @@ the radar appears everywhere: a player's self-rating and the votes received, a v
 being cast, and the two teams (red and blue) compared by their averages when teams are
 picked. The number of skills is not fixed.
 
-The display name (MatchFulbito) may change; it lives only in the store listing and the
-app's display-name setting, never in identifiers, module names or routes. What never
-changes is the Android package (see "Store identity").
+The display name (MatchFulbito) may change; it lives only in the store listing and each
+project's `.env` (`APP_DISPLAY_NAME`), never in identifiers, module names or routes. What
+never changes is the Android `applicationId` (see "Store identity"), also set in
+`android/.env`; the code itself lives under the fixed namespace `app.base` (ADR 0013).
 
 The same holds for **domains and host names**: in local, staging and production they
 are not defined for good and may change with the name. They live only in each
@@ -149,6 +150,14 @@ documents as fixed values. Local today: `local-fulbito` (web) and `api.local-ful
   (accepted); skills `interface-design`, `modern-web-guidance`, `app-architecture`,
   `reuse-components`.
 
+- **Project identity from the environment**: one `.env` per code project (tracked
+  `.env.example` with this product's real values) holds the identity and the backend
+  URLs; Android code under the fixed namespace `app.base` with `applicationId` from
+  `.env`; iOS bundle id and display name through a `Local.xcconfig` generated from
+  `.env`; compose and Traefik names from `COMPOSE_PROJECT_NAME`; tests use reserved
+  example names; `scripts/check_identity.py` keeps product names out of code. ADR 0013
+  (accepted); skills `app-architecture`, `backend-architecture`, `english-code`.
+
 **Done for a UI ticket** = it works on Android, iOS and web, in white and in dark (six
 checks), with screenshot tests per theme. ADR 0008 section 7.
 
@@ -159,11 +168,13 @@ The app keeps the identity of the existing Play Store listing, so no new app (an
 app has no users, nothing of it is kept for them, and the first release does not need
 its features.
 
-- `applicationId` / package name: `com.sebastianartaza.fulbito`;
+- `applicationId`: `com.sebastianartaza.fulbito`, set in `android/.env` (`APP_ID`); the
+  Kotlin namespace `app.base` is a separate value and may differ (ADR 0013);
 - the **upload key** (keystore in `secrets/`, git-ignored);
 - every release has a `versionCode` above the last published one (last published: `7`, versionName `1.0.1`; versionCode 6 was named `1.0.2`, so the
   new app starts at versionName `1.1.0` or above);
-- iOS bundle id: `com.sebastianartaza.fulbito` (the same as the Android package).
+- iOS bundle id: `com.sebastianartaza.fulbito` (the same as the Android `applicationId`),
+  set in `ios/.env` (`APP_BUNDLE_ID`).
 
 Never write passwords or key material in tracked files, logs, tests or the transcript.
 

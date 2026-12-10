@@ -1,14 +1,14 @@
 ---
-id: E06
+id: E07
 title: Contacts network
 status: idea
 origin: Previous app (network tab), bootstrap session 2026-11-03
 adrs: ["0002"]
 requirements: []
-depends_on: [E05]
+depends_on: [E06]
 ---
 
-# E06 - Contacts network
+# E07 - Contacts network
 
 ## What is wanted
 
@@ -17,7 +17,7 @@ listed and blocked. Invitations can also go out as a link shared on other networ
 
 ## Why
 
-Rating a player requires being their contact (E07), and groups are formed from people
+Rating a player requires being their contact (E08), and groups are formed from people
 one knows.
 
 ## What is already decided

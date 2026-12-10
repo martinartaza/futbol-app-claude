@@ -1,7 +1,7 @@
 ---
 id: "0013"
 title: "Project identity from each project's .env, code under the fixed namespace app.base"
-status: proposed
+status: accepted
 date: 2026-12-09
 supersedes: null
 superseded_by: null

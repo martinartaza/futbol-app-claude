@@ -39,7 +39,7 @@ construction, as every component is themable.
   languages from a closed list of Latin-script, left-to-right tags are created in the
   backoffice section Idiomas, each with a fallback (`es-AR` or `en`) for the keys it
   does not translate, `draft` → `active`, and `inactive`, never deleted (ADR 0011
-  sections 1 and 4). Testers first arrives with testers (E05).
+  sections 1 and 4). Testers first arrives with testers (E06).
 - The apps follow the device language matched against the offered languages, and the
   user may choose any offered language from Perfil on the three clients, or go back to
   the system language (2026-12-08).

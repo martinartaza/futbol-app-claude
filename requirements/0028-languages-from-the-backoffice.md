@@ -69,10 +69,10 @@ its translated texts and, for a key not translated yet, the text of its fallback
 
 **Out of scope**
 
-- Testers first (E05 brings testers).
+- Testers first (E06 brings testers).
 - The Textos tabs per language (0029), the apps choosing a created language (0030), the
   translator view (0031).
-- Translatable data such as radar skill names (E07).
+- Translatable data such as radar skill names (E08).
 
 ## Behaviour
 

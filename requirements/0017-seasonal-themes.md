@@ -45,7 +45,7 @@ editing the theme's tokens, and applying them in the clients, comes in the next 
 - Editing tokens, applying the overrides in the clients, the contrast check (WCAG AA), the preview, duplicate and the list's
   miniature: T5.
 - Decoration slots and the favicon: T6. App icons: T7.
-- Testers first: E05. The live signal when a theme changes: E08.
+- Testers first: E06. The live signal when a theme changes: E09.
 
 ## Behaviour
 

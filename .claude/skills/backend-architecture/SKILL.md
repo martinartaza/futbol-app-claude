@@ -212,6 +212,15 @@ lines, add two lines".
   authentication, unexpected failures and `UPGRADE_REQUIRED` are GraphQL errors with
   `extensions.code`.
 
+## Project identity (ADR 0013)
+
+- No product name in code, compose files or tests: the compose project and the Traefik
+  router and service names come from `COMPOSE_PROJECT_NAME` in `.env`
+  (`${COMPOSE_PROJECT_NAME}-backend`, `-images`), in local and staging.
+- `.env.example` carries this product's real values (no secrets) as the example.
+- Tests use reserved example names (`api.example.test`, `img.example.test`).
+- `scripts/check_identity.py` fails on a product name in tracked code.
+
 ## Not without an ADR
 
 Redis, a message broker or another `EventBus` adapter, a new process or container

@@ -53,7 +53,7 @@ the theme is in force, Android, iOS and web draw it.
 - The themes list miniature and **Duplicate**: ticket T6 of E03.
 - Assets and decoration slots (`home.background-image`, `app.favicon`): ticket T7.
 - App icons: ticket T8.
-- Activating a theme for testers first: E05, with users.
+- Activating a theme for testers first: E06, with users.
 - Editing white and dark themselves: they live in `design-tokens/base.json`.
 
 ## Behaviour

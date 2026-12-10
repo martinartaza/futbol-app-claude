@@ -1,19 +1,19 @@
 ---
-id: E05
+id: E06
 title: Accounts, social login and profile
 status: defining
 origin: Bootstrap session, 2026-11-03
 adrs: ["0002", "0005", "0009"]
 requirements: []
-depends_on: [E01, E02, E03, E04]
+depends_on: [E01, E02, E03, E04, E05]
 ---
 
-# E05 - Accounts, social login and profile
+# E06 - Accounts, social login and profile
 
 ## What is wanted
 
 Sign in with a social account and see one's own profile with the data the provider
-returns (name and photo). The profile screen is the one the radar epic (E07) extends
+returns (name and photo). The profile screen is the one the radar epic (E08) extends
 with the self-rating and age.
 
 ## Why

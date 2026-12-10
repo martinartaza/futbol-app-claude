@@ -26,7 +26,7 @@ Ticket: [`requirements/0023-close-e03.md`](../../requirements/0023-close-e03.md)
   aprobados de la épica: permisos `THEMES` y `RELEASES`, mocks sin `resolvedOverrides`
   y el origen shadcn/ui de las primitivas. Se cambiaron con permiso (F-1 a F-5).
 - **Revisión de arquitectura.** Dejó los hallazgos F-6 a F-18. Todos se resolvieron en
-  este ticket, salvo F-17, que quedó como pregunta abierta de la E05, y F-18, que se
+  este ticket, salvo F-17, que quedó como pregunta abierta de la E06, y F-18, que se
   escribe como bug después del cierre.
 - **Script dañado.** Al probar la variante de F-10 se borraron por error las funciones
   que estaban entre `bundled_fonts` y `validate` en `scripts/sync_contracts.py`. Se

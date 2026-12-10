@@ -31,8 +31,8 @@ the architecture contracts are checked by tools from the first line of code.
 - Clients: Android (Compose), iOS (SwiftUI, on the Simulator) and web (Next.js), each
   in its own repository with its CI, the folder layout of the skill `app-architecture`,
   the comment and token lint rules, and every screen in the "Próximamente" state.
-- Shell navigation: Home (next match, E10), Groups (E09), Network (E06), Feed (E11),
-  Profile (E05, E07), notifications icon (E08), plus the sign-in and update screens.
+- Shell navigation: Home (next match, E11), Groups (E10), Network (E07), Feed (E12),
+  Profile (E06, E08), notifications icon (E09), plus the sign-in and update screens.
 - `scripts/sync_contracts.py`: copies the exported GraphQL schema and generates the
   design tokens into each client.
 - Every request sends platform and `versionCode`; the minimum version gate and the

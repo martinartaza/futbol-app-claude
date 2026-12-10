@@ -47,4 +47,4 @@ file keeps the number with a short "removed" note.
 | [0010](0010-web-components-from-ituc.md) | Web components: the iTuc catalog on shadcn/ui, Base UI and Tailwind 4, fed by the design tokens | accepted |
 | [0011](0011-configurable-texts-and-languages.md) | Configurable texts and languages: one key contract, Spanish and English in code, more languages edited in the backoffice | accepted |
 | [0012](0012-screen-design-floorplans-and-interaction-rules.md) | Screen design: fixed floorplans and numbered interaction rules from professional standards, in the three clients | accepted |
-| [0013](0013-project-identity-from-the-environment.md) | Project identity from each project's .env, code under the fixed namespace app.base | proposed |
+| [0013](0013-project-identity-from-the-environment.md) | Project identity from each project's .env, code under the fixed namespace app.base | accepted |

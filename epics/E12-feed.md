@@ -1,20 +1,20 @@
 ---
-id: E11
+id: E12
 title: Feed
 status: idea
 origin: Previous app ("chimentos"), bootstrap session 2026-11-03
 adrs: ["0006"]
 requirements: []
-depends_on: [E08, E10]
+depends_on: [E09, E11]
 ---
 
-# E11 - Feed
+# E12 - Feed
 
 ## What is wanted
 
 The "chimentos" wall: posts with image or video link, replies and reactions, and posts
 generated from events ("Juan rates himself" with the radar, "Pedro thinks Juan is...",
-"Juan created a group", "Juan made Pedro an admin", "players missing" from E10).
+"Juan created a group", "Juan made Pedro an admin", "players missing" from E11).
 
 ## Why
 

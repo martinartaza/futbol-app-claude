@@ -14,7 +14,7 @@ superseded_by: null
 - In the previous version, the Django admin was how the developer tested the whole
   system: see a connection, accept it, watch the change. This product has even more
   crossed states (contacts, members, invitations, ratings, events).
-- The backoffice comes before social login (epic E02 before E05), so it cannot depend
+- The backoffice comes before social login (epic E02 before E06), so it cannot depend
   on user accounts.
 - In the iTuc project the backoffice lived under a secret path read from the backend
   `.env`, with a user and a password from the same file, and gave full access; later

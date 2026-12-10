@@ -649,7 +649,7 @@ Migraciones: `84c1e05018dc`, `90a1cc0694d9`, `09da05cffa6b`, `d889318b2624`,
 | F-14 | refactor | Floorplan `DetailScreen` en web, usado por la página de una versión. |
 | F-15 | refactor | Quitar un ícono marca `status` `removed` en vez de borrar la fila. |
 | F-16 | refactor | `fetch` del componente de servidor aceptado como excepción y documentado. |
-| F-17 | requerimiento | Paginar y buscar en el selector de imágenes: pregunta abierta de la E05. |
+| F-17 | requerimiento | Paginar y buscar en el selector de imágenes: pregunta abierta de la E06. |
 | F-18 | bug B001 | `SerialAsyncSession`: dos listas en una consulta admin ya no fallan. |
 | Captura de Temas | regresión | El test espera las miniaturas; capturas regrabadas (con permiso). |
 
@@ -666,7 +666,7 @@ Migraciones: `84c1e05018dc`, `90a1cc0694d9`, `09da05cffa6b`, `d889318b2624`,
 
 ## Pendiente para lo que viene
 
-- Paginar y buscar en el selector de imágenes (F-17, E05).
+- Paginar y buscar en el selector de imágenes (F-17, E06).
 - Textos e idiomas en tiempo de ejecución (E04): el formato de fechas ya sale del idioma.
 
 ## Cómo está hoy

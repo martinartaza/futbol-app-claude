@@ -54,7 +54,7 @@ made active.
 
 **Out of scope**
 
-- Keeping the choice in the user's profile on the server (E05, with accounts).
+- Keeping the choice in the user's profile on the server (E06, with accounts).
 
 ## Behaviour
 

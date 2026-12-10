@@ -1,14 +1,14 @@
 ---
-id: E12
+id: E13
 title: Awards
 status: idea
 origin: Previous app (voting categories), bootstrap session 2026-11-03
 adrs: []
 requirements: []
-depends_on: [E09]
+depends_on: [E10]
 ---
 
-# E12 - Awards
+# E13 - Awards
 
 ## What is wanted
 

@@ -59,7 +59,7 @@ flowchart LR
   base (`es-ES` over `es-AR`). One level: the fallback is always a bundled language.
 - A language goes `draft` → `testers` → `active`, and may be made `inactive`; it is
   never deleted (ADR 0002). Users of an inactive language get its fallback. The
-  `testers` stage starts when users can be marked testers (E05); until then a language
+  `testers` stage starts when users can be marked testers (E06); until then a language
   goes from `draft` to `active`.
 - Created languages are declared settings of `app_config` (`language:<tag>`, its
   fallback and status), so they share the store's cache, history and events.
@@ -109,7 +109,7 @@ change does not get.
   `pt-BR` when only that one exists), or else `en`. The user chooses it in Perfil on the
   three clients (a select with "Idioma del sistema" and the active languages), kept on
   the device (`core` preferences on Android and iOS, a cookie on web) and later in the
-  profile (E05). The Android per-app language setting and the iOS per-app language in
+  profile (E06). The Android per-app language setting and the iOS per-app language in
   Settings change the device language the app follows.
 - The clients ask `languages` for the offered languages (the bundled ones and the
   active created ones), each named in itself.

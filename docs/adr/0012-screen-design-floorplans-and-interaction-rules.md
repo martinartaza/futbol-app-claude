@@ -12,8 +12,8 @@ superseded_by: null
 ## Context
 
 - The product has screens on Android, iOS and web (ADR 0004) and a web backoffice
-  (ADR 0007). Most of the screens are still to be designed: sign-in and profile (E05),
-  contacts (E06), the radar (E07), groups and the weekly match (E09, E10) and the rest.
+  (ADR 0007). Most of the screens are still to be designed: sign-in and profile (E06),
+  contacts (E07), the radar (E08), groups and the weekly match (E10, E11) and the rest.
 - Coding agents design screens from what they saw most: amateur code. In iTuc the
   developer corrected the same mistakes more than once (two forms or two lists sharing a
   page, a list under other content, records typed inline, several save buttons) and

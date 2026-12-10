@@ -38,6 +38,28 @@ backend on its behalf. Used: Next.js holds the web session and the backoffice se
 (ADR 0005, 0007). Reference: Sam Newman, "Backends For Frontends" (blog post, around
 2015); the IETF draft "OAuth 2.0 for Browser-Based Applications".
 
+**Config in the environment (Twelve-Factor, factor III).** Everything that changes
+between deploys or products lives in the environment, never in the code. Used: one
+`.env` per code project holds the identity and the backend URLs (ADR 0013). Reference:
+Adam Wiggins, The Twelve-Factor App (2011), "III. Config".
+
+**dotenv files.** A git-ignored `.env` of `KEY=value` lines loaded at start, with a
+tracked `.env.example` as its template. Used: the four code projects (ADR 0013).
+Reference: Brandon Keepers, Ruby `dotenv` (2012).
+
+**Android namespace separate from applicationId.** The Kotlin package of the code and
+the store identity are two values since the Android Gradle plugin 7. Used: code under
+`app.base`, `applicationId` from `.env` (ADR 0013). Reference: Android Developers,
+"Configure the app module".
+
+**Xcode build configuration files.** `.xcconfig` files of build settings that targets
+read with `$(NAME)`. Used: `Local.xcconfig` generated from `ios/.env` (ADR 0013).
+Reference: Apple, Xcode Help, "Adding a build configuration file to your project".
+
+**Reserved example domain names.** Top-level domains and names that never resolve on
+the Internet, for tests and documents. Used: `example.test` in tests (ADR 0013).
+Reference: RFC 2606 (1999) and RFC 6761 (2013).
+
 ## Data and domain
 
 **Normalisation.** Each fact is stored once, in the table that owns it; no duplicated

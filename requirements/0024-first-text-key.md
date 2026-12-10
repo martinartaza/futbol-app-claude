@@ -50,7 +50,7 @@ editor), so the next tickets only add keys and languages over a path that works.
 - Languages created in the backoffice (`pt-BR` and the closed list), their fallback,
   stages and the Languages section with the translator view.
 - The user's choice of language inside the web app (selector and cookie) and the
-  user's language in `users` (it arrives with E05).
+  user's language in `users` (it arrives with E06).
 - Plural keys and plain keys.
 - Turning the other literal texts of the apps into keys (section names, titles,
   messages), the lint rules against literal texts and the pseudo-locale pass.

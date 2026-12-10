@@ -1,20 +1,20 @@
 ---
-id: E07
+id: E08
 title: Player radar
 status: idea
 origin: Previous app (the hexagon of the logo), bootstrap session 2026-11-02 and 2026-11-03
 adrs: ["0002"]
 requirements: []
-depends_on: [E05, E06]
+depends_on: [E06, E07]
 ---
 
-# E07 - Player radar
+# E08 - Player radar
 
 ## What is wanted
 
 The heart of the product: each player rates themselves on a set of skills, their
 contacts rate them, and the radar chart shows it everywhere. It extends the profile
-screen of E05 with the self-rating and age.
+screen of E06 with the self-rating and age.
 
 ## Why
 
@@ -25,7 +25,7 @@ It is what distinguishes the product from any other match organiser.
 - Positions `outfield` and `goalkeeper`, each with its own configurable skills; a
   player may play both and has one radar per position (ADR 0002 section 9).
 - Self-rating is general only: set after creating the account, editable later.
-- Only contacts can rate each other (public figures are the exception, E15).
+- Only contacts can rate each other (public figures are the exception, E16).
 - A rater has one current rating per player, scope and position; rating again replaces
   it and the count does not grow.
 - Averages are Bayesian, per player, scope and position.

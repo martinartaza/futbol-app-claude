@@ -18,7 +18,7 @@ borró y su contenido pasó a E04 (tickets 0028 a 0032).
 - **Lista cerrada**: 12 idiomas de escritura latina, izquierda a derecha, cada uno con
   su nombre en sí mismo (`Português (Brasil)`).
 - **Estados**: `draft` → `active`, e `inactive`. La etapa de testers llega con los
-  testers (E05).
+  testers (E06).
 - **Versión de textos**: cambia también cuando cambia un idioma, así las apps vuelven a
   pedir.
 - **`bundled` de un idioma creado** en `catalogueTexts`: es el texto que muestra sin

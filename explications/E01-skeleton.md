@@ -577,7 +577,7 @@ En los dos la suite completa dio verde, sin regresiones.
 | 0007 F-9: el stub de UI tests de iOS llegaba a release | Refactor | `#if DEBUG`. |
 | 0007 F-10: el BFF mandaba versión 1 sin `BUILD_NUMBER` | Refactor | Falla si falta. |
 | 0007 F-11: "Actualizar" cerraba la app sin Play Store | Refactor | Cae a la web de Play. |
-| 0007 F-12 a F-15: caché de settings entre procesos, `Actor`, costo de consultas, navegación a Ingresar | Requerimiento | Preguntas abiertas de la E02 y la E05. |
+| 0007 F-12 a F-15: caché de settings entre procesos, `Actor`, costo de consultas, navegación a Ingresar | Requerimiento | Preguntas abiertas de la E02 y la E06. |
 | 0007 F-16: la campanita de iOS no se marcaba | Refactor | Barra `Navigation` arriba, como Android (encontrado probando a mano). |
 | 0009 F-1 a F-6: host fijo en un documento, fila "Releases", ADR 0004 sección 7, recarga del worker, lectura de `BACKEND_HOST` en el deploy, marcas de ngrok | Refactor | Documentos y `deploy.sh` corregidos. |
 
@@ -599,7 +599,7 @@ En los dos la suite completa dio verde, sin regresiones.
   (0005 AC-8) y la web en Vercel contra staging (0008 AC-6). El CI de los cuatro
   repositorios dio verde sobre `v0.1.9`.
 - E02 (backoffice): la caché de settings entre procesos y `Actor` en `app_config.set()`.
-- E05 (cuentas): el costo de las consultas y la navegación a Ingresar en Android e iOS.
+- E06 (cuentas): el costo de las consultas y la navegación a Ingresar en Android e iOS.
 - `docs/production-readiness.md`: publicación de builds y deploy del backend desde CI,
   backups, monitoreo.
 

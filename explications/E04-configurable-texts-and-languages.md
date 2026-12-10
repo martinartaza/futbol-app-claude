@@ -558,9 +558,9 @@ inglés.
 
 - Los textos de una funcionalidad (`feature:<sección>`) se editan en su sección del
   backoffice, desde la épica que la trae; la vista del traductor ya los agrupa.
-- La etapa "testers primero" de un idioma llega con los testers (E05).
+- La etapa "testers primero" de un idioma llega con los testers (E06).
 - Plurales (uno y otros) con el primer texto que cuente algo.
-- La preferencia de idioma pasa a la cuenta cuando llegue el login de usuarios (E05).
+- La preferencia de idioma pasa a la cuenta cuando llegue el login de usuarios (E06).
 - Las capturas e2e de Linux para CI, regrabadas en la próxima corrida.
 
 ## Cómo está hoy

@@ -12,7 +12,7 @@ Ticket: [`requirements/0026-choose-app-language.md`](../../requirements/0026-cho
 - **Dónde va el selector en la web**: en la sección Perfil, bajo su "Próximamente".
   La otra opción era la barra de navegación, pero ahí habría cambiado todas las
   capturas viejas del shell. Perfil es además donde va a quedar la preferencia cuando
-  llegue la cuenta (E05).
+  llegue la cuenta (E06).
 - **Cómo se guarda**: con una server action de Next.js (`chooseLanguage`) que pone la
   cookie `language` por un año. Al poner una cookie desde una server action, Next
   vuelve a dibujar la ruta, así que no hace falta `router.refresh()`.

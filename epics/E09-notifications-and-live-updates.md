@@ -1,14 +1,14 @@
 ---
-id: E08
+id: E09
 title: Notifications and live updates
 status: idea
 origin: Previous app (invitations with notifications), bootstrap session 2026-11-03
 adrs: ["0006"]
 requirements: []
-depends_on: [E06]
+depends_on: [E07]
 ---
 
-# E08 - Notifications and live updates
+# E09 - Notifications and live updates
 
 ## What is wanted
 

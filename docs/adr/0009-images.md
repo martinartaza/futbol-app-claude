@@ -11,7 +11,7 @@ superseded_by: null
 
 ## Context
 
-- Images appear in several epics: profile photos (E05), decorations of seasonal themes
+- Images appear in several epics: profile photos (E06), decorations of seasonal themes
   uploaded in the backoffice (E03), and later group crests, pitch photos and feed
   images.
 - The app starts with few users and must keep hosting costs low; it runs on one server

@@ -1,14 +1,14 @@
 ---
-id: E09
+id: E10
 title: Groups
 status: idea
 origin: Previous app (fulbito), bootstrap session 2026-11-03
 adrs: ["0002"]
 requirements: []
-depends_on: [E06, E07, E08]
+depends_on: [E07, E08, E09]
 ---
 
-# E09 - Groups
+# E10 - Groups
 
 ## What is wanted
 

@@ -47,7 +47,7 @@ decided*, *Open questions*, *Impact on the architecture*.
 Every epic is delivered on Android, iOS (Simulator until the paid Apple account) and
 web, every screen in every dynamic theme (E03) and with configurable texts in Spanish and
 English (E04); every epic after E02 adds its backoffice section. The first store
-release comes after E07, before notifications.
+release comes after E08, before notifications.
 
 | Id | Epic | Status | Origin |
 |---|---|---|---|
@@ -55,18 +55,19 @@ release comes after E07, before notifications.
 | [E02](E02-backoffice.md) | Backoffice and app configuration | done (`v0.2`) | Bootstrap |
 | [E03](E03-dynamic-themes.md) | Dynamic themes | done (`v0.3`) | Bootstrap |
 | [E04](E04-configurable-texts-and-languages.md) | Configurable texts and languages | done (`v0.4`) | Developer's plan |
-| [E05](E05-accounts-and-profile.md) | Accounts, social login and profile | defining | Bootstrap |
-| [E06](E06-contacts-network.md) | Contacts network | idea | Previous app |
-| [E07](E07-player-radar.md) | Player radar | idea | Previous app |
+| [E05](E05-base-framework.md) | Base framework | defining (`v0.5`) | Developer's plan |
+| [E06](E06-accounts-and-profile.md) | Accounts, social login and profile | defining | Bootstrap |
+| [E07](E07-contacts-network.md) | Contacts network | idea | Previous app |
+| [E08](E08-player-radar.md) | Player radar | idea | Previous app |
 | | **First store release, `1.1.0`** (ADR 0004 section 6) | | |
-| [E08](E08-notifications-and-live-updates.md) | Notifications and live updates | idea | Previous app |
-| [E09](E09-groups.md) | Groups | idea | Previous app |
-| [E10](E10-weekly-match.md) | Weekly match | idea | Previous app |
-| [E11](E11-feed.md) | Feed | idea | Previous app |
-| [E12](E12-awards.md) | Awards | idea | Previous app |
-| [E13](E13-announcements.md) | Announcements | idea | Previous app |
-| [E14](E14-pitches-and-tournaments.md) | Pitches and tournaments | idea | Developer's plan |
-| [E15](E15-professional-football.md) | Professional football | idea | Previous app, to reinvent |
+| [E09](E09-notifications-and-live-updates.md) | Notifications and live updates | idea | Previous app |
+| [E10](E10-groups.md) | Groups | idea | Previous app |
+| [E11](E11-weekly-match.md) | Weekly match | idea | Previous app |
+| [E12](E12-feed.md) | Feed | idea | Previous app |
+| [E13](E13-awards.md) | Awards | idea | Previous app |
+| [E14](E14-announcements.md) | Announcements | idea | Previous app |
+| [E15](E15-pitches-and-tournaments.md) | Pitches and tournaments | idea | Developer's plan |
+| [E16](E16-professional-football.md) | Professional football | idea | Previous app, to reinvent |
 
 ## Dependencies
 
@@ -75,19 +76,20 @@ flowchart TD
     E01[E01 Skeleton] --> E02[E02 Backoffice]
     E02 --> E03[E03 Dynamic themes]
     E03 --> E04[E04 Configurable texts and languages]
-    E04 --> E05[E05 Accounts and profile]
-    E05 --> E06[E06 Contacts network]
-    E06 --> E07[E07 Player radar]
-    E05 --> E07
-    E06 --> E08[E08 Notifications and live updates]
-    E07 --> E09[E09 Groups]
-    E08 --> E09
-    E09 --> E10[E10 Weekly match]
-    E10 --> E11[E11 Feed]
-    E08 --> E11
-    E09 --> E12[E12 Awards]
-    E03 --> E13[E13 Announcements]
-    E10 --> E14[E14 Pitches and tournaments]
-    E07 --> E15[E15 Professional football]
-    E07 --> R((First store release 1.1.0))
+    E04 --> E05[E05 Base framework]
+    E05 --> E06[E06 Accounts and profile]
+    E06 --> E07[E07 Contacts network]
+    E07 --> E08[E08 Player radar]
+    E06 --> E08
+    E07 --> E09[E09 Notifications and live updates]
+    E08 --> E10[E10 Groups]
+    E09 --> E10
+    E10 --> E11[E11 Weekly match]
+    E11 --> E12[E12 Feed]
+    E09 --> E12
+    E10 --> E13[E13 Awards]
+    E03 --> E14[E14 Announcements]
+    E11 --> E15[E15 Pitches and tournaments]
+    E08 --> E16[E16 Professional football]
+    E08 --> R((First store release 1.1.0))
 ```

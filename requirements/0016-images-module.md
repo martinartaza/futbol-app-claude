@@ -17,7 +17,7 @@ tag: v0.3.2
 ## Goal
 
 Seasonal themes need decorations (E03 T5), the store releases need app icons (T6) and
-profiles need photos (E05). This ticket builds the one way every image enters and leaves
+profiles need photos (E06). This ticket builds the one way every image enters and leaves
 the system (ADR 0009): an image is uploaded without saying what it is for, a worker makes
 it safe, keeps a clean master and writes fixed sizes, and a static server serves them
 with immutable caching. Later tickets add a use: a reference to an image and the list of
@@ -49,12 +49,12 @@ the images that meet that use's requirements.
 
 - The uses and their requirements: theme decorations (T5), app icons with the store PNGs
   derived from the master (T6), profile photos with the provider picture copy and the
-  camera upload (E05).
+  camera upload (E06).
 - Any table that references an image, the client GraphQL type `Image` with
   `url(size: ImageSize)`, the image component with its fallback in the three clients,
   and the sweep of unreferenced images: the first reference arrives with T5.
 - Android and iOS: no screen shows an image in this ticket.
-- Account deletion of image files (E05).
+- Account deletion of image files (E06).
 - The S3-compatible adapter (ADR 0009 section 9).
 
 ## Behaviour
@@ -194,7 +194,7 @@ in the menu for the permission `IMAGES`.
 | `images` | `master_key` | string, null | set when `ready` |
 | `images` | `variants` | jsonb, null | size name → key, set when `ready` |
 | `images` | `uploaded_by_kind` | string | `ActorKind` |
-| `images` | `uploaded_by_id` | uuid, null | user id (from E05) |
+| `images` | `uploaded_by_id` | uuid, null | user id (from E06) |
 | `images` | `uploaded_by_operator` | string, null | `super-admin` or the operator's email |
 | `images` | `created_at` | timestamptz | indexed (expiry job, list order) |
 | `images` | `updated_at` | timestamptz | |

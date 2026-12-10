@@ -13,7 +13,7 @@ Ticket: [`requirements/0010-backoffice-access.md`](../../requirements/0010-backo
   operarios en la base (0011). El rol `operator` existe desde este ticket sin permisos.
 - **Operarios en el 0011, no en el 0010**: sin un ABM no habría cómo crear un operario para
   probar su login a mano; se prueban juntos.
-- **Eventos, consumidores y dead letters**: pasaron a la E08, donde hay consumidores reales.
+- **Eventos, consumidores y dead letters**: pasaron a la E09, donde hay consumidores reales.
 - **Bloqueo por IP y por nombre de usuario**, con los contadores en la base: así todos los
   procesos ven el mismo bloqueo y cambiar solo la IP no lo saltea.
 - **Pantallas del backoffice del lado del cliente**: la sesión se pide desde el navegador a

@@ -35,8 +35,10 @@ English values. If a program reads it, English.
 
 ## Glossary
 
-`scripts/glossary.py` is the single source of truth for domain names. Need a term that
-is not there? **Add it to the glossary first**, then use it. One concept, one
+`scripts/glossary.py` is the single source of truth for domain names; it holds the
+general rules and reads the product's own words from `glossary.json` at the workspace
+root (ADR 0013). Need a term that is not there? **Add it to `glossary.json` first**, then
+use it. One concept, one
 translation. Domain terms are added as requirements introduce them, for example:
 
 | Spanish | English |

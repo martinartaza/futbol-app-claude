@@ -486,7 +486,7 @@ Migraciones: `backoffice_sign_in_failures`, `add_backoffice_operators` y
   contraseña), plantillas, un editor WYSIWYG y textos configurables, sin texto fijo en
   el frontend.
 - Cada épica suma su sección al backoffice (ADR 0007 §8); los eventos, consumidores y
-  dead letters llegan en la E08.
+  dead letters llegan en la E09.
 - El rol `operator` no tiene permisos todavía: cada sección nueva decide si lo tiene.
 - Las capturas de Linux de la web se generan en Linux (CI).
 

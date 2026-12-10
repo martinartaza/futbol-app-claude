@@ -71,10 +71,23 @@ control keeps role, focus and keyboard. The same concept on each client:
 On the web, new product UI follows the skill `modern-web-guidance` and targets Baseline
 "Widely available" (newer features behind `@supports` or a feature check).
 
+## Identity and local values (ADR 0013)
+
+- Each client has a git-ignored `.env` and a tracked `.env.example` (this product's real
+  values, no secrets). Identity, display name and backend URLs come only from there.
+- Android: code under the fixed namespace `app.base`; `build.gradle.kts` reads
+  `APP_ID`, `APP_DISPLAY_NAME`, `BACKEND_URL`, `BACKEND_URL_RELEASE`; code that needs the
+  installed package uses `context.packageName`.
+- iOS: `tools/env-to-xcconfig.sh` writes `Config/Local.xcconfig` from `.env`;
+  `project.yml` uses `$(APP_BUNDLE_ID)` and `$(APP_DISPLAY_NAME)`.
+- Web: `COMPOSE_PROJECT_NAME` names the compose project and the Traefik routers.
+- Tests use reserved example names (`api.example.test`), never a product name.
+- `scripts/check_identity.py` fails on a product name in tracked code.
+
 ## Android (`android/`)
 
 ```text
-android/app/src/main/java/com/sebastianartaza/fulbito/
+android/app/src/main/java/app/base/
   MainActivity.kt         entry: theme, navigation host
   core/                   network (Apollo client, headers), auth (Keystore token store),
                           preferences (DataStore), navigation

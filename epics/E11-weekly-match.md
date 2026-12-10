@@ -1,14 +1,14 @@
 ---
-id: E10
+id: E11
 title: Weekly match
 status: idea
 origin: Previous app (next match, teams, result), bootstrap session 2026-11-03
 adrs: ["0002"]
 requirements: []
-depends_on: [E09]
+depends_on: [E10]
 ---
 
-# E10 - Weekly match
+# E11 - Weekly match
 
 ## What is wanted
 
@@ -24,7 +24,7 @@ Signing up and picking teams is the weekly ritual the product supports.
 
 - Teams are compared outfield against outfield and goalkeeper against goalkeeper (ADR
   0002 section 9).
-- Sharing "players missing" to the feed waits for E11; the rest of this epic does not.
+- Sharing "players missing" to the feed waits for E12; the rest of this epic does not.
 
 ## Open questions
 
