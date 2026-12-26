@@ -65,7 +65,7 @@ ROLE = "role"
 COMPONENT = "component"
 BACKOFFICE = "backoffice"
 WEB_GENERATED = Path("web/src/generated")
-ANDROID_PACKAGE = "com.sebastianartaza.fulbito.ui.theme.generated"
+ANDROID_PACKAGE = "app.base.ui.theme.generated"
 ANDROID_TOKENS = Path("android/app/src/main/java", *ANDROID_PACKAGE.split("."), "Tokens.kt")
 ANDROID_SCHEMA = Path("android/app/src/main/graphql/schema.graphql")
 KOTLIN_TYPES = {
@@ -576,19 +576,24 @@ def render_tailwind_theme(types: dict[str, str]) -> str:
     return "\n".join([f"/* {HEADER} */", "@theme inline {", *entries, "}", ""])
 
 
-def render_typescript(tokens: dict[str, Token], fonts: tuple[str, ...]) -> str:
+def render_typescript(
+    tokens: dict[str, Token], fonts: tuple[str, ...], resolved: dict[str, dict[str, Any]]
+) -> str:
     """The typed accessor of the web tokens, with the type and kind of each.
 
     Args:
         tokens: every token by path.
         fonts: the bundled font families.
+        resolved: values per theme and path.
 
     Returns:
         A module with `TokenName`, `token(name)` (the CSS `var()`), `TOKEN_TYPES`,
-        `TOKEN_KINDS` and `BUNDLED_FONTS`.
+        `TOKEN_KINDS`, `BUNDLED_FONTS` and `TOKEN_VALUES` (the resolved white and dark
+        value of each, for drawing outside CSS, as the generated preview images do).
     """
     paths = sorted(tokens)
     names = [f'  | "{path}"' for path in paths]
+    themed = [line for theme in ("white", "dark") for line in values_of(theme, paths, resolved)]
     types = [f'  "{path}": "{tokens[path].type}",' for path in paths]
     kinds = [f'  "{path}": "{tokens[path].kind}",' for path in paths]
     return "\n".join(
@@ -619,8 +624,31 @@ def render_typescript(tokens: dict[str, Token], fonts: tuple[str, ...]) -> str:
             "/** The bundled font families a token or a seasonal theme may name. */",
             f"export const BUNDLED_FONTS: readonly string[] = {json.dumps(list(fonts))};",
             "",
+            "/** The resolved value of each token per theme, for drawing outside CSS. */",
+            'export const TOKEN_VALUES: Record<"white" | "dark", Record<TokenName, string>> = {',
+            *themed,
+            "};",
+            "",
         ]
     )
+
+
+def values_of(theme: str, paths: list[str], resolved: dict[str, dict[str, Any]]) -> list[str]:
+    """The lines of one theme in `TOKEN_VALUES`.
+
+    Args:
+        theme: `white` or `dark`.
+        paths: every token path, sorted.
+        resolved: values per theme and path.
+
+    Returns:
+        The theme's object, one line per token.
+    """
+    return [
+        f"  {theme}: {{",
+        *[f'    "{path}": {json.dumps(css_value(resolved[theme].get(path)))},' for path in paths],
+        "  },",
+    ]
 
 
 def render_contract(tokens: dict[str, Token], fonts: tuple[str, ...]) -> str:
@@ -992,7 +1020,7 @@ def outputs(
         files[BACKEND_CONTRACT] = render_contract(tokens, fonts).encode()
     if (root / "web").is_dir():
         files[WEB_GENERATED / "tokens.css"] = render_css(resolved).encode()
-        files[WEB_GENERATED / "tokens.ts"] = render_typescript(tokens, fonts).encode()
+        files[WEB_GENERATED / "tokens.ts"] = render_typescript(tokens, fonts, resolved).encode()
         files[WEB_GENERATED / "tailwind-theme.css"] = render_tailwind_theme(types).encode()
         files[WEB_GENERATED / "schema.graphql"] = (root / SCHEMA).read_bytes()
         files[WEB_GENERATED / "admin_schema.graphql"] = (root / ADMIN_SCHEMA).read_bytes()

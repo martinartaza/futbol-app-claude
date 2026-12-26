@@ -6,8 +6,8 @@ tag `v0.4.5`.
 ## Por qué se reabrió E04
 
 Después de probar web y backend, el usuario pidió sumar a E04 lo que estaba en la
-épica "Más idiomas" (E16): crear idiomas desde el backoffice, una pestaña por idioma,
-elegir el idioma desde Perfil en las tres plataformas y la vista de traductor. E16 se
+épica "Más idiomas" (E17): crear idiomas desde el backoffice, una pestaña por idioma,
+elegir el idioma desde Perfil en las tres plataformas y la vista de traductor. E17 se
 borró y su contenido pasó a E04 (tickets 0028 a 0032).
 
 ## Decisiones

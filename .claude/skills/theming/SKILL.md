@@ -61,7 +61,8 @@ the matching foreground. Pairs are checked for WCAG AA contrast.
    (ADR 0011); never a literal.
 6. Screenshot tests over the catalogue entries, in `es-AR` white and dark: Roborazzi
    (android), swift-snapshot-testing (ios), Playwright screenshots (web).
-7. Done = works on Android, iOS and web, in white and dark (six checks).
+7. Done = works on Android, iOS and web, in white and dark (six checks): the web in
+   the ticket's web phase, Android and iOS in its mobile phase (ADR 0004 section 6).
 
 The component appears in the backoffice theme editor by itself; the editor is never
 changed per component.

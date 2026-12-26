@@ -1,14 +1,14 @@
 ---
-id: E16
+id: E17
 title: Professional football
 status: idea
 origin: Previous app (public comparisons between players), bootstrap session 2026-11-03
 adrs: ["0002"]
 requirements: []
-depends_on: [E08]
+depends_on: [E09]
 ---
 
-# E16 - Professional football
+# E17 - Professional football
 
 ## What is wanted
 

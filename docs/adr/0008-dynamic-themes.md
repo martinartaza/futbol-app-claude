@@ -135,7 +135,8 @@ on native platforms.
 
 A ticket that adds or changes a component adds its tokens (and decoration slots, if any)
 to `base.json` in white and dark, adds its catalogue entry (section 9), and is done only
-when it works on Android, iOS and web in both (six checks). Screenshot tests per theme
+when it works on Android, iOS and web in both (six checks): the web phase checks the
+web in both, the mobile phase Android and iOS (ADR 0004 section 6). Screenshot tests per theme
 back the manual checks, taken from the catalogue entries: Roborazzi (Android),
 swift-snapshot-testing (iOS) and Playwright screenshots (web). Seasonal themes are
 covered by the editor's contrast check and preview, not by ticket tests.

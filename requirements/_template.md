@@ -86,8 +86,18 @@ New `.env` variables (default values) and whether the admin can override them.
 
 ## Implementation checklist
 
+Web phase (ADR 0004 section 6):
+
 - [ ] Backend
 - [ ] Migration generated with autogenerate and applied
-- [ ] App
+- [ ] Web
 - [ ] Tests for every acceptance criterion (one new test file per project)
 - [ ] Lint, types and the requirement's tests green
+- [ ] Approved by the developer on the web
+
+Mobile phase:
+
+- [ ] Android
+- [ ] iOS
+- [ ] Tests for every acceptance criterion (one new test file per project)
+- [ ] Lint and the requirement's tests green

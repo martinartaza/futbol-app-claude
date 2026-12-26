@@ -53,7 +53,7 @@ requirement 0002.
   through the `app_config` service (tests) or its default.
 - Persisted operations: they arrive with the first client skeleton that sends them.
 - The static image server of ADR 0009 (with E06).
-- GraphQL subscriptions and the live channel (E09).
+- GraphQL subscriptions and the live channel (E10).
 - Staging and production deployment.
 
 ## Behaviour

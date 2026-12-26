@@ -59,7 +59,8 @@ today.
 
 - Every Kotlin package of `app`, `release-icons` and `detekt-rules` moves once to the
   fixed namespace `app.base` (`app.base.ui`, `app.base.features`...), and so does the
-  Apollo package (`app.base.graphql`). `rootProject.name` becomes `app`. The namespace
+  Apollo package (`app.base.graphql`). `rootProject.name` becomes `base` (a root
+  named like its `:app` module would give two projects the same coordinates). The namespace
   is the same in every project born from the base and never changes again. Why: Kotlin
   needs it written in each file, so it must hold no product name.
 - `build.gradle.kts` reads `android/.env` (`KEY=value` lines) and sets `applicationId`
@@ -87,15 +88,20 @@ The store identity of `CLAUDE.md` is the `applicationId`; it keeps its value thr
 
 ### 4. Web and backend: compose names from `COMPOSE_PROJECT_NAME`
 
-The `name:` line leaves both docker compose files; Compose takes the project name from
-`COMPOSE_PROJECT_NAME` in `.env`. Traefik router and service labels are written as
-`${COMPOSE_PROJECT_NAME}-backend`, `${COMPOSE_PROJECT_NAME}-images`,
-`${COMPOSE_PROJECT_NAME}-web`, in local and staging.
+Both docker compose files name the project
+`name: ${COMPOSE_PROJECT_NAME:?copy .env.example to .env}`, so the name comes from `.env`
+and a missing value stops Compose (section 7). The value of an existing deployment never
+changes, because Compose names the volumes after it. Traefik router and service labels
+are written as `${COMPOSE_PROJECT_NAME}-backend` and `${COMPOSE_PROJECT_NAME}-images` in
+the backend (local and staging), and `${COMPOSE_PROJECT_NAME}` in the web, whose project
+name differs from the backend's (this product: `fulbito` and `fulbito-web`), so two
+projects never share containers and every router name is unique on the shared Traefik.
 
 ### 5. Scripts read the same values
 
-- `release.py` reads `APP_ID` from `android/.env`; `texts.py`, `sync_contracts.py`,
-  `catalogue.py` and `workflow.json` use the fixed `app/base` path.
+- `release.py`, `texts.py`, `sync_contracts.py`, `catalogue.py` and `workflow.json` use
+  the fixed namespace `app.base` and its path `app/base`; none of them needs the
+  `applicationId`, because component names follow the namespace.
 - `scripts/glossary.py` keeps the general rules; the product's own words (Spanish
   domain word to English identifier) move to `glossary.json` at the workspace root,
   which the base ships empty.
@@ -115,17 +121,20 @@ to .env". Why: a silent empty value builds an app with a wrong identity.
 
 ### 8. How it is enforced
 
-`scripts/check_identity.py` is a check of the workspace in `workflow.json`. It reads the
-identity values of the four `.env.example` files and fails when any of them (or the old
-package path) appears in a tracked file of a code project other than `.env.example` and
-the generated files. The architecture review checks the rule in the closing ticket.
+`scripts/check_identity.py` is a check of each code project and of the workspace
+(`scripts/`, `tests/`, `.claude/`) in `workflow.json`. It reads the identity values of
+the four `.env.example` files, and each `APP_ID` or `APP_BUNDLE_ID` also as a package
+path, and fails when one appears as a whole word in a tracked file other than
+`.env.example` and the generated files; tests assert that a value exists and is well
+formed, never the value itself. An identity value that is part of the namespace
+`app.base` is refused. The architecture review checks the rule in the closing ticket.
 
 ```mermaid
 flowchart LR
     E[".env per project"] --> G["Gradle: applicationId, app_name, BACKEND_URL"]
     E --> X["env-to-xcconfig.sh"] --> L["Local.xcconfig: bundle id, display name"]
     E --> C["docker compose: project and router names"]
-    E --> S["scripts: release.py"]
+    E --> S["check_identity.py: values of .env.example"]
     K["check_identity.py"] -.->|no identity literal| CODE["tracked code"]
 ```
 

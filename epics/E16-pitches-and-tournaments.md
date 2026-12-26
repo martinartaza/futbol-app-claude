@@ -1,14 +1,14 @@
 ---
-id: E15
+id: E16
 title: Pitches and tournaments
 status: idea
 origin: Developer's plan for the product, bootstrap session 2026-11-03
 adrs: ["0002"]
 requirements: []
-depends_on: [E11]
+depends_on: [E12]
 ---
 
-# E15 - Pitches and tournaments
+# E16 - Pitches and tournaments
 
 ## What is wanted
 

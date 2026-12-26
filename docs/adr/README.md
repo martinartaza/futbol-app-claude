@@ -48,3 +48,6 @@ file keeps the number with a short "removed" note.
 | [0011](0011-configurable-texts-and-languages.md) | Configurable texts and languages: one key contract, Spanish and English in code, more languages edited in the backoffice | accepted |
 | [0012](0012-screen-design-floorplans-and-interaction-rules.md) | Screen design: fixed floorplans and numbered interaction rules from professional standards, in the three clients | accepted |
 | [0013](0013-project-identity-from-the-environment.md) | Project identity from each project's .env, code under the fixed namespace app.base | accepted |
+| [0014](0014-offline-reads-in-the-mobile-apps.md) | Offline reads in the mobile apps: a local database synced from the backend, writes online only | accepted |
+| [0015](0015-continuous-deployment.md) | Continuous deployment: a push to main deploys the tested commit through a forced SSH command, with backup and rollback | accepted |
+| [0016](0016-api-protection.md) | API protection: bounded queries, trusted documents and rate limits | accepted |

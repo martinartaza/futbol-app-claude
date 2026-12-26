@@ -6,7 +6,7 @@ Ticket: [`requirements/0002-backend-events.md`](../../requirements/0002-backend-
 ## Alternativas y elección
 
 - **Para qué sirve.** No es un log (la historia vive en las tablas `*_changes` de
-  cada módulo, ADR 0002) ni la comunicación con los dispositivos (E09): es la cañería
+  cada módulo, ADR 0002) ni la comunicación con los dispositivos (E10): es la cañería
   para que un módulo reaccione a lo que pasó en otro sin llamarlo, sin perder la
   reacción. Se evaluó posponerlo hasta el primer consumidor real (YAGNI); el usuario
   eligió hacerlo ahora, en la E01.

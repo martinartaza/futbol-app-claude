@@ -4,7 +4,7 @@
       "path": "android",
       "label": "android",
       "section": "Android",
-      "requires": "local.properties",
+      "requires": ".env",
       "source": [
         "app/src/main/**/*.kt",
         "app/src/main/**/*.xml",
@@ -22,7 +22,8 @@
       "no_tests_exit_codes": [5],
       "checks": [
         { "name": "detekt", "command": ["./gradlew", "--quiet", "detekt"] },
-        { "name": "android-lint", "command": ["./gradlew", "--quiet", ":app:lintDebug"] }
+        { "name": "android-lint", "command": ["./gradlew", "--quiet", ":app:lintDebug"] },
+        { "name": "identity", "command": ["python3", "../scripts/check_identity.py", "."] }
       ],
       "reuse_guard": {
         "globs": [
@@ -39,13 +40,13 @@
           "edit": "deny"
         },
         {
-          "glob": "app/src/main/java/com/sebastianartaza/fulbito/ui/theme/generated/*",
+          "glob": "app/src/main/java/app/base/ui/theme/generated/*",
           "generator": "sync_contracts",
           "how": "Change design-tokens/base.json and run `python3 scripts/sync_contracts.py` from the workspace root (requirement 0003).",
           "edit": "deny"
         },
         {
-          "glob": "app/src/main/java/com/sebastianartaza/fulbito/ui/text/generated/*",
+          "glob": "app/src/main/java/app/base/ui/text/generated/*",
           "generator": "sync_contracts",
           "how": "Change texts/base.json and run `python3 scripts/sync_contracts.py` from the workspace root (requirement 0024).",
           "edit": "deny"
@@ -90,7 +91,8 @@
         {
           "name": "lint-rules",
           "command": ["swift", "run", "--quiet", "--package-path", "LintRules", "lint-rules", "App", "Packages"]
-        }
+        },
+        { "name": "identity", "command": ["python3", "../scripts/check_identity.py", "."] }
       ],
       "on_edit": [
         {
@@ -128,6 +130,12 @@
           "how": "Apollo creates each custom scalar once as a typealias and never overwrites it: edit it by hand only to read a scalar the typealias cannot (requirement 0024, JSON)."
         },
         {
+          "glob": "Packages/API/operations.json",
+          "generator": "apollo-ios-cli",
+          "how": "Run `./apollo-ios-cli generate` from ios/Packages/ after changing an operation; then `python3 scripts/register_operations.py local` (requirement 0045).",
+          "edit": "deny"
+        },
+        {
           "glob": "Packages/API/Generated/**",
           "generator": "apollo-ios-cli",
           "how": "Run `./apollo-ios-cli generate` from ios/Packages/ after changing an operation or the schema (install it once with `swift package --allow-writing-to-package-directory --allow-network-connections all apollo-cli-install`).",
@@ -162,6 +170,12 @@
           "generator": "release",
           "how": "Set the release's icons in the backoffice (Versiones) and run `python3 scripts/release.py <version>` from the workspace root (requirement 0022).",
           "edit": "deny"
+        },
+        {
+          "glob": "Config/Local.xcconfig",
+          "generator": "env-to-xcconfig",
+          "how": "Change ios/.env and run `tools/env-to-xcconfig.sh` (or `xcodegen generate`) from ios/ (requirement 0035).",
+          "edit": "deny"
         }
       ]
     },
@@ -187,7 +201,8 @@
       "checks": [
         { "name": "eslint", "command": ["pnpm", "--silent", "lint"] },
         { "name": "typescript", "command": ["pnpm", "--silent", "typecheck"] },
-        { "name": "prettier", "command": ["pnpm", "--silent", "format:check"] }
+        { "name": "prettier", "command": ["pnpm", "--silent", "format:check"] },
+        { "name": "identity", "command": ["python3", "../scripts/check_identity.py", "."] }
       ],
       "on_edit": [
         {
@@ -276,9 +291,11 @@
       "test_command": [".venv/bin/pytest", "-q"],
       "no_tests_exit_codes": [5],
       "checks": [
-        {"name": "ruff", "command": [".venv/bin/ruff", "check", "."]},
+        {"name": "ruff", "command": [".venv/bin/ruff", "check", "--no-cache", "."]},
+        {"name": "ruff format", "command": [".venv/bin/ruff", "format", "--check", "--no-cache", "."]},
         {"name": "mypy", "command": [".venv/bin/mypy"]},
-        {"name": "import-linter", "command": [".venv/bin/lint-imports"]}
+        {"name": "import-linter", "command": [".venv/bin/lint-imports"]},
+        {"name": "identity", "command": ["python3", "../scripts/check_identity.py", "."]}
       ],
       "on_edit": [
         {
@@ -348,7 +365,9 @@
           "name": "ruff",
           "command": ["uvx", "ruff==0.17.5", "check", "scripts", ".claude/hooks", "tests"]
         },
-        {"name": "contracts", "command": ["python3", "scripts/sync_contracts.py", "--check"]}
+        {"name": "contracts", "command": ["python3", "scripts/sync_contracts.py", "--check"]},
+        {"name": "identity", "command": ["python3", "scripts/check_identity.py", "scripts", "tests", ".claude"]},
+        {"name": "operation-costs", "command": ["backend/.venv/bin/python", "scripts/check_operation_costs.py"]}
       ],
       "on_edit": [
         {

@@ -23,6 +23,24 @@ Requirement: `$ARGUMENTS`
 - If the status is `done`, ask what they want changed: that is a new requirement.
 - Read the whole requirement, its epic, the ADRs it names, and re-read `CLAUDE.md` rules.
 
+## Two phases: web first, then mobile
+
+A requirement with UI is built in two phases inside the same ticket (ADR 0004
+section 6), each one the whole loop below with its own TDD task:
+
+1. **Web phase** (`tdd.py start NNNN-slug-web`): backend and web. The user tests on
+   the web and asks for changes; each round updates the requirement first, then the
+   tests (with the user's permission) and the code. The phase ends when the user says
+   the web is approved ("web aprobado"): `tdd.py done`, the requirement stays
+   `approved`, nothing is committed.
+2. **Mobile phase** (`tdd.py start NNNN-slug-mobile`): Android and iOS, from the
+   requirement as the web phase left it. Red tests, OK, code, ready to test on the
+   emulator and the simulator. When the user says the ticket is finished, close it
+   (section *Ready to commit*).
+
+A requirement without web UI (backend only, mobile only) has one phase. Never write
+Android or iOS code during the web phase.
+
 ## Implementation loop
 
 TDD at the user's pace (skill `testing`): tests first, the user approves, then code.
@@ -31,8 +49,9 @@ TDD at the user's pace (skill `testing`): tests first, the user approves, then c
    tests. Find the files in `docs/agent/codebase-map.md` before searching the code.
    Proceed unless the plan reveals a decision the requirement did not settle; then ask.
    A doubtful design decision is raised **now**, not left for the review.
-2. **Start the task**: `python3 scripts/tdd.py start NNNN-slug`. Phase red.
-3. **Tests first**, in **one new test file** per project: at least one per acceptance
+2. **Start the task**: `python3 scripts/tdd.py start NNNN-slug-web` (or `-mobile`;
+   `NNNN-slug` when there is one phase). Phase red.
+3. **Tests first**, in **one new test file** per project of the phase: at least one per acceptance
    criterion (`AC-n` in the test name or docstring). Run them; they must fail for the
    right reason. Only these tests run during the ticket; the full suite runs in the
    epic's closing ticket.
@@ -62,9 +81,10 @@ Closing has two moments: ready to test, then ready to commit.
 - Verify every acceptance criterion against a passing test or a manual check you
   actually ran (say which).
 - **UI tickets** (ADR 0008 section 7): new or changed components have their tokens in
-  white and dark in `design-tokens/base.json`, screenshot tests in both themes on every
-  client, and the summary lists the six checks (Android, iOS, web × white, dark) with
-  which ones you ran and which the user still has to try.
+  white and dark in `design-tokens/base.json`, screenshot tests in both themes on the
+  phase's clients, and the summary lists the phase's checks (web × white, dark; then
+  Android, iOS × white, dark) with which ones you ran and which the user still has to
+  try. In the web phase, end with "Listo para probar en web."
 - Keep `status: approved` (it becomes `done` when the user, after testing, says it is
   finished). Add an *Implementation notes* section: files touched, migrations
   generated, deviations agreed with the user.

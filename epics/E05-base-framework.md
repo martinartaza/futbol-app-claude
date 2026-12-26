@@ -1,11 +1,11 @@
 ---
 id: E05
 title: Base framework
-status: defining
+status: done
 version: v0.5
 origin: Developer's plan, 2026-12-09
 adrs: ["0004", "0013"]
-requirements: []
+requirements: ["0033", "0034", "0035", "0036", "0037"]
 depends_on: [E01, E02, E03, E04]
 ---
 

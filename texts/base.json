@@ -795,6 +795,6652 @@
           ]
         }
       }
+    },
+    "sign-in.continue-google": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SignInScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Continuar con Google"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Continue with Google"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sign-in.continue-github": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SignInScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Continuar con GitHub"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Continue with GitHub"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sign-in.test-users": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SignInScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Entrar como usuario de prueba"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sign in as a test user"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sign-in.failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SignInScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos iniciar sesión. Probá de nuevo."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not sign you in. Try again."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sign-in.empty": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SignInScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Todavía no hay formas de entrar configuradas."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "There are no ways to sign in set up yet."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "test-users.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:TestUsersScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Usuarios de prueba"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Test users"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "test-users.failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:TestUsersScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos cargar los usuarios de prueba. Probá de nuevo."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not load the test users. Try again."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.sign-out": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cerrar sesión"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sign out"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.sign-out-confirm": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "¿Cerrar sesión en este dispositivo?"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sign out on this device?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.cancel": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancelar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancel"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.sign-out-failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos cerrar la sesión. Probá de nuevo."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not sign you out. Try again."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "offline-banner.message": {
+      "type": "plain",
+      "variables": {
+        "time": "text"
+      },
+      "where": "catalogue:OfflineBanner",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sin conexión · Actualizado "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "time"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Offline · Updated "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "time"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "avatar.label": {
+      "type": "plain",
+      "variables": {
+        "name": "text"
+      },
+      "where": "catalogue:Avatar",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Foto de "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "name"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Photo of "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "name"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.edit": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Editar perfil"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Edit profile"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.sessions": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Mis sesiones"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "My sessions"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.delete-account": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Eliminar cuenta"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Delete account"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.change-photo": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cambiar foto"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Change photo"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.reactivated": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Tu cuenta se reactivó."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Your account was reactivated."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.photo-failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos subir la foto."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not upload the photo."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.retry": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reintentar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Try again"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "edit-profile.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:EditProfileScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Editar perfil"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Edit profile"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "edit-profile.name": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:EditProfileScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Nombre"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Name"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "edit-profile.save": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:EditProfileScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Guardar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Save"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "edit-profile.cancel": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:EditProfileScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancelar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancel"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "edit-profile.name-required": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:EditProfileScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Escribí tu nombre."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Type your name."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "edit-profile.name-too-long": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:EditProfileScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Usá hasta 50 caracteres."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Use up to 50 characters."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "edit-profile.failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:EditProfileScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos guardar el nombre. Probá de nuevo."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not save the name. Try again."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "edit-profile.offline": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:EditProfileScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sin conexión. Conectate para guardar."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Offline. Connect to save."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "photo-menu.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PhotoMenu",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Foto de perfil"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Profile photo"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "photo-menu.gallery": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PhotoMenu",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Elegir de la galería"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Choose from gallery"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "photo-menu.camera": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PhotoMenu",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sacar foto"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Take photo"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "photo-menu.remove": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PhotoMenu",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Quitar foto"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Remove photo"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "photo-menu.cancel": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PhotoMenu",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancelar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancel"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "delete-account.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:DeleteAccountDialog",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Eliminar cuenta"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Delete account"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "delete-account.message": {
+      "type": "plain",
+      "variables": {
+        "days": "text"
+      },
+      "where": "catalogue:DeleteAccountDialog",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Se cierra la sesión en todos tus dispositivos. Si volvés a entrar en los próximos "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "days"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " días, tu cuenta se reactiva; después se borran tus datos."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You are signed out on every device. If you sign in again within the next "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "days"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " days, your account is reactivated; after that your data is erased."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "delete-account.confirm": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:DeleteAccountDialog",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Eliminar cuenta"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Delete account"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "delete-account.cancel": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:DeleteAccountDialog",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancelar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancel"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "delete-account.failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:DeleteAccountDialog",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos eliminar la cuenta. Probá de nuevo."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not delete the account. Try again."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "delete-account.unreachable": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:DeleteAccountDialog",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos conectar con el servidor."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not reach the server."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "delete-account.retry": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:DeleteAccountDialog",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reintentar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Retry"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.photo-remove-failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos quitar la foto."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not remove the photo."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sessions.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SessionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Mis sesiones"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "My sessions"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sessions.current": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SessionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Este dispositivo"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "This device"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sessions.last-used": {
+      "type": "plain",
+      "variables": {
+        "time": "text"
+      },
+      "where": "catalogue:SessionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Último uso: "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "time"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Last used: "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "time"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sessions.close": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SessionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cerrar sesión"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sign out"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sessions.close-confirm": {
+      "type": "plain",
+      "variables": {
+        "device": "text"
+      },
+      "where": "catalogue:SessionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "¿Cerrar la sesión de "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "device"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "?"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sign out "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "device"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sessions.close-others": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SessionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cerrar las demás sesiones"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sign out other sessions"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sessions.close-others-confirm": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SessionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "¿Cerrar las demás sesiones?"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sign out every other session?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sessions.cancel": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SessionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancelar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancel"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sessions.failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SessionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos cargar tus sesiones."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not load your sessions."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sessions.retry": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SessionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reintentar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Try again"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sessions.offline": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SessionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sin conexión. Conectate para ver tus sesiones."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Offline. Connect to see your sessions."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "contacts.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ContactsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Contactos"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Contacts"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "contacts.invite": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ContactsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Invitar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Invite"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "contacts.empty": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ContactsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Todavía no tenés contactos. Invitá a alguien por su alias."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You have no contacts yet. Invite someone by their alias."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "contacts.more": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ContactsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Más opciones"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "More options"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "contacts.blocked": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ContactsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Bloqueados"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Blocked"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "contacts.offline": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ContactsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sin conexión. Conectate para invitar."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Offline. Connect to invite."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "contacts.failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ContactsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos cargar la lista."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not load the list."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "contacts.retry": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ContactsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reintentar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Try again"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person-row.alias": {
+      "type": "plain",
+      "variables": {
+        "alias": "text"
+      },
+      "where": "catalogue:PersonRow",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "@"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "@"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Invitar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Invite"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.alias": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Alias o nombre"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Alias or name"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.hint": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Escribí al menos 2 letras del alias o del nombre."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Type at least 2 letters of the alias or the name."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.no-results": {
+      "type": "plain",
+      "variables": {
+        "text": "text"
+      },
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No encontramos a nadie con «"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "text"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "»."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We found nobody matching “"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "text"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "”."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.send": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Invitar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Invite"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.already-contact": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ya es tu contacto"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Already your contact"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.already-sent": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ya le enviaste una solicitud"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You already sent a request"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.received": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Te envió una solicitud"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sent you a request"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.accept": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Aceptar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Accept"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.reinvite-not-yet": {
+      "type": "plain",
+      "variables": {
+        "alias": "text",
+        "date": "text"
+      },
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Vas a poder invitar a @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " de nuevo desde el "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "date"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You can invite @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " again from "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "date"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.sent": {
+      "type": "plain",
+      "variables": {
+        "alias": "text"
+      },
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Le enviamos la solicitud a @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We sent the request to @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos completar la acción. Probá de nuevo."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not complete the action. Try again."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.close": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cerrar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Close"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "rate-limited.message": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RateLimitedMessage",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Hiciste muchos intentos. Probá de nuevo en un rato."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You tried too many times. Try again in a while."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "bell.label": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:NotificationsBell",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Notificaciones"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Notifications"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "bell.label-count": {
+      "type": "plain",
+      "variables": {
+        "count": "text"
+      },
+      "where": "catalogue:NotificationsBell",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Notificaciones, "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "count"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " solicitudes"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Notifications, "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "count"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " requests"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "bell.many": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:NotificationsBell",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "9+"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "9+"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "notifications.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:NotificationsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Notificaciones"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Notifications"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests-row.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RequestsRow",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Solicitudes"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Requests"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests-row.none": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RequestsRow",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No tenés solicitudes"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You have no requests"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "notifications.inbox": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:NotificationsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Próximamente"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Coming soon"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "notifications.inbox-body": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:NotificationsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Acá vas a ver los avisos de tus partidos y grupos."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Here you will see the news of your matches and groups."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RequestsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Solicitudes"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Requests"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests.received": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RequestsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Recibidas"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Received"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests.sent": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RequestsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Enviadas"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sent"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests.accept": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RequestsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Aceptar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Accept"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests.decline": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RequestsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Rechazar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Decline"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests.more": {
+      "type": "plain",
+      "variables": {
+        "name": "text"
+      },
+      "where": "catalogue:RequestsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Más opciones de "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "name"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "More options for "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "name"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests.cancel": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RequestsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancelar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancel"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests.cancel-confirm": {
+      "type": "plain",
+      "variables": {
+        "alias": "text",
+        "days": "text"
+      },
+      "where": "catalogue:RequestsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "¿Cancelar la solicitud a @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "? Vas a poder invitar de nuevo en "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "days"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " días."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancel the request to @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "? You can invite again in "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "days"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " days."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests.accepted": {
+      "type": "plain",
+      "variables": {
+        "alias": "text"
+      },
+      "where": "catalogue:RequestsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ahora @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " es tu contacto."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "@"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " is now your contact."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests.declined": {
+      "type": "plain",
+      "variables": {
+        "alias": "text"
+      },
+      "where": "catalogue:RequestsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Rechazaste la solicitud de @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You declined the request of @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests.undo": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RequestsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Deshacer"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Undo"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests.empty-received": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RequestsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No tenés solicitudes recibidas."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You have no received requests."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "requests.empty-sent": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RequestsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No enviaste solicitudes."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You have not sent requests."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.contact-since": {
+      "type": "plain",
+      "variables": {
+        "date": "text"
+      },
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Contactos desde el "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "date"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Contacts since "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "date"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.sent": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Solicitud enviada"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Request sent"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.blocked": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Bloqueaste a esta persona"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You blocked this person"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.invite": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Invitar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Invite"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.accept": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Aceptar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Accept"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.decline": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Rechazar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Decline"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.unblock": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Desbloquear"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Unblock"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.more": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Más opciones"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "More options"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.remove": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Eliminar contacto"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Remove contact"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.remove-confirm": {
+      "type": "plain",
+      "variables": {
+        "alias": "text"
+      },
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "¿Eliminar a @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " de tus contactos? No le avisamos."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Remove @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " from your contacts? We do not tell them."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.remove-action": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Eliminar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Remove"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.block": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Bloquear"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Block"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.block-confirm": {
+      "type": "plain",
+      "variables": {
+        "alias": "text"
+      },
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "¿Bloquear a @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "? No va a poder encontrarte ni invitarte. No le avisamos."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Block @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "? They will not be able to find or invite you. We do not tell them."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.unblock-confirm": {
+      "type": "plain",
+      "variables": {
+        "alias": "text"
+      },
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "¿Desbloquear a @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "?"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Unblock @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.cancel-request": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancelar solicitud"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancel request"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.back": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Volver"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Go back"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "person.not-found": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PersonScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No encontramos a esta persona."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not find this person."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "blocked.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:BlockedScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Bloqueados"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Blocked"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "blocked.empty": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:BlockedScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No bloqueaste a nadie."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You have not blocked anyone."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.change-alias": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cambiar alias"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Change alias"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "change-alias.alias": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAlias",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Alias"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Alias"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "change-alias.help": {
+      "type": "plain",
+      "variables": {
+        "days": "text"
+      },
+      "where": "catalogue:ProfileAlias",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Letras, números, punto y guion bajo. Tu alias anterior queda reservado para vos "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "days"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " días."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Letters, numbers, dot and underscore. Your previous alias stays held for you for "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "days"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " days."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "change-alias.save": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAlias",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Guardar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Save"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "change-alias.taken": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAlias",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ese alias ya está en uso."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "That alias is already in use."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "change-alias.reserved": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAlias",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ese alias no se puede usar."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "That alias cannot be used."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "change-alias.invalid": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAlias",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Usá de 3 a 30 letras, números, punto o guion bajo, sin punto al principio ni al final."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Use 3 to 30 letters, numbers, dots or underscores, with no dot at the start or the end."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "change-alias.limit": {
+      "type": "plain",
+      "variables": {
+        "max": "text",
+        "date": "text"
+      },
+      "where": "catalogue:ProfileAlias",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ya cambiaste el alias "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "max"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " veces. Vas a poder cambiarlo desde el "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "date"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You already changed the alias "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "max"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " times. You can change it from "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "date"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "change-alias.saved": {
+      "type": "plain",
+      "variables": {
+        "alias": "text"
+      },
+      "where": "catalogue:ProfileAlias",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Tu alias ahora es @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Your alias is now @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "change-alias.failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAlias",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos guardar el alias. Probá de nuevo."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not save the alias. Try again."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "change-alias.offline": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAlias",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sin conexión. Conectate para guardar."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Offline. Connect to save."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "people.show-more": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ContactsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ver más"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Show more"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Invitación"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Invitation"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.invites": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Te invita a sumarte a su red."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Invites you to join their network."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.join": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sumarme a su red"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Join their network"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.sign-in": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ingresá para sumarte."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sign in to join."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.invalid": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Este enlace ya no es válido."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "This link no longer works."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.go-home": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ir al inicio"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Go home"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.own": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Este es tu enlace de invitación."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "This is your invite link."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.joined": {
+      "type": "plain",
+      "variables": {
+        "alias": "text"
+      },
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ahora @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " es tu contacto."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "@"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " is now your contact."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.go-contacts": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ir a Contactos"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Go to Contacts"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.open-app": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Abrir en la app"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Open in the app"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.google-play": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Disponible en Google Play"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Get it on Google Play"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.error": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos sumarte. Probá de nuevo."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not add you. Try again."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.retry": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reintentar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Try again"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.offline": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sin conexión. Conectate para sumarte."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Offline. Connect to join."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.preview-call": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Unite a mi red"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Join my network"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invitation.preview-title": {
+      "type": "plain",
+      "variables": {
+        "name": "text",
+        "appName": "text"
+      },
+      "where": "catalogue:InvitationScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "name"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " te invita a su red en "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "appName"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "name"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " invites you to their network on "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "appName"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "share.link": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ShareLinkButtons",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Compartir enlace"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Share link"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "share.copy-link": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ShareLinkButtons",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Copiar enlace"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Copy link"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "share.link-copied": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ShareLinkButtons",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Copiamos el enlace."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Link copied."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "share.whatsapp": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ShareLinkButtons",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "WhatsApp"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "WhatsApp"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "share.instagram": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ShareLinkButtons",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Instagram"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Instagram"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "share.link-copied-instagram": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ShareLinkButtons",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Copiamos el enlace, pegalo en Instagram."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Link copied, paste it in Instagram."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.reset-link": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Restablecer enlace"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reset link"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.reset-confirm": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "¿Restablecer tu enlace? El enlace anterior deja de funcionar."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reset your link? The previous link stops working."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.reset": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Restablecer"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reset"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.reset-cancel": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancelar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancel"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.link-reset": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Restablecimos tu enlace."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Your link was reset."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.share-text": {
+      "type": "plain",
+      "variables": {
+        "appName": "text",
+        "url": "text"
+      },
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sumate a mi red en "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "appName"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": ": "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "url"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Join my network on "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "appName"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": ": "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "url"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "suggestions.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SuggestionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sugerencias"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Suggestions"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "suggestions.row-title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ContactsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sugerencias"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Suggestions"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "suggestions.reason-one": {
+      "type": "plain",
+      "variables": {
+        "first": "text"
+      },
+      "where": "catalogue:SuggestionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Contacto de "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "first"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Contact of "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "first"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "suggestions.reason-two": {
+      "type": "plain",
+      "variables": {
+        "first": "text",
+        "second": "text"
+      },
+      "where": "catalogue:SuggestionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Contacto de "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "first"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " y "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "second"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Contact of "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "first"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " and "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "second"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "suggestions.reason-more": {
+      "type": "plain",
+      "variables": {
+        "first": "text",
+        "second": "text",
+        "more": "text"
+      },
+      "where": "catalogue:SuggestionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Contacto de "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "first"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "second"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " y "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "more"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " más"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Contact of "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "first"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "second"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " and "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "more"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " more"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "suggestions.dismiss": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SuggestionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Descartar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Dismiss"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "suggestions.dismissed": {
+      "type": "plain",
+      "variables": {
+        "alias": "text"
+      },
+      "where": "catalogue:SuggestionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Descartamos la sugerencia de @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We dismissed the suggestion of @"
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "alias"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "suggestions.empty": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SuggestionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No tenemos sugerencias por ahora. Cuando sumes contactos vamos a sugerirte gente que quizás conozcas."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We have no suggestions for now. As you add contacts we will suggest people you may know."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "suggestions.failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SuggestionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos cargar las sugerencias."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not load the suggestions."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "suggestions.retry": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SuggestionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reintentar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Try again"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "suggestions.offline": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:SuggestionsScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Conectate para ver sugerencias."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Connect to see suggestions."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "invite.suggestions": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:InviteSheet",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sugerencias"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Suggestions"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.appear-in-suggestions": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Aparecer en sugerencias"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Appear in suggestions"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.appear-in-suggestions-help": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Si lo apagás, no te sugerimos a otras personas. Tus contactos ven a quién conocés."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "If you turn it off, we do not suggest you to other people. Your contacts see who you know."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "profile.appear-in-suggestions-failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:ProfileAccount",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos guardar el cambio."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We could not save the change."
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   }
 }

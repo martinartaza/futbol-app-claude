@@ -48,7 +48,7 @@ without the secrets ever being readable again. Every change says who made it.
   appear in sign-in yet.
 - Other providers (Apple with iOS, the rest later): one more declared setting group
   and one more tab each.
-- The dynamic themes editor (E03) and the event machinery views (E09).
+- The dynamic themes editor (E03) and the event machinery views (E10).
 - Settings history in the backoffice (a list of the changes): the rows are written now,
   their `DataList` comes when a section needs it.
 

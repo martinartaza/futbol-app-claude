@@ -47,7 +47,8 @@ decided*, *Open questions*, *Impact on the architecture*.
 Every epic is delivered on Android, iOS (Simulator until the paid Apple account) and
 web, every screen in every dynamic theme (E03) and with configurable texts in Spanish and
 English (E04); every epic after E02 adds its backoffice section. The first store
-release comes after E08, before notifications.
+release comes after E10, so it ships with the contacts network, the radar and system
+notifications.
 
 | Id | Epic | Status | Origin |
 |---|---|---|---|
@@ -55,19 +56,22 @@ release comes after E08, before notifications.
 | [E02](E02-backoffice.md) | Backoffice and app configuration | done (`v0.2`) | Bootstrap |
 | [E03](E03-dynamic-themes.md) | Dynamic themes | done (`v0.3`) | Bootstrap |
 | [E04](E04-configurable-texts-and-languages.md) | Configurable texts and languages | done (`v0.4`) | Developer's plan |
-| [E05](E05-base-framework.md) | Base framework | defining (`v0.5`) | Developer's plan |
-| [E06](E06-accounts-and-profile.md) | Accounts, social login and profile | defining | Bootstrap |
-| [E07](E07-contacts-network.md) | Contacts network | idea | Previous app |
-| [E08](E08-player-radar.md) | Player radar | idea | Previous app |
+| [E05](E05-base-framework.md) | Base framework | done (`v0.5`) | Developer's plan |
+| [E06](E06-accounts-and-profile.md) | Accounts, social login and profile | done (`v0.6`) | Bootstrap |
+| [E07](E07-continuous-deployment-to-staging.md) | Continuous deployment to staging | done (`v0.7`) | Developer's plan |
+| [E08](E08-contacts-network.md) | Contacts network | done (`v0.8`) | Previous app |
+| [E09](E09-player-radar.md) | Player radar | idea | Previous app |
+| [E10](E10-notifications-and-live-updates.md) | Notifications | idea | Previous app |
 | | **First store release, `1.1.0`** (ADR 0004 section 6) | | |
-| [E09](E09-notifications-and-live-updates.md) | Notifications and live updates | idea | Previous app |
-| [E10](E10-groups.md) | Groups | idea | Previous app |
-| [E11](E11-weekly-match.md) | Weekly match | idea | Previous app |
-| [E12](E12-feed.md) | Feed | idea | Previous app |
-| [E13](E13-awards.md) | Awards | idea | Previous app |
-| [E14](E14-announcements.md) | Announcements | idea | Previous app |
-| [E15](E15-pitches-and-tournaments.md) | Pitches and tournaments | idea | Developer's plan |
-| [E16](E16-professional-football.md) | Professional football | idea | Previous app, to reinvent |
+| [E11](E11-groups.md) | Groups | idea | Previous app |
+| [E12](E12-weekly-match.md) | Weekly match | idea | Previous app |
+| [E13](E13-feed.md) | Feed | idea | Previous app |
+| [E14](E14-awards.md) | Awards | idea | Previous app |
+| [E15](E15-announcements.md) | Announcements | idea | Previous app |
+| [E16](E16-pitches-and-tournaments.md) | Pitches and tournaments | idea | Developer's plan |
+| [E17](E17-professional-football.md) | Professional football | idea | Previous app, to reinvent |
+| [E18](E18-monitoring.md) | Monitoring | idea | Developer's plan |
+| [E19](E19-following-public-profiles.md) | Following public profiles | idea | Developer, defining E08 suggestions |
 
 ## Dependencies
 
@@ -78,18 +82,23 @@ flowchart TD
     E03 --> E04[E04 Configurable texts and languages]
     E04 --> E05[E05 Base framework]
     E05 --> E06[E06 Accounts and profile]
-    E06 --> E07[E07 Contacts network]
-    E07 --> E08[E08 Player radar]
-    E06 --> E08
-    E07 --> E09[E09 Notifications and live updates]
-    E08 --> E10[E10 Groups]
-    E09 --> E10
-    E10 --> E11[E11 Weekly match]
-    E11 --> E12[E12 Feed]
-    E09 --> E12
-    E10 --> E13[E13 Awards]
-    E03 --> E14[E14 Announcements]
-    E11 --> E15[E15 Pitches and tournaments]
-    E08 --> E16[E16 Professional football]
-    E08 --> R((First store release 1.1.0))
+    E06 --> E07[E07 Continuous deployment to staging]
+    E07 --> E08[E08 Contacts network]
+    E08 --> E09[E09 Player radar]
+    E06 --> E09
+    E08 --> E10[E10 Notifications]
+    E09 --> E11[E11 Groups]
+    E10 --> E11
+    E11 --> E12[E12 Weekly match]
+    E12 --> E13[E13 Feed]
+    E10 --> E13
+    E11 --> E14[E14 Awards]
+    E03 --> E15[E15 Announcements]
+    E12 --> E16[E16 Pitches and tournaments]
+    E09 --> E17[E17 Professional football]
+    E08 --> E18[E18 Monitoring]
+    E13 --> E19[E19 Following public profiles]
+    E17 --> E19
+    E10 --> R((First store release 1.1.0))
+    E09 --> R
 ```

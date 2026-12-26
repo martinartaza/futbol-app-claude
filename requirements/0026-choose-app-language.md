@@ -49,7 +49,7 @@ Spanish (Argentina) or English, and the app keeps that choice.
 - Keeping the choice in the profile on the server and sending it at sign-in (accounts,
   E06).
 - An in-app control on Android and iOS (the system setting is the platform's place).
-- More languages (E16).
+- More languages (E17).
 
 ## Behaviour
 

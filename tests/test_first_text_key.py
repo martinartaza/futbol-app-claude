@@ -44,9 +44,7 @@ TEXTS = Path("texts/base.json")
 BACKEND_CONTRACT = Path("backend/app/modules/app_config/text_contract.json")
 BACKEND_TEXTS = Path("backend/app/modules/app_config/generated_texts.py")
 WEB_TEXTS = Path("web/src/generated/texts.ts")
-ANDROID_TEXTS = Path(
-    "android/app/src/main/java/com/sebastianartaza/fulbito/ui/text/generated/Texts.kt"
-)
+ANDROID_TEXTS = Path("android/app/src/main/java/app/base/ui/text/generated/Texts.kt")
 IOS_TEXTS = Path("ios/Packages/UI/Text/Generated/Texts.swift")
 GENERATED = (BACKEND_CONTRACT, BACKEND_TEXTS, WEB_TEXTS, ANDROID_TEXTS, IOS_TEXTS)
 KEY = "coming-soon.body"
@@ -234,7 +232,7 @@ def test_ac1_bold_italic_and_link_are_accepted(workspace: Path) -> None:
     """AC-1: the four marks and nodes of the schema pass."""
     value = document(
         text("Próximamente.", BOLD, {"type": "italic"}),
-        text(" Mirá ", {"type": "link", "attrs": {"href": "https://fulbito.app"}}),
+        text(" Mirá ", {"type": "link", "attrs": {"href": "https://example.com"}}),
         variable("screen"),
         variable("app.version"),
     )
@@ -303,7 +301,7 @@ def test_ac2_the_android_accessor_and_bundled_values(workspace: Path) -> None:
 
     source = (workspace / ANDROID_TEXTS).read_text()
 
-    assert "package com.sebastianartaza.fulbito.ui.text.generated" in source
+    assert "package app.base.ui.text.generated" in source
     assert "fun comingSoonBody(screen: String, appVersion: String): TextCall" in source
     assert "Estamos preparando" in source and "We are getting" in source
 

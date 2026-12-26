@@ -109,7 +109,8 @@ propose, and wait.
 
 ## Writing tests
 
-- **One new test file per ticket** (requirement or bug): the user reviews every red test
+- **One new test file per ticket and project** (requirement or bug; a UI ticket's web
+  phase writes the backend and web files, its mobile phase the Android and iOS ones): the user reviews every red test
   before approving and one file is easier to follow. Extra rounds append to it.
 - Every acceptance criterion gets at least one test, named or documented with its id
   (`test_ac2_hidden_matches_are_not_listed`).

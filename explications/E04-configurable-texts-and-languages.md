@@ -131,7 +131,7 @@ claves) y quedan en la URL (`q`, `sin-traducir=1`).
 ### Idiomas creados desde el backoffice
 
 Al probar los tres primeros tickets, el desarrollador pidió sumar a esta épica lo que
-estaba en "Más idiomas" (E16). E04 se reabrió con los tickets 0028 a 0032.
+estaba en "Más idiomas" (E17). E04 se reabrió con los tickets 0028 a 0032.
 
 - **Dónde se guardan**: se barajaron una tabla nueva y los settings de `app_config`.
   Se eligieron los settings (`language:<tag>` con `fallback` y `status`), que heredan
@@ -567,4 +567,7 @@ inglés.
 
 | Pieza | Hoy | Cambió en |
 |---|---|---|
-| Toda esta épica | Igual que en esta épica. | — |
+| Toda esta épica | Igual que en esta épica, salvo las filas de abajo. | — |
+| Código de Android (`app/src/main/java/com/sebastianartaza/fulbito/...`, `app/src/test/...`, `detekt-rules/...`) | Vive bajo el namespace fijo `app.base` (`app/src/main/java/app/base/...`, `detekt-rules/.../app/base/detekt/`), mismo código y mismas carpetas debajo; el `applicationId` sale de `android/.env` (`APP_ID`). | E05 (`v0.5.2`) |
+| Selector de idioma en Perfil (`src/app/(shell)/profile/page.tsx`) | Perfil es la pantalla real del usuario (foto, nombre, sesiones, baja) y el campo de idioma vive en ella. | E06 (`v0.6.1`, `v0.6.3`) |
+| Idiomas ofrecidos (`src/core/texts/get-texts.ts`, `app_config/api.py`) | Los idiomas solo para testers llegan a los testers; la web los pide con el access token. | E06 (`v0.6.3`) |

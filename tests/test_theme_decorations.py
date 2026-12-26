@@ -37,9 +37,7 @@ from test_component_catalogue import (
 from test_theme_editor import ENTRIES, TOKENS
 
 CONTRACT = Path("backend/app/modules/app_config/token_contract.json")
-ANDROID_TOKENS = Path(
-    "android/app/src/main/java/com/sebastianartaza/fulbito/ui/theme/generated/Tokens.kt"
-)
+ANDROID_TOKENS = Path("android/app/src/main/java/app/base/ui/theme/generated/Tokens.kt")
 IOS_TOKENS = Path("ios/Packages/UI/Theme/Generated/Tokens.swift")
 WEB_TOKENS = Path("web/src/generated/tokens.ts")
 WEB_CSS = Path("web/src/generated/tokens.css")

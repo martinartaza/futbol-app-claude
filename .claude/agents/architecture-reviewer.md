@@ -55,12 +55,14 @@ language checkers) already ran. Focus on what they cannot see:
 6. **Tests**: acceptance criteria without a test; tests that only assert mocks were
    called; code that seems written only to make a test pass; real external services.
 7. **Migrations**: model changes without a generated migration, or a migration edited by
-   hand without the user's approval.
+   hand without the user's approval; a migration that breaks the previous commit (a
+   rename or drop of something the previous code still reads, a `NOT NULL` column
+   without default), against ADR 0015 rule 8 (expand and contract).
 8. **Requirement fit**: behaviour that contradicts the requirement or goes beyond its
    scope; for a bug, anything beyond the smallest fix.
 9. **Client contract**: hand-written copies of backend types instead of types generated
    from `schema.graphql`;
-   business data cached on the device longer than the ADR allows.
+   business data kept on the device beyond what ADR 0014 allows.
 10. **Design tokens**: literal colors, fonts, sizes or radii in components.
 11. **Unfinished screens**: a screen that pretends to work instead of saying
     "Próximamente".
@@ -129,6 +131,12 @@ Stack-specific items (ADR 0004, skills `app-architecture`, `theming`,
     screen sheet, or a rule exception without its reason. On the web, new product UI
     using a feature outside Baseline "Widely available" without `@supports` or a
     feature check.
+25. **Offline reads (ADR 0014)**: a mobile screen or view model calling Apollo instead
+    of reading the local database through its repository; a write queued, retried
+    later or applied locally before the server answers; an action enabled without
+    connection; a value computed and stored in the local database; a synced table
+    without `sync_xid` or a sync cursor other than the snapshot xmin; a local database
+    or cursor not wiped on sign-out; business data persisted by the web.
 
 ## Report
 

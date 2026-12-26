@@ -64,7 +64,7 @@ season outside the app, on the home screen.
 - Contrast check (WCAG AA), preview, and activation between a start and an end date.
   The stage for testers first arrives with users, in E06.
 - The apps re-read the active theme when they return to the foreground; the live
-  signal of ADR 0006 arrives with E09.
+  signal of ADR 0006 arrives with E10.
 - **This epic builds the `images` module** (ADR 0009): storage on the server disk,
   signed uploads, the worker's variants and the static server. It is the first epic
   that needs images; E06 reuses it for profile photos.

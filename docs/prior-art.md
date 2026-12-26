@@ -43,6 +43,22 @@ between deploys or products lives in the environment, never in the code. Used: o
 `.env` per code project holds the identity and the backend URLs (ADR 0013). Reference:
 Adam Wiggins, The Twelve-Factor App (2011), "III. Config".
 
+**DRY, one source per value.** Every piece of knowledge has one authoritative place.
+Used: inside one project a `.env` value is written once, and a value derived from it (a
+host plus a fixed route, the same id under another name) is computed in code (skill
+`env-variables`). Reference: Andrew Hunt and David Thomas, The Pragmatic Programmer
+(1999), "The Evils of Duplication".
+
+**Open Graph protocol.** `og:` meta tags (title, description, image) that messaging apps
+and social networks read to draw a link's preview card; a 1200 x 630 image is shown
+large. Used: the invite link page and its generated preview image (requirement 0047,
+`next/og`). Reference: Facebook, The Open Graph protocol (ogp.me, 2010).
+
+**WhatsApp Click to Chat.** A `https://wa.me/?text=<encoded text>` link opens WhatsApp
+(app or WhatsApp Web) with the message written, the contact left to choose. Used: the
+web's WhatsApp button for an invite link (requirement 0047). Reference: WhatsApp Help
+Center, "How to use click to chat".
+
 **dotenv files.** A git-ignored `.env` of `KEY=value` lines loaded at start, with a
 tracked `.env.example` as its template. Used: the four code projects (ADR 0013).
 Reference: Brandon Keepers, Ruby `dotenv` (2012).
@@ -108,6 +124,13 @@ editors never overwrite each other silently. Used: saving a seasonal theme's ove
 (requirement 0019). Reference: Martin Fowler, *Patterns of Enterprise Application
 Architecture* (2002), "Optimistic Offline Lock"; HTTP `If-Match` with ETags (RFC 9110).
 
+**Triadic closure.** Two people with a contact in common tend to become contacts, so
+"people you may know" ranks candidates by the contacts they share with the viewer,
+from signals kept per path (contact in common, later group or match in common). Used:
+suggestions (requirement 0048). Reference: Mark Granovetter, "The Strength of Weak
+Ties" (1973); David Easley and Jon Kleinberg, *Networks, Crowds, and Markets* (2010),
+chapter 3.
+
 ## Authorisation and login
 
 **Role-based access control (RBAC) with scopes.** Permissions come from roles, and a
@@ -154,7 +177,11 @@ Reference: Microsoft Azure Architecture Center, "Cache-Aside pattern".
 
 **Trusted proxy for the client address.** `X-Forwarded-For` is believed only when it
 comes from a known proxy; here the proxy proves itself with a shared secret header.
-Used: the backoffice sign-in lockout, ADR 0007 section 2. Reference: RFC 7239
+Because Traefik rewrites `X-Forwarded-For` for callers it does not trust, the web's
+server also sends the address in its own header, `X-Web-Client-Address`, as CDNs do
+with `True-Client-IP` (Akamai) and `CF-Connecting-IP` (Cloudflare).
+Used: the backoffice sign-in lockout, ADR 0007 section 2; the rate limits per IP,
+ADR 0016 section 3. Reference: RFC 7239
 (Forwarded HTTP Extension), its security considerations; OWASP Authentication Cheat
 Sheet on throttling by IP.
 
@@ -179,6 +206,32 @@ for each consumer, retries and dead letters. Used: ADR 0006 section 3. Reference
 *Enterprise Integration Patterns* (publish-subscribe channel, dead letter channel);
 AWS's SNS-to-SQS fan-out pattern.
 
+**Event Notification.** An event says only that something changed; whoever cares reads
+the current state from its owner. Used: the live signals of `myUpdates` carry a topic,
+never the changed data (ADR 0006 section 7). Reference: Martin Fowler, "What do you mean
+by Event-Driven?" (2017), as opposed to Event-Carried State Transfer.
+
+**Recipient List.** A router computes the list of recipients of each message and sends
+it to each one. Used: each event type declares who receives its live signal, in the
+module that owns it (ADR 0006 section 7). Reference: Gregor Hohpe and Bobby Woolf,
+*Enterprise Integration Patterns* (2003), "Recipient List".
+
+**Ticket-based WebSocket authentication.** The page gets a short-lived, single-use
+ticket through its authenticated HTTP session and presents it when opening the socket,
+since browsers cannot add headers to a WebSocket. Used: the web's live connection, whose
+tokens stay in `HttpOnly` cookies (ADR 0006 section 7). Reference: Heroku Dev Center,
+"WebSocket Security"; Slack's `rtm.connect`. No more formal name.
+
+**Exponential backoff with jitter.** Each retry waits about twice as long as the last,
+with a random part, so many clients do not reconnect at the same instant. Used: the
+live connection of the three clients (ADR 0006 section 7). Reference: AWS Architecture
+Blog, "Exponential Backoff and Jitter" (Marc Brooker, 2015).
+
+**Leader election between browser tabs.** One tab holds a shared resource through a
+named lock and passes what it receives to the other tabs over a broadcast channel.
+Used: one live socket per browser (ADR 0006 section 7). Reference: MDN, Web Locks API
+and Broadcast Channel API.
+
 **Valet Key.** The server hands out a short-lived, limited permission (a signed URL) so
 the client talks to storage directly. Used: image uploads (ADR 0009 section 3).
 Reference: Microsoft, *Cloud Design Patterns*, "Valet Key" (around 2014); AWS S3
@@ -202,6 +255,30 @@ removed while in use. Used: ADR 0003 section 2. Reference: graphql.org best prac
 instead of the query text. Used: ADR 0003 section 4. Reference: Apollo's documentation
 on persisted queries; Marc-André Giroux, *Production Ready GraphQL* (2020).
 
+**Trusted documents (persisted query safelisting).** Only the operations registered
+from each client build's manifest run; anything else is refused. Used: ADR 0016
+section 2. Reference: The Guild, "Trusted Documents"; Apollo GraphOS, "Persisted
+queries" (safelisting), not to be confused with Automatic Persisted Queries.
+
+**Query cost analysis.** Each field costs points and lists multiply by their page size;
+an operation over the budget is refused before it runs. Used: ADR 0016 section 1.
+Reference: GitHub GraphQL API, "Rate limits and node limits"; Shopify, "Calculated
+query cost"; IBM, GraphQL Cost Directives specification; OWASP GraphQL Cheat Sheet.
+
+**Fixed window rate limiting.** A counter per key and time window; over the limit the
+request gets 429 with `Retry-After`. Used: general limits and business quotas, ADR 0016
+sections 3 and 4. Reference: OWASP API Security Top 10 (2023), API4 "Unrestricted
+Resource Consumption"; RFC 6585; Stripe Engineering, "Scaling your API with rate
+limiters".
+
+**Username quarantine.** A released handle stays held for its previous owner for a
+period before anyone else can take it, against impersonation. Used: alias of E08.
+Reference: no formal name; practice of Instagram and Twitter/X.
+
+**Invitation withdrawal period.** A declined invitation is not told to its sender, who
+may withdraw it but invite again only after a period. Used: contacts of E08. Reference:
+no formal name; LinkedIn's invitations.
+
 **DataLoader.** Batches and caches the loads of one request to avoid N+1 queries. Used:
 ADR 0003 section 7. Reference: Facebook's `dataloader` library (2015).
 
@@ -222,6 +299,30 @@ filters only by the columns each query declares; any other key is refused. Used:
 to validate sort and filter parameters against an allow-list.
 
 ## Clients and design
+
+**Unidirectional data flow with typed UI events.** A screen receives its state and sends
+every user action through one callback carrying a typed action, instead of one callback
+per action. Used: Android and iOS `InviteSheet`, `PersonScreen`, `RequestsScreen`
+(requirement 0044). Reference: Android Developers, "UI events" in the app architecture
+guide (around 2021); Model-View-Intent (Hannes Dorfmann, around 2016); Slack Circuit's
+`eventSink`.
+
+**Stale-while-revalidate.** A screen shows the copy it already has at once and reads
+the fresh one in the background, replacing it when it arrives. Used: the web's network
+screens (Solicitudes, Contactos, Bloqueados, Persona) and the bell, with Apollo's
+`cache-and-network` (requirement 0046). Reference: RFC 5861, "HTTP Cache-Control
+Extensions for Stale Content" (Mark Nottingham, 2010); Vercel SWR.
+
+**Search as you type (typeahead) with debounce.** The list of matches updates while the
+user types, from a minimum length, and the request leaves only after typing pauses for
+a short interval. Used: Invitar, 300 ms from two characters (requirement 0044).
+Reference: Instagram and X user search; Jakob Nielsen on search-as-you-type
+(Nielsen Norman Group); the debounce of Lodash and RxJS `debounceTime`.
+
+**Trigram indexes for substring search.** PostgreSQL's `pg_trgm` splits text into
+three-character pieces so a GIN index answers `LIKE '%text%'`. Used: users' alias and
+name without accents, `searchPeople` (requirement 0044). Reference: PostgreSQL
+documentation, "pg_trgm" (contrib module since 8.x, LIKE support since 9.1).
 
 **Floorplans.** A fixed set of screen types (list, object, form, wizard, overview),
 each with fixed places for title, back, primary and secondary actions. Used: ADR 0012
@@ -435,7 +536,28 @@ enables one `activity-alias` of the main activity and disables the others
 section 10, requirement 0022. Reference: Android `<activity-alias>` manifest element;
 Apple, "Alternate app icons" (iOS 10.3, 2017).
 
+**Offline-first with online-only writes.** The app reads from a local database that is
+the single source of truth for its screens, and the network only refreshes it; writes
+go to the server at once and are disabled without connection. Used: ADR 0014 sections 1
+and 2. Reference: Android Developers, "Build an offline-first app" (data layer guide,
+write strategies).
+
+**Incremental sync with a cursor.** A full download first, then only the changes since
+a token the server returned. Used: ADR 0014 section 3. Reference: Google Calendar API
+incremental sync (`syncToken`); Microsoft Graph delta queries; Martin Kleppmann,
+Designing Data-Intensive Applications (2017), chapter 11.
+
+**Snapshot xmin as sync cursor.** Rows stamped with their transaction id, and the
+cursor set to the oldest running transaction, so rows committed out of order are never
+skipped. Used: ADR 0014 section 3. Reference: PostgreSQL documentation, "Transaction ID
+and Snapshot Information Functions". It has no formal pattern name.
+
 ## Process
+
+**Prototype first (build, measure, learn).** The design is tried and corrected on the
+quickest medium before the costly builds start. Used: every UI ticket is built and
+approved on the web before Android and iOS (ADR 0004 section 6). Reference: Jeff
+Gothelf, *Lean UX* (2013); Eric Ries, *The Lean Startup* (2011).
 
 **Test-driven development.** A failing test first, then the code that makes it pass.
 Used: `scripts/tdd.py`, skill `testing`. Reference: Kent Beck, *Test-Driven
@@ -476,6 +598,31 @@ that changes between deploys lives in the environment, and the environments stay
 alike as possible. Used: host names only in each `.env`, the same images and migrations
 locally and on staging (ADR 0004 section 7). Reference: Adam Wiggins, The Twelve-Factor
 App (12factor.net, 2011).
+
+**Deployment pipeline with gated stages.** Every change goes through automated stages
+(checks, tests) and only a change that passed them is deployed, the very commit that
+was tested. Used: `backend/.github/workflows/deploy.yml` on push to `main` (ADR 0015).
+Reference: Jez Humble and David Farley, *Continuous Delivery* (2010).
+
+**Deployment environments with protection rules.** Secrets, the deployed version and
+the approval rules of a target live in a named environment. Used: the GitHub
+environment `staging` (ADR 0015). Reference: GitHub documentation, "Using environments
+for deployment".
+
+**OpenSSH forced command.** A key in `authorized_keys` pinned to one command with
+`command=` and `restrict`, whatever the client asks. Used: `github_user` runs only
+`/usr/local/bin/deploy-staging <sha>` (ADR 0015). Reference: OpenSSH, `sshd(8)`,
+AUTHORIZED_KEYS FILE FORMAT.
+
+**Backup before migration, restore on failed deploy.** A database dump taken right
+before a deploy, restored when the deploy fails after changing the schema. Used:
+`tools/deploy.sh` and `tools/restore.sh` (ADR 0015). Reference: Jez Humble and David
+Farley, *Continuous Delivery* (2010), chapter 12, "Managing Data".
+
+**Expand and contract (parallel change).** A schema change split in an additive step
+and a later removal, so the previous code keeps working in between. Used: every
+migration (ADR 0015 rule 8, skill `migrations`). Reference: Danilo Sato,
+"ParallelChange" (martinfowler.com, 2014).
 
 **Design patterns as named, discovered solutions.** Patterns name solutions that
 practitioners kept finding independently. Reference: Gamma, Helm, Johnson and

@@ -36,11 +36,15 @@ The developer approves it with the requirement. A screen is never built without 
 - Visible label above each field, optional fields marked, one column (R-FORM-4).
 - Validation after leaving the field or on `Guardar`; error under the field; focus to
   the first error (R-FORM-5). `Guardar` shows progress, cannot be pressed twice,
-  confirms with a snackbar or toast (R-FORM-6).
+  confirms with a snackbar or toast (R-FORM-6). The values of one screen are edited the same way;
+  a short value of the screen's own record is edited in place with its pencil (R-FORM-7).
 - **At most one primary action** (R-ACTION-1). Destructive actions confirm naming verb
   and object, or run with `Deshacer` (R-ACTION-2). Add and edit records in a dialog or
   sheet, never inline (R-ACTION-3). Hidden when never allowed, disabled with the
-  reason when allowed later (R-ACTION-4).
+  reason when allowed later (R-ACTION-4). Button labels short and fixed, never with a
+  name, alias, date or place: `Sumarme a su red`, `Sumarme al partido`; the data goes in
+  the content above, and a label that does not fit wraps, never cut (R-ACTION-5, every
+  invitation).
 - Every state designed (R-STATE-1); feedback in 0.1 s, progress from 1 s, cancel over
   10 s (R-STATE-2); each message in its place, success never in a dialog (R-STATE-3).
 - WCAG 2.2 AA, accessible names, visible focus (R-A11Y-1); targets 48 dp / 44 pt /

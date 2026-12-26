@@ -675,3 +675,9 @@ Migraciones: `84c1e05018dc`, `90a1cc0694d9`, `09da05cffa6b`, `d889318b2624`,
 |---|---|---|
 | Toda esta épica | Igual que en esta épica, salvo las filas de abajo. | — |
 | Módulo Hilt de `appconfig` en Android | `ThemeModule.kt` ya no existe: es `features/appconfig/data/AppConfigModule.kt`, que también cablea textos e idiomas. | E04 (`v0.4.4`) |
+| Código de Android (`app/src/main/java/com/sebastianartaza/fulbito/...`, `app/src/test/...`, `detekt-rules/...`) | Vive bajo el namespace fijo `app.base` (`app/src/main/java/app/base/...`, `detekt-rules/.../app/base/detekt/`), mismo código y mismas carpetas debajo; el `applicationId` sale de `android/.env` (`APP_ID`). | E05 (`v0.5.2`) |
+| Íconos por versión en Android (`release-icons/...`) | `release.py` genera los alias `app.base.ReleaseIcon<id>` sobre `app.base.MainActivity` y `ReleaseIcons.kt` en `release-icons/src/main/java/app/base/releaseicons/`. | E05 (`v0.5.2`) |
+| Compose de backend y web (`docker-compose.yml`) | Los routers de Traefik (backend, imágenes, web) se nombran desde `COMPOSE_PROJECT_NAME`. | E05 (`v0.5.1`, `v0.5.4`) |
+| Tema vigente (`app_config/service.py`, `Themes.tsx`, `src/core/theme/active-theme.ts`) | Un tema puede activarse solo para testers (`testers_only`); el tema que recibe cada cliente depende de si el usuario es tester, y la web lo pide con el access token. | E06 (`v0.6.3`) |
+| Imágenes (`images/models.py`, `images/service.py`) | `uploaded_by_id` es FK a `users`; `import_remote` copia la foto del proveedor del login. | E06 (`v0.6.2`, `v0.6.4`) |
+| Subida firmada (`app/modules/images/router.py`) | Los orígenes permitidos salen de `WEB_ORIGINS` (antes `IMAGES_UPLOAD_ORIGINS`), la misma variable que usa el socket en vivo. | E08 (`v0.8.4`) |

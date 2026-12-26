@@ -13,7 +13,7 @@ superseded_by: null
 
 - The product has screens on Android, iOS and web (ADR 0004) and a web backoffice
   (ADR 0007). Most of the screens are still to be designed: sign-in and profile (E06),
-  contacts (E07), the radar (E08), groups and the weekly match (E10, E11) and the rest.
+  contacts (E08), the radar (E09), groups and the weekly match (E11, E12) and the rest.
 - Coding agents design screens from what they saw most: amateur code. In iTuc the
   developer corrected the same mistakes more than once (two forms or two lists sharing a
   page, a list under other content, records typed inline, several save buttons) and
@@ -136,6 +136,12 @@ developer approves it there.
 - **R-FORM-6** `Guardar` shows that it is working and cannot be pressed twice; when it
   ends, a short message confirms it (snackbar or toast) and the form stays as saved.
   *(Nielsen, visibility of system status)*
+- **R-FORM-7** The values of one screen are edited the same way. A short value of the
+  screen's own record (the name, the alias in Perfil) is edited in place: its pencil
+  turns it into a field and itself into a save button, with the help or the error
+  under the field; never one value in place and its neighbour in a dialog or sheet.
+  *(developer, 2026-12-20; Nielsen, consistency and standards; inline edit in
+  Atlassian Design System and Salesforce Lightning)*
 
 **Actions**
 
@@ -150,6 +156,13 @@ developer approves it there.
 - **R-ACTION-4** An action the user cannot take now is hidden when it never applies to
   them, and shown disabled with the reason nearby when it applies later (a role, a
   date). *(Apple HIG; Nielsen Norman Group on disabled buttons)*
+- **R-ACTION-5** A button label is short and fixed: the verb and, at most, a generic
+  object (`Sumarme a su red`, `Sumarme al partido`), never data of variable length (a
+  name, an alias, a date, a place). The data shows in the content above the button,
+  which the label refers to. A label that still does not fit (another language, a text
+  edited in the backoffice) wraps onto a second line, never overflows nor is cut. This
+  holds for every invitation (network, group, match, tournament). *(developer,
+  2026-12-23; Material 3 buttons, labels short and on one line; Apple HIG buttons)*
 
 **States and feedback**
 

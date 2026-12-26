@@ -43,7 +43,7 @@ Ticket: [`requirements/0027-close-e04.md`](../../requirements/0027-close-e04.md)
 - **detekt**: al sumar la navegación por enlaces, el `Scaffold` del shell quedó con
   demasiados parámetros. Se separó en `ShellScaffold`, que calcula la sección elegida
   por su cuenta.
-- **Cobertura de la tipografía**: el chequeo pasó a E16, donde aparecen idiomas con
+- **Cobertura de la tipografía**: el chequeo pasó a E17, donde aparecen idiomas con
   otros acentos. El ADR 0011 lo dice.
 - **Varios `Guardar` en la página**: quedó anotado como excepción de R-ACTION-1 en
   0024, porque cada texto se guarda solo.

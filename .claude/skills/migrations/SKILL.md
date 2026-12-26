@@ -41,6 +41,21 @@ Read the generated file entirely between generating and upgrading.
 If the file is wrong because the model is wrong: fix the model, delete the file (the
 hook asks the user), and generate again. Never "fix" a migration to hide a model mistake.
 
+## Compatible with the previous commit (ADR 0015 rule 8)
+
+A deploy that fails rolls back to the previous commit, and when the database stays
+migrated that commit runs on the newer schema. So every migration keeps the previous
+commit working (expand and contract):
+
+- add tables, nullable columns or columns with a `server_default`, and indexes in one
+  ticket;
+- rename or drop a column or table only in a later ticket, once no deployed code reads
+  the old shape;
+- a migration that cannot follow this is raised with the user before generating it.
+
+The database dump taken before each deploy (ADR 0015 rule 6) is the safety net, not the
+plan.
+
 ## Starting over (development only)
 
 `docker compose down -v` deletes the database volume: ask the user before running it.

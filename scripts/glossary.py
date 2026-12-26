@@ -4,11 +4,19 @@
 suggests its English name. Add a term **before** using it in code: one concept, one
 translation. Keys are lowercase ASCII (no accents); plurals may be listed apart.
 
-The generic words below are kept from earlier projects; the domain terms are added by
-the project as requirements introduce them.
+The generic words below travel with every project born from the base. The product's own
+words live in `glossary.json` at the workspace root (ADR 0013); `GLOSSARY` holds both,
+and a word listed in both is an error.
 """
 
-GLOSSARY: dict[str, str] = {
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+PRODUCT_GLOSSARY = Path(__file__).resolve().parents[1] / "glossary.json"
+
+GENERIC: dict[str, str] = {
     "usuario": "user",
     "usuarios": "users",
     "contrasena": "password",
@@ -48,32 +56,24 @@ GLOSSARY: dict[str, str] = {
     "sincronizar": "sync",
     "validar": "validate",
     "procesar": "process",
-    "fulbito": "group",
-    "fulbitos": "groups",
-    "grupo": "group",
-    "grupos": "groups",
-    "miembro": "member",
-    "miembros": "members",
-    "invitado": "guest",
-    "invitados": "guests",
-    "invitacion": "invitation",
-    "partido": "match",
-    "partidos": "matches",
-    "inscripcion": "registration",
-    "equipo": "team",
-    "resultado": "result",
-    "contacto": "contact",
-    "contactos": "contacts",
-    "habilidad": "skill",
-    "habilidades": "skills",
-    "puesto": "position",
-    "arquero": "goalkeeper",
-    "calificacion": "rating",
-    "autopercepcion": "self_rating",
-    "promedio": "average",
-    "chimentos": "feed",
-    "comparacion": "comparison",
-    "famoso": "public_figure",
-    "torneo": "tournament",
-    "cancha": "pitch",
 }
+
+
+def product_words(path: Path) -> dict[str, str]:
+    """The product's own words, empty when the workspace has no `glossary.json`.
+
+    Raises:
+        ValueError: a word of the file is also a generic word.
+    """
+    if not path.is_file():
+        return {}
+    words: dict[str, str] = json.loads(path.read_text(encoding="utf-8"))
+    repeated = sorted(set(words) & set(GENERIC))
+    if repeated:
+        raise ValueError(
+            f"{path.name} repeats generic words of scripts/glossary.py: {', '.join(repeated)}"
+        )
+    return words
+
+
+GLOSSARY: dict[str, str] = {**GENERIC, **product_words(PRODUCT_GLOSSARY)}

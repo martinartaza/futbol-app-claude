@@ -486,7 +486,7 @@ Migraciones: `backoffice_sign_in_failures`, `add_backoffice_operators` y
   contraseña), plantillas, un editor WYSIWYG y textos configurables, sin texto fijo en
   el frontend.
 - Cada épica suma su sección al backoffice (ADR 0007 §8); los eventos, consumidores y
-  dead letters llegan en la E09.
+  dead letters llegan en la E10.
 - El rol `operator` no tiene permisos todavía: cada sección nueva decide si lo tiene.
 - Las capturas de Linux de la web se generan en Linux (CI).
 
@@ -497,3 +497,8 @@ Migraciones: `backoffice_sign_in_failures`, `add_backoffice_operators` y
 | Toda esta épica | Igual que en esta épica, salvo las filas de abajo. | — |
 | Layout del backoffice (`src/app/backoffice/layout.tsx`) | Ya no existe: el tema fijo lo ponen `src/app/backoffice/(shell)/layout.tsx` y `src/app/backoffice/sign-in/layout.tsx`, y el CSS está en `src/backoffice/theme.module.css`. | E03 (`v0.3.1`) |
 | Contexto y permisos del API admin (`admin_context.py`, `backoffice_permissions.py`) | El contexto agrupa las consultas por fila con DataLoaders (overrides, íconos, temas de una versión); hay permisos nuevos `CATALOGUE`, `IMAGES`, `THEMES` y `RELEASES`, que tienen el super admin y los operadores. | E03 (`v0.3.1` a `v0.3.9`) |
+| Compose del backend (`docker-compose.yml`) | El nombre del proyecto y de los routers sale de `COMPOSE_PROJECT_NAME` en `backend/.env`. | E05 (`v0.5.1`) |
+| Backoffice: secciones y Ajustes (`sections.ts`, `Settings.tsx`, `backoffice_permissions.py`) | Hay sección Usuarios (permiso `USERS`, lista, detalle e interruptor Tester) y Ajustes tiene una cuarta pestaña, Eliminación de cuentas (días de gracia). Ajustes suma Red de contactos, Sugerencias y API; el menú suma Live (Ahora y Ajustes); Usuario suma las pestañas Contactos (con Historial) y Sugerencias, con la pestaña en la URL, y la acción Cambiar alias. | E06 (`v0.6.1`, `v0.6.3`), E08 (`v0.8.1`, `v0.8.3`, `v0.8.4`, `v0.8.6`) |
+| Ingreso al backoffice (`src/app/backoffice/api/sign-in/route.ts`) | El secreto del proxy se llama `WEB_PROXY_SECRET` (antes `BACKOFFICE_PROXY_SECRET`), porque lo usa todo el web; la IP del navegador va además en `X-Web-Client-Address`, que el backend cree solo con ese secreto. | E08 (`v0.8.3`) |
+| Botón de iTuc (`src/components/ui/button.tsx`) | Una etiqueta que no entra pasa a dos líneas (`whitespace-normal`, `max-w-full`, altura mínima), nunca se corta (regla R-ACTION-5); lo mismo en `Button.kt` y `Button.swift`. | E08 (`v0.8.5`) |
+| `Actor` (`app/core/actor.py`) | Lleva también al usuario; los cambios de estado y tester de un usuario dejan fila en `user_changes` con el `Actor`. | E06 (`v0.6.1`, `v0.6.4`) |

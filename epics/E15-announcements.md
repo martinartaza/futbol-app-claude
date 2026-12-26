@@ -1,5 +1,5 @@
 ---
-id: E14
+id: E15
 title: Announcements
 status: idea
 origin: Previous app (announcements), bootstrap session 2026-11-03
@@ -8,7 +8,7 @@ requirements: []
 depends_on: [E02, E03]
 ---
 
-# E14 - Announcements
+# E15 - Announcements
 
 ## What is wanted
 

@@ -46,8 +46,8 @@ a failing event never blocks the next ones.
 
 - Business events and consumers: they arrive with the modules that need them (E06
   onwards).
-- GraphQL subscriptions, the live channel and push (E09).
-- The backoffice section for events and dead letters (ADR 0007 section 6), in E09.
+- GraphQL subscriptions, the live channel and push (E10).
+- The backoffice section for events and dead letters (ADR 0007 section 6), in E10.
 - An adapter for another broker (ADR 0006 section 4).
 
 ## Behaviour

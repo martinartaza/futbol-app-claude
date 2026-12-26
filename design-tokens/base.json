@@ -146,6 +146,22 @@
     "gap": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.3}", "dark": "{space.3}" } } },
     "padding-block": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.6}", "dark": "{space.6}" } } }
   },
+  "profile-name": {
+    "$description": "The user's name in Perfil, read and edited in place (requirement 0040).",
+    "title": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface}", "dark": "{on-surface}" } } },
+      "size": { "$type": "dimension", "$extensions": { "modes": { "white": "{font.size.title}", "dark": "{font.size.title}" } } },
+      "weight": { "$type": "fontWeight", "$extensions": { "modes": { "white": "{font.weight.bold}", "dark": "{font.weight.bold}" } } }
+    }
+  },
+  "dialog": {
+    "$description": "The title of an alert dialog, such as the account deletion (requirement 0040).",
+    "title": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface}", "dark": "{on-surface}" } } },
+      "size": { "$type": "dimension", "$extensions": { "modes": { "white": "{font.size.title}", "dark": "{font.size.title}" } } },
+      "weight": { "$type": "fontWeight", "$extensions": { "modes": { "white": "{font.weight.bold}", "dark": "{font.weight.bold}" } } }
+    }
+  },
   "message": {
     "text": {
       "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface}", "dark": "{on-surface}" } } }
@@ -206,6 +222,382 @@
   },
   "connection-gate": {
     "min-height": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.6}", "dark": "{space.6}" } } }
+  },
+  "avatar": {
+    "$description": "The user's photo in a circle, or the generic silhouette without one (requirements 0039, 0040).",
+    "background": { "$type": "color", "$extensions": { "modes": { "white": "{surface-variant}", "dark": "{surface-variant}" }, "pair": "avatar.silhouette.color" } },
+    "silhouette": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface-variant}", "dark": "{on-surface-variant}" } } }
+    },
+    "diameter": { "$type": "dimension", "$extensions": { "modes": { "white": "96px", "dark": "96px" } } },
+    "small": {
+      "$description": "The photo in the navigation, in place of the Perfil icon.",
+      "diameter": { "$type": "dimension", "$extensions": { "modes": { "white": "24px", "dark": "24px" } } }
+    }
+  },
+  "offline-banner": {
+    "$description": "The offline notice on top of the screens that read the local database (requirement 0039).",
+    "background": { "$type": "color", "$extensions": { "modes": { "white": "{surface-variant}", "dark": "{surface-variant}" }, "pair": "offline-banner.text.color" } },
+    "text": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface-variant}", "dark": "{on-surface-variant}" } } }
+    },
+    "padding": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.3}", "dark": "{space.3}" } } },
+    "radius": { "$type": "dimension", "$extensions": { "modes": { "white": "{radius.md}", "dark": "{radius.md}" } } }
+  },
+  "person-row": {
+    "$description": "One person in the lists of the contacts network: photo, name and alias (requirement 0044).",
+    "name": {
+      "color": {
+        "$type": "color",
+        "$extensions": {
+          "modes": {
+            "white": "{on-surface}",
+            "dark": "{on-surface}"
+          }
+        }
+      }
+    },
+    "alias": {
+      "color": {
+        "$type": "color",
+        "$extensions": {
+          "modes": {
+            "white": "{on-surface-variant}",
+            "dark": "{on-surface-variant}"
+          }
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "{space.3}",
+          "dark": "{space.3}"
+        }
+      }
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "{space.2}",
+          "dark": "{space.2}"
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "56px",
+          "dark": "56px"
+        }
+      }
+    }
+  },
+  "person-card": {
+    "$description": "The person of Persona and of Invitar: photo, name, alias and the state line (requirement 0044).",
+    "state": {
+      "color": {
+        "$type": "color",
+        "$extensions": {
+          "modes": {
+            "white": "{on-surface-variant}",
+            "dark": "{on-surface-variant}"
+          }
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "{space.3}",
+          "dark": "{space.3}"
+        }
+      }
+    }
+  },
+  "share-preview": {
+    "$description": "The generated preview image of a shared link (1200 x 630, drawn in white), first used by invite links (requirement 0047): the app's hexagon and name, the call line, and the subject's photo, name and subtitle.",
+    "background": {
+      "$type": "color",
+      "$extensions": {
+        "modes": {
+          "white": "{surface}",
+          "dark": "{surface}"
+        },
+        "pair": "share-preview.title.color"
+      }
+    },
+    "title": {
+      "color": {
+        "$type": "color",
+        "$extensions": {
+          "modes": {
+            "white": "{on-surface}",
+            "dark": "{on-surface}"
+          }
+        }
+      }
+    },
+    "text": {
+      "color": {
+        "$type": "color",
+        "$extensions": {
+          "modes": {
+            "white": "{on-surface-variant}",
+            "dark": "{on-surface-variant}"
+          }
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$extensions": {
+        "modes": {
+          "white": "{primary}",
+          "dark": "{primary}"
+        }
+      }
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$extensions": {
+        "modes": {
+          "white": "{font.family.base}",
+          "dark": "{font.family.base}"
+        }
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$extensions": {
+        "modes": {
+          "white": "{font.weight.bold}",
+          "dark": "{font.weight.bold}"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "72px",
+          "dark": "72px"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "{space.6}",
+          "dark": "{space.6}"
+        }
+      }
+    },
+    "small-gap": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "{space.2}",
+          "dark": "{space.2}"
+        }
+      }
+    },
+    "border": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "{space.4}",
+          "dark": "{space.4}"
+        }
+      }
+    },
+    "hexagon": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "72px",
+          "dark": "72px"
+        }
+      }
+    },
+    "app-name": {
+      "size": {
+        "$type": "dimension",
+        "$extensions": {
+          "modes": {
+            "white": "44px",
+            "dark": "44px"
+          }
+        }
+      }
+    },
+    "call": {
+      "size": {
+        "$type": "dimension",
+        "$extensions": {
+          "modes": {
+            "white": "76px",
+            "dark": "76px"
+          }
+        }
+      }
+    },
+    "name": {
+      "size": {
+        "$type": "dimension",
+        "$extensions": {
+          "modes": {
+            "white": "40px",
+            "dark": "40px"
+          }
+        }
+      }
+    },
+    "subtitle": {
+      "size": {
+        "$type": "dimension",
+        "$extensions": {
+          "modes": {
+            "white": "34px",
+            "dark": "34px"
+          }
+        }
+      }
+    },
+    "photo": {
+      "diameter": {
+        "$type": "dimension",
+        "$extensions": {
+          "modes": {
+            "white": "240px",
+            "dark": "240px"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$extensions": {
+          "modes": {
+            "white": "120px",
+            "dark": "120px"
+          }
+        }
+      },
+      "border": {
+        "$type": "dimension",
+        "$extensions": {
+          "modes": {
+            "white": "{space.2}",
+            "dark": "{space.2}"
+          }
+        }
+      }
+    }
+  },
+  "invitation-card": {
+    "$description": "The inviter of an invite link on Invitación: photo, name, alias, the invitation line and the outcome (requirement 0047).",
+    "line": {
+      "color": {
+        "$type": "color",
+        "$extensions": {
+          "modes": {
+            "white": "{on-surface-variant}",
+            "dark": "{on-surface-variant}"
+          }
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "{space.3}",
+          "dark": "{space.3}"
+        }
+      }
+    }
+  },
+  "bell": {
+    "$description": "The bell of the top bar with the count of received requests (requirement 0044).",
+    "badge": {
+      "background": {
+        "$type": "color",
+        "$extensions": {
+          "modes": {
+            "white": "{error}",
+            "dark": "{error}"
+          },
+          "pair": "bell.badge.text.color"
+        }
+      },
+      "text": {
+        "color": {
+          "$type": "color",
+          "$extensions": {
+            "modes": {
+              "white": "{on-error}",
+              "dark": "{on-error}"
+            }
+          }
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$extensions": {
+          "modes": {
+            "white": "18px",
+            "dark": "18px"
+          }
+        }
+      }
+    }
+  },
+  "snackbar": {
+    "$description": "The short confirmation at the bottom of a screen, with an optional action such as Deshacer (requirement 0044).",
+    "background": {
+      "$type": "color",
+      "$extensions": {
+        "modes": {
+          "white": "{on-surface}",
+          "dark": "{on-surface}"
+        },
+        "pair": "snackbar.text.color"
+      }
+    },
+    "text": {
+      "color": {
+        "$type": "color",
+        "$extensions": {
+          "modes": {
+            "white": "{surface}",
+            "dark": "{surface}"
+          }
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "{space.3}",
+          "dark": "{space.3}"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "{radius.md}",
+          "dark": "{radius.md}"
+        }
+      }
+    }
   },
   "backoffice": {
     "background": { "$type": "color", "$description": "Fixed backoffice theme (ADR 0007, ADR 0010): shadcn roles, the same value in white and dark.", "$extensions": { "modes": { "white": "{color.slate.50}", "dark": "{color.slate.50}" }, "pair": "backoffice.foreground" } },

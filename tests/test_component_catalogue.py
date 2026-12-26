@@ -27,7 +27,7 @@ SCHEMA = "type Query {\n  health: String!\n}\n"
 ADMIN_SCHEMA = "type AdminQuery {\n  backofficeSession: String!\n}\n"
 DOCS = Path("web/src/generated/catalogue-docs.ts")
 CSS = Path("web/src/generated/tokens.css")
-ANDROID = Path("android/app/src/main/java/com/sebastianartaza/fulbito")
+ANDROID = Path("android/app/src/main/java/app/base")
 IOS = Path("ios/Packages")
 REGISTRY = IOS / "Catalogue" / "Catalogue.swift"
 

@@ -69,10 +69,11 @@ knows the stack.
 ### 4. Thin clients
 
 Clients hold no business rules: averages, permissions, invitation states and limits
-come from the backend. Business data is fetched; local state is only for the UI;
-device storage goes through one module per client (preferences), and tokens only
-through secure storage. *Why*: a rule written once in the backend cannot drift between
-three clients.
+come from the backend. Business data comes from the backend; Android and iOS keep it in
+a local database as a read copy synced from the backend, and the web only fetches it
+(ADR 0014); other local state is only for the UI; device storage goes through one
+module per client (preferences), and tokens only through secure storage. *Why*: a rule
+written once in the backend cannot drift between three clients.
 
 ### 5. Shared contracts are generated into each client
 
@@ -106,7 +107,20 @@ Work is delivered by epic, and versions follow it: `v0.E.T`.
 - **T** is the ticket's order inside the epic (requirement, bug or direct change),
   recorded in its file (`tag`). The tag goes on the four code repositories, even those
   the ticket did not touch.
-- **Per ticket** only the ticket's new tests run (its one test file), with the checks.
+- **Per ticket** only the ticket's new tests run (its one test file per project and
+  phase), with the checks.
+- **A ticket with UI is built in two phases, web first.** The web phase builds the
+  backend and the web, and the developer tests it there; every round of changes
+  happens in this phase and updates the requirement. When the developer says the web
+  is approved, the mobile phase builds Android and iOS from the corrected requirement.
+  Both phases belong to the same ticket, requirement and tag, and each one opens its
+  own TDD task (`NNNN-slug-web`, `NNNN-slug-mobile`): red tests, the developer's OK,
+  implementation, ready to test. The ticket is finished, committed and tagged only
+  after the mobile phase. A ticket without web UI (backend only, mobile only, a bug of
+  one platform) has one phase. *Why*: the web is the quickest client to change and to
+  try, so the design is settled there once and the native apps are written right the
+  first time instead of being reworked in every round (prototype first, the
+  build-measure-learn loop of Lean UX).
 - **The last ticket of every epic closes it** (`kind: epic-close`): the full suite of
   every project and the `architecture-reviewer` on the epic's whole diff. A failing
   older test is fixed as a regression (smallest fix, `bugs/README.md`); a review finding

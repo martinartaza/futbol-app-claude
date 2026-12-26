@@ -103,12 +103,91 @@ its last cursor. *Why*: a lost signal never loses a notification.
 ### 7. Live updates: GraphQL subscriptions over WebSocket
 
 The backend serves GraphQL subscriptions over WebSocket (`graphql-transport-ws`
-protocol), authenticated with the access token when the connection starts (ADR 0005).
-When several API processes run, the live-updates consumer reaches every process through
-a `LiveChannel` port whose adapter uses PostgreSQL `LISTEN/NOTIFY`. Subscriptions carry
-small signals (what changed and its id); clients refetch what they show through their
-normal queries. *Why*: one schema and one client library for queries and live updates,
-and no state that only exists in the socket.
+protocol) on the same `/graphql` path. When several API processes run, the live-updates
+consumer reaches every process through a `LiveChannel` port whose adapter uses
+PostgreSQL `LISTEN/NOTIFY`: each API process holds one dedicated listening connection
+and hands each signal to the sockets it serves. *Why*: one schema and one client library
+for queries and live updates, and no state that only exists in the socket.
+
+```mermaid
+sequenceDiagram
+    participant S as Module service
+    participant W as Worker, live-updates consumer
+    participant L as LiveChannel, LISTEN/NOTIFY
+    participant A as API process
+    participant C as Client
+    S->>S: change and outbox event, one transaction
+    W->>W: recipients declared for the event type
+    W->>L: signal topic to each recipient
+    L->>A: every API process
+    A->>C: myUpdates signal over the socket
+    C->>A: normal query or sync
+```
+
+**One subscription, signals by topic.** Each client opens one subscription,
+`myUpdates`, which carries `LiveSignal { topic, id }`: `topic` is an enum (what kind of
+data changed) and `id` is optional, given only when a topic needs to point at one thing
+(a comment thread). A signal never carries the changed data: the client reads it again
+through its normal queries, and the mobile apps through their sync (ADR 0014). Later
+features add values to the enum; generated clients receive an unknown value as
+`UNKNOWN__` and ignore it. *Why*: one socket per client whatever the number of features,
+and a signal that says nothing about anyone.
+
+**Recipients declared per event type.** The module that owns an event type declares who
+receives its live signal and with which topic, next to the event's schema; the
+live-updates consumer only asks that declaration and knows no business rules. The rule
+every declaration follows: a user receives a signal only when something they can read
+changed, the acting user's other devices included. So a signal never reveals what the
+reader may not see (a declined invitation is never told to its sender). A new event
+type brings its own declaration; neither the consumer nor the subscription change.
+*Why*: privacy rules stay in the module that owns them.
+
+**Authentication.**
+
+- The mobile apps send the access token in `connection_init` (ADR 0005).
+- The web cannot: its tokens live in `HttpOnly` cookies of the Next.js server, and
+  Vercel does not hold WebSocket connections. The browser asks its Next.js server for a
+  **connection ticket**: the server, with the session, gets from the backend a random
+  single-use ticket, stored hashed, valid for a short time (30 seconds, setting); the
+  browser opens the socket straight to the backend host and sends the ticket in
+  `connection_init`, where it is redeemed for the session it was issued to.
+- The socket never outlives the permission that opened it: the server closes it with
+  code `4401` when the access token (or the session behind a ticket) expires, and at
+  once when the session is revoked or signed out. The client renews and reconnects.
+
+**Bounded connections.**
+
+- At most 2 open connections per user (setting). A new connection over the limit closes
+  the oldest one, so a reconnect is never refused while a dead socket is still counted.
+- New connections per IP address are limited per minute (setting, ADR 0016).
+- The subscription document is a trusted document like every query (ADR 0016 section
+  2): only its hash travels over the socket.
+- The server pings every 30 seconds and closes a connection that does not answer.
+
+**Client behaviour.**
+
+- The web keeps one socket per browser, shared by its tabs: one tab holds it (Web Locks
+  API) and passes the signals to the others (`BroadcastChannel`). Every tab stays usable.
+- The mobile apps keep the socket open only in the foreground: it closes when the app
+  goes to the background and opens again when it comes back.
+- Reconnection waits with exponential backoff and jitter.
+- On every connection and reconnection the client reads its data again, so a signal
+  lost while disconnected never loses data.
+
+**Counting connections.** Each API process writes the number of sockets it holds and
+their distinct users every 30 seconds; the backoffice shows the current sum, and the
+peak of each hour is kept with no expiry (a few thousand rows a year) for later
+monitoring.
+
+**Moving the transport.** The socket endpoint can leave the backend process without
+touching the clients: a small always-on realtime gateway service speaking the same
+protocol on the same host, with the rest of the backend anywhere (serverless included).
+With many API processes, or a PostgreSQL behind a transaction-mode connection pooler
+(where `LISTEN/NOTIFY` does not work), `LiveChannel` gets another adapter (Redis
+publish-subscribe or a managed one). Managed WebSocket gateways (AWS API Gateway
+WebSocket APIs, Azure Web PubSub, AWS AppSync) and hosted realtime services (Ably,
+Pusher, or self-hosted Centrifugo) hold the sockets themselves, at the cost of a client
+protocol change.
 
 ### 8. Push: a `PushSender` port with Firebase Cloud Messaging
 
@@ -126,9 +205,12 @@ adapter covers both platforms.
   reaches dead letter without blocking the next ones.
 - Import-linter: modules import `app/events` only through its publishing API; consumer
   code lives in the consuming module (`notifications`, `feed`).
+- Tests per live recipient declaration: who receives the signal of each event type, and
+  who never does.
 - `architecture-reviewer`: a module calling another module's consumer directly; an
   event carrying a database object; a consumer that is not idempotent or depends on
-  delivery order; a client keeping state that only arrived through a socket.
+  delivery order; a client keeping state that only arrived through a socket; a live
+  signal carrying changed data; recipients decided outside the owning module.
 
 ## Consequences
 
@@ -160,3 +242,8 @@ Bad:
 - Chris Richardson, microservices.io: Transactional Outbox, Idempotent Consumer.
 - AWS Architecture: fan-out with SNS and SQS.
 - GraphQL over WebSocket protocol (`graphql-transport-ws`).
+- Martin Fowler, "What do you mean by Event-Driven?" (2017): Event Notification.
+- Gregor Hohpe and Bobby Woolf, *Enterprise Integration Patterns* (2003): Recipient List.
+- Heroku Dev Center, "WebSocket Security": ticket-based WebSocket authentication.
+- AWS Architecture Blog, "Exponential Backoff and Jitter" (2015).
+- MDN: Web Locks API, Broadcast Channel API.

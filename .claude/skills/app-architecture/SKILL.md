@@ -24,14 +24,18 @@ day-to-day rulebook for the three clients; the rules are the same, the folders d
    limits). The backend decides; the client renders what the API returns.
 6. **The backend only through Apollo with generated types**: operations live in the
    feature that uses them, with colocated fragments per component; types and the
-   persisted-operations manifest are generated from the synced `schema.graphql`.
+   persisted-operations manifest are generated from the synced `schema.graphql`; the
+   client sends only the operation's id and each build's manifest is registered in the
+   backend (trusted documents, ADR 0016). `RATE_LIMITED` shows one shared message and
+   is never retried before `retryAfter`.
    Hand-written copies of backend types are not allowed. One exception on the web: a
    server component that must have the data before the first paint (the theme in force,
    `src/core/theme/active-theme.ts`) reads it with `fetch` from the same generated
    operation and types, with the client headers, since Apollo Client lives in the
    browser.
-7. **State ownership**: business data is fetched (Apollo cache); local state only for
-   the UI; device storage only through the `core` preferences module; tokens only
+7. **State ownership**: business data comes from the backend; on Android and iOS it
+   lives in the local database (principle 14), on the web in the Apollo cache only;
+   other local state only for the UI; device storage only through the `core` preferences module; tokens only
    through `core` secure storage (Android Keystore, iOS Keychain, web per the login
    ADR).
 8. **Session (ADR 0005)**: sign in once; the `core` auth module refreshes the access
@@ -51,6 +55,16 @@ day-to-day rulebook for the three clients; the rules are the same, the folders d
 13. **Screens are designed by ADR 0012** (skill `interface-design`): each screen is one
    of the five floorplan components (Android `ui/screen/`, iOS `UI/Screen/`, web
    `src/components/screen/`) and has its screen sheet in the requirement.
+14. **Offline reads (ADR 0014)**: on Android and iOS screens observe the local
+   database through the feature repository, never the network; only repositories and
+   the `core` sync engine call Apollo. Writes are mutations sent at once: without
+   connection the action is disabled and the screen shows its offline state; nothing is
+   queued or applied locally before the server answers, and the mutation's returned
+   objects are upserted. The sync engine runs the initial paged sync after sign-in and
+   the delta sync on app start, foreground, reconnection and subscription signals,
+   keeping the cursor. Sign-out and deactivation wipe the database and cursor; a schema
+   change rebuilds it empty. The local database stores what the API returns, nothing
+   computed. The web persists no business data in the browser.
 
 ## Platform first (ADR 0012 section 7)
 
@@ -80,7 +94,11 @@ On the web, new product UI follows the skill `modern-web-guidance` and targets B
   installed package uses `context.packageName`.
 - iOS: `tools/env-to-xcconfig.sh` writes `Config/Local.xcconfig` from `.env`;
   `project.yml` uses `$(APP_BUNDLE_ID)` and `$(APP_DISPLAY_NAME)`.
-- Web: `COMPOSE_PROJECT_NAME` names the compose project and the Traefik routers.
+- Web: `COMPOSE_PROJECT_NAME` names the compose project and the Traefik routers;
+  `APP_ID` (the apps' shared id) and `APP_DISPLAY_NAME` keep the names of the apps'
+  `.env`.
+- Before adding a variable, skill `env-variables`: a value derived from an existing one
+  is computed in code; the same value keeps the same name in every project.
 - Tests use reserved example names (`api.example.test`), never a product name.
 - `scripts/check_identity.py` fails on a product name in tracked code.
 
@@ -90,7 +108,8 @@ On the web, new product UI follows the skill `modern-web-guidance` and targets B
 android/app/src/main/java/app/base/
   MainActivity.kt         entry: theme, navigation host
   core/                   network (Apollo client, headers), auth (Keystore token store),
-                          preferences (DataStore), navigation
+                          preferences (DataStore), database (Room), sync engine,
+                          connectivity, navigation
   ui/                     generic components, theme (generated tokens)
   features/<feature>/     screens, view models, feature components, operations (.graphql)
                           <Feature>Navigation.kt: the public entry
@@ -99,7 +118,11 @@ android/app/src/main/graphql/   schema.graphql (generated, synced)
 
 - UI layer and data layer of Google's app architecture guide: a screen observes a
   `ViewModel` exposing `StateFlow` UI state; the view model calls the feature's
-  repository, which wraps Apollo.
+  repository, which exposes Room `Flow`s for reads and wraps Apollo for writes; Room
+  entities, DAOs and the database live in `core/database`, because Room needs every
+  entity in one `@Database` and `core` imports no feature (Now in Android's
+  `core:database`); each feature's synced type lives in its `data` package and joins the
+  engine's set through Hilt (`@IntoSet`).
 - Dependency injection with Hilt.
 - Boundaries: Konsist architecture tests (a feature imports another only through its
   navigation entry; `ui` imports no feature; only `core` touches storage).
@@ -110,7 +133,8 @@ android/app/src/main/graphql/   schema.graphql (generated, synced)
 ios/App/                  the app target: entry, root navigation
 ios/Packages/             one local Swift package with one target per layer:
   Core/                   network (Apollo client, headers), auth (Keychain token store),
-                          preferences (UserDefaults wrapper)
+                          preferences (UserDefaults wrapper), database (SwiftData
+                          container), sync engine, connectivity
   UI/                     generic components, theme (generated tokens)
   Features<Feature>/      views, view models (@Observable), operations (.graphql);
                           its public types are the entry, the rest is internal
@@ -118,7 +142,8 @@ ios/Packages/             one local Swift package with one target per layer:
 ```
 
 - Views observe `@Observable` view models; view models call the feature's repository,
-  which wraps Apollo.
+  which reads SwiftData models and wraps Apollo for writes; a feature's `@Model` types
+  live in the feature, the container in `Core`.
 - Boundaries are compiler-checked: each feature target depends only on `Core`, `UI`,
   `API` and the targets it declares; internals are `internal`.
 
@@ -145,5 +170,6 @@ web/src/backoffice/       backoffice screens per module and the iTuc admin piece
 
 ## Not without an ADR
 
-A state-management library beyond the platform's own, an offline database, a
-cross-platform UI layer, code shared between clients other than generated contracts.
+A state-management library beyond the platform's own, a local database other than
+Room and SwiftData or one on the web, a queue of pending writes, a cross-platform UI
+layer, code shared between clients other than generated contracts.

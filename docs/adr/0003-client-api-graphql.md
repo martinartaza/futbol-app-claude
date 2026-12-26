@@ -74,9 +74,10 @@ parallel APIs.
 ### 4. Every request says which app build sent it
 
 - Clients send their platform and `versionCode` on every request.
-- Mobile builds send **persisted operations**: the operations are extracted at build
-  time and the client sends only their id. The backend keeps the registered operations
-  of each build and rejects unknown ones in production.
+- Every client build (Android, iOS and web) sends **persisted operations**: the
+  operations are extracted at build time and the client sends only their id. The
+  backend keeps the registered operations of each build and rejects unknown ones in
+  production (trusted documents, ADR 0016 section 2).
 - The backend records which operations (and so which fields) each build uses; that
   record decides when a deprecated field can be removed.
 
@@ -92,7 +93,8 @@ safety net for the rare change that cannot be additive, not the normal way to ev
 ### 6. Lists are paginated, queries are bounded
 
 - Lists that can grow use cursor connections (Relay Cursor Connections specification).
-- Query depth and cost are limited by schema extensions.
+- Query depth, cost, page size and aliases are limited by validation rules (ADR 0016
+  section 1).
 
 *Why*: no screen or script can request an unbounded graph.
 

@@ -56,6 +56,10 @@ flowchart LR
     E01[E01 Esqueleto de los cuatro proyectos] --> E02[E02 Backoffice]
     E02 --> E03[E03 Temas dinámicos]
     E03 --> E04[E04 Textos configurables e idiomas]
+    E04 --> E05[E05 Base para cualquier app]
+    E05 --> E06[E06 Cuentas, login social y perfil]
+    E06 --> E07[E07 Deploy continuo a staging]
+    E07 --> E08[E08 Red de contactos]
 ```
 
 | Épica | Explicación | Versión | En una línea |
@@ -64,3 +68,6 @@ flowchart LR
 | E02 | [`E02-backoffice.md`](E02-backoffice.md) | `v0.2` | Backoffice con ruta secreta, operadores, configuración con secrets cifrados y la web en el stack de iTuc. |
 | E03 | [`E03-dynamic-themes.md`](E03-dynamic-themes.md) | `v0.3` | Catálogo de componentes, imágenes, temas de temporada editables con fondo y favicon, e íconos de la app por versión. |
 | E04 | [`E04-configurable-texts-and-languages.md`](E04-configurable-texts-and-languages.md) | `v0.4` | Cada texto de las apps como clave editable, idiomas creados desde el backoffice, vista del traductor y selector de idioma en las tres apps. |
+| E05 | [`E05-base-framework.md`](E05-base-framework.md) | `v0.5` | La identidad de cada proyecto sale de su `.env`: Android bajo `app.base`, bundle id de iOS por `.xcconfig` generado, nombres de compose por variable y un chequeo que la mantiene fuera del código. |
+| E06 | [`E06-accounts-and-profile.md`](E06-accounts-and-profile.md) | `v0.6` | Login social con el navegador del sistema, sesiones por dispositivo, base local con sync por cursor en Android e iOS, Perfil con foto y nombre, baja con gracia, Mis sesiones y testers. |
+| E08 | [`E08-contacts-network.md`](E08-contacts-network.md) | `v0.8` | Contactos con alias, solicitudes y bloqueo, protección de la API, actualizaciones en vivo por WebSocket, links de invitación con vista previa y sugerencias. |

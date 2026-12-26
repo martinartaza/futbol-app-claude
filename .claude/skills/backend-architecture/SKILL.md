@@ -18,6 +18,8 @@ backend/app/
   api/schema.py        assembles every module's api.py into the GraphQL schema
   api/router.py        mounts /graphql and the REST routers
   events/              transactional outbox (ADR 0002 section 10)
+  live/                live connections (ADR 0006 section 7): service, repository, hub,
+                       LiveChannel port and adapter, consumer; the socket in api/live_router.py
   models/__init__.py   imports every module's models.py, so Alembic sees them
   modules/
     <module>/
@@ -87,6 +89,13 @@ flowchart TD
    - Periodic jobs (`app/events/jobs.py`, run by `app/events/worker.py`, requirement
      0016): one transaction per job run; a failing run is logged and tried again after
      its interval.
+   - The live socket (`app/api/live_router.py`, requirement 0046): a WebSocket is not a
+     request, so opening a connection (quota, credentials, `LiveService.open`) is one
+     transaction, committed also when it is refused so the quota counts; forgetting it
+     is another. The hub's heartbeat (`app/live/hub.py`) commits one transaction per beat.
+   - The `suggestions` query (`network/service.py`, requirement 0048): a query that
+     writes, because the day's batch is filled when the user asks for it; it closes
+     stale rows and stores the batch in the request's transaction.
 
 Rules 1 to 7 are import-linter contracts in `backend/pyproject.toml`
 (`[tool.importlinter]`), run by the Stop hook. A broken contract means the code is in the
@@ -207,10 +216,26 @@ lines, add two lines".
 - Resolvers are thin; access is decided by the owning service (ADR 0002).
 - Relation fields go through per-request DataLoaders that call a batch function of the
   owning service.
-- Growing lists are cursor connections (Relay spec); depth and cost are limited.
+- Growing lists are cursor connections (Relay spec) with a required, bounded `first`;
+  depth, cost, page size and aliases are limited (ADR 0016 section 1).
+- Only registered operations run outside local (trusted documents, ADR 0016 section 2).
+- An action open to abuse at scale (inviting, looking users up, changing a public
+  handle) declares a quota in its own service with `app/core/quotas.py`, its limit and
+  window as settings of its module; an exhausted quota or the general rate limit answer
+  `RATE_LIMITED` with `retryAfter` (ADR 0016 sections 3 and 4).
 - Mutation business errors are typed results (union of success and error types);
   authentication, unexpected failures and `UPGRADE_REQUIRED` are GraphQL errors with
   `extensions.code`.
+
+## Sync for the mobile apps (ADR 0014)
+
+- Every table the apps sync has a `sync_xid` column (`xid8`) set to
+  `pg_current_xact_id()` on every insert and update.
+- A sync query returns the user's scope with `sync_xid >= cursor` as a cursor
+  connection, and its new cursor is `pg_snapshot_xmin(pg_current_snapshot())`; the
+  owning service decides the scope. Each epic names the types it syncs.
+- Relations leave a scope by status, never by delete (ADR 0002); mutations return the
+  changed objects so the apps upsert them.
 
 ## Project identity (ADR 0013)
 
@@ -218,8 +243,22 @@ lines, add two lines".
   router and service names come from `COMPOSE_PROJECT_NAME` in `.env`
   (`${COMPOSE_PROJECT_NAME}-backend`, `-images`), in local and staging.
 - `.env.example` carries this product's real values (no secrets) as the example.
+- Before adding a variable, skill `env-variables`: a value derived from an existing one
+  (the first of `WEB_ORIGINS` plus a route) is computed in code.
 - Tests use reserved example names (`api.example.test`, `img.example.test`).
 - `scripts/check_identity.py` fails on a product name in tracked code.
+
+## Deploy to staging (ADR 0015)
+
+- A push to `main` deploys: `.github/workflows/deploy.yml` calls `checks.yml` and
+  `tests.yml` and then sends the commit SHA over SSH to the server's forced command
+  (`tools/server/deploy-staging`, installed by hand as `/usr/local/bin/deploy-staging`).
+- `tools/deploy.sh` dumps the database first (newest 10 kept), deploys, and on failure
+  rolls back to `.deploy/last-healthy`, restoring the dump when the Alembic revision
+  changed; `tools/restore.sh <dump>` restores by hand.
+- Host, user, key and pinned host key live in the GitHub environment `staging`; the
+  server paths in the root-owned `/etc/deploy-staging.conf`. None in tracked files.
+- Migrations keep the previous commit working (skill `migrations`).
 
 ## Not without an ADR
 

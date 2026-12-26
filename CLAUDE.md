@@ -90,7 +90,7 @@ documents as fixed values. Local today: `local-fulbito` (web) and `api.local-ful
 - **Three native clients, one repository per project**: Android (Kotlin, Compose), iOS
   (Swift, SwiftUI), web (Next.js); Apollo in the three; thin clients; schema and design
   tokens generated into each client; the workspace root is the documents repository;
-  delivery by epic with versions `v0.E.T`, ticket tests per ticket, full suite and
+  delivery by epic with versions `v0.E.T`, UI tickets web first then mobile, ticket tests per ticket, full suite and
   architecture review in each epic's closing ticket, notes per ticket and one
   explication per epic. ADR 0004 (accepted); skills `app-architecture`, `theming`, `reuse-components`.
 - **Social login and sessions**: providers behind an `IdentityProvider` port (Google in
@@ -155,11 +155,44 @@ documents as fixed values. Local today: `local-fulbito` (web) and `api.local-ful
   URLs; Android code under the fixed namespace `app.base` with `applicationId` from
   `.env`; iOS bundle id and display name through a `Local.xcconfig` generated from
   `.env`; compose and Traefik names from `COMPOSE_PROJECT_NAME`; tests use reserved
-  example names; `scripts/check_identity.py` keeps product names out of code. ADR 0013
-  (accepted); skills `app-architecture`, `backend-architecture`, `english-code`.
+  example names; `scripts/check_identity.py` keeps product names out of code; a value
+  derived from another variable is computed in code, never a new variable. ADR 0013
+  (accepted); skills `env-variables`, `app-architecture`, `backend-architecture`,
+  `english-code`.
+
+- **Offline reads in the mobile apps**: Android (Room) and iOS (SwiftData) keep the
+  user's data in a local database the screens read from; writes are online only,
+  disabled without connection, no pending queue; initial paged sync then changes since
+  a `sync_xid` cursor (snapshot xmin); the local database is wiped on sign-out and
+  rebuilt on schema change; the web is always online. ADR 0014 (accepted); skills
+  `app-architecture`, `backend-architecture`.
+
+- **Continuous deployment**: a push to the backend's `main` runs the checks and the
+  full suite, then deploys that exact commit to staging through SSH as `github_user`,
+  whose key is pinned to a forced command that accepts only a commit SHA; a database
+  dump before every deploy (newest 10 kept); a failed deploy rolls back to the last
+  healthy commit, restoring the dump when the migration changed the database;
+  migrations stay compatible with the previous commit (expand and contract); deploys
+  never overlap; secrets in the GitHub environment `staging`. ADR 0015 (accepted);
+  skills `migrations`, `backend-architecture`.
+
+- **API protection**: every operation has a bounded shape (depth, cost, required and
+  bounded page size, aliases, introspection off outside local); only the registered
+  operations of each client build run (trusted documents); general rate limits per
+  account and per IP in a PostgreSQL counters table, answered `429` and `RATE_LIMITED`;
+  business quotas declared in the owning service; every limit a backoffice setting;
+  floods stopped at the network edge. ADR 0016 (accepted); skills
+  `backend-architecture`, `app-architecture`.
+
+**A UI ticket is built web first** (ADR 0004 section 6): the web phase (backend and
+web, task `NNNN-slug-web`) is tested and corrected by the user on the web until they
+say it is approved; only then the mobile phase (Android and iOS, task
+`NNNN-slug-mobile`) is built from the corrected requirement. Same ticket, requirement
+and tag; finished, committed and tagged after the mobile phase.
 
 **Done for a UI ticket** = it works on Android, iOS and web, in white and in dark (six
-checks), with screenshot tests per theme. ADR 0008 section 7.
+checks), with screenshot tests per theme: web in its phase, Android and iOS in theirs.
+ADR 0008 section 7.
 
 ## Store identity (never change)
 
@@ -276,7 +309,8 @@ Skills: `new-requirement`, `implement-requirement`, `fix-bug`, `close-epic`, `ne
 `testing`,
 `comment-style`, `english-code`, `write-explication`, `backend-architecture`,
 `new-module`, `migrations`, `app-architecture`, `theming`, `reuse-components`,
-`interface-design`, `modern-web-guidance`.
+`interface-design`, `modern-web-guidance`, `env-variables`, `local-testing` (web,
+Android emulator and iOS Simulator against the local backend).
 
 Agents: `architecture-reviewer` (read-only review of an epic's whole diff, in its
 closing ticket).

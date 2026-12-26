@@ -55,7 +55,7 @@ deploy.
   copied from iTuc's admin on shadcn/ui (ADR 0010).
 - **Every later epic adds its backoffice section**, so the backoffice always covers the
   newest feature.
-- The event machinery views (outbox, consumers, dead letters) belong to E09.
+- The event machinery views (outbox, consumers, dead letters) belong to E10.
 
 ## Requirements (planned)
 
