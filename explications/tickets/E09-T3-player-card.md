@@ -68,6 +68,19 @@ Ticket: [`requirements/0052-player-card.md`](../../requirements/0052-player-card
   (`#A3241D`, `#155A9E`) para pasar AA sobre el metal claro; los metales en oscuro se
   oscurecieron hasta que el rojo claro pasara AA.
 
+## Fase web: ronda 3 (pruebas sobre la rama)
+
+- La ronda 2 quedó guardada en la rama `0052-player-card-web` de los cinco repositorios
+  para poder probar otras ideas y elegir.
+- Foto más nítida: en la tarjeta la foto va sin el velo del color de fondo y las series
+  del radar sin relleno, solo con el contorno, así la foto se ve a través del hexágono.
+  Son dos opciones nuevas con valor por defecto igual que antes (`veil` en el fondo y
+  `filled` en `RadarChart`).
+
+- Ronda 4: los nombres de las puntas, solo en la tarjeta, más grandes, en negrita y cada
+  uno sobre una pastilla (oscura en blanco, clara en oscuro). La pastilla se mide con
+  `getBBox` del texto ya dibujado, y se vuelve a medir cuando cargan las fuentes.
+
 ## Otras notas
 
 - `PlayerHeader` deja el nombre opcional: Mi radar lo muestra en la tarjeta y debajo

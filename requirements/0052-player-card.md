@@ -315,7 +315,7 @@ Web phase (ADR 0004 section 6):
   with the card, catalogue entries and screenshots
 - [x] Tests for every acceptance criterion (one new test file per project)
 - [x] Lint, types and the requirement's tests green
-- [ ] Approved by the developer on the web
+- [x] Approved by the developer on the web
 
 Mobile phase:
 
@@ -357,6 +357,13 @@ Web phase:
   point, bevelled border, brushed metal, a faint honeycomb above the dividing line and
   the smooth lower part for the text), so the three levels come from the tokens and
   work in white and dark.
+- Web round 3 (developer, 2026-12-27, branch `0052-player-card-web`): on the card the
+  photo is drawn sharp, without the surface veil (`RadarBackdrop.veil`), and the series
+  as outlines only, without their translucent fill (`RadarChart` `filled`), so the
+  photo shows through the hexagon. Mi radar outside the card is unchanged by default.
+- Web round 4 (developer, 2026-12-27, branch `0052-player-card-web`): on the card the
+  sides' names at the corners are larger (body size), bold, and each on a pill of its
+  own (`RadarChart` `chips`, tokens `radar-chart.chip.*`), on both radars.
 - With the developer's permission: seven assertions of `tests/my-radar.test.tsx` read
   the card's row instead of the corners, its fake catalogue carries `levels` and
   `shortLabelKey`, and the six `MyRadarScreen` screenshots were recorded again in both

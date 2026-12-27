@@ -639,6 +639,12 @@
       "size": { "$type": "dimension", "$extensions": { "modes": { "white": "{font.size.label}", "dark": "{font.size.label}" } } },
       "weight": { "$type": "fontWeight", "$extensions": { "modes": { "white": 500, "dark": 500 } } }
     },
+    "chip": {
+      "$description": "The corner labels drawn as chips (requirement 0052, the player card): larger, bold, on a pill of their own so they read over the photo.",
+      "background": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface}", "dark": "{color.neutral.100}" }, "pair": "radar-chart.chip.color" } },
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{color.neutral.0}", "dark": "{color.neutral.950}" } } },
+      "size": { "$type": "dimension", "$extensions": { "modes": { "white": "{font.size.body}", "dark": "{font.size.body}" } } }
+    },
     "value": {
       "weight": { "$type": "fontWeight", "$extensions": { "modes": { "white": "{font.weight.semibold}", "dark": "{font.weight.semibold}" } } }
     },
