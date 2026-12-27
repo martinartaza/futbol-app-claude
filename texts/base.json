@@ -10144,6 +10144,893 @@
           ]
         }
       }
+    },
+    "player-card.overall": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Media"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Overall"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "player-card.level.bronze": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Bronce"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Bronze"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "player-card.level.silver": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Plata"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Silver"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "player-card.level.gold": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Oro"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Gold"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "position.defender.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "DEF"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "DEF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "position.midfielder.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "MED"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "MID"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "position.forward.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "DEL"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "FWD"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "position.goalkeeper.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "ARQ"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "GK"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.pace.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "RIT"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "PAC"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.shooting.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "TIR"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "SHO"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.passing.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "PAS"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "PAS"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.dribbling.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "GAM"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "DRI"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.defending.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "DEF"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "DEF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.physical.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "FÍS"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "PHY"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.diving.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "EST"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "DIV"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.handling.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "MAN"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "HAN"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.kicking.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "SAQ"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "KIC"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.reflexes.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "REF"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "REF"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.speed.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "VEL"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "SPE"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.positioning.short": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "UBI"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "POS"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "player-card.label": {
+      "type": "plain",
+      "variables": {
+        "name": "text",
+        "overall": "text",
+        "level": "text",
+        "positions": "text"
+      },
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "name"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": ", media "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "overall"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "level"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "positions"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "name"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": ", overall "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "overall"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "level"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "positions"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "player-card.label-without-position": {
+      "type": "plain",
+      "variables": {
+        "name": "text",
+        "overall": "text",
+        "level": "text"
+      },
+      "where": "catalogue:PlayerCard",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "name"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": ", media "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "overall"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "level"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "name"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": ", overall "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "overall"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": ", "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "level"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   }
 }

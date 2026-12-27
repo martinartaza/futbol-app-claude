@@ -23,6 +23,21 @@
       "600": { "$type": "color", "$extensions": { "modes": { "white": "#4A5568", "dark": "#4A5568" } } },
       "900": { "$type": "color", "$extensions": { "modes": { "white": "#1A202C", "dark": "#1A202C" } } }
     },
+    "bronze": {
+      "100": { "$type": "color", "$extensions": { "modes": { "white": "#F5E6D6", "dark": "#F5E6D6" } } },
+      "600": { "$type": "color", "$extensions": { "modes": { "white": "#8A5A2B", "dark": "#8A5A2B" } } },
+      "900": { "$type": "color", "$extensions": { "modes": { "white": "#3A2410", "dark": "#3A2410" } } }
+    },
+    "silver": {
+      "100": { "$type": "color", "$extensions": { "modes": { "white": "#ECEFF3", "dark": "#ECEFF3" } } },
+      "400": { "$type": "color", "$extensions": { "modes": { "white": "#A9B2BE", "dark": "#A9B2BE" } } },
+      "900": { "$type": "color", "$extensions": { "modes": { "white": "#2A3038", "dark": "#2A3038" } } }
+    },
+    "gold": {
+      "100": { "$type": "color", "$extensions": { "modes": { "white": "#FBF1CF", "dark": "#FBF1CF" } } },
+      "400": { "$type": "color", "$extensions": { "modes": { "white": "#D9A92A", "dark": "#D9A92A" } } },
+      "900": { "$type": "color", "$extensions": { "modes": { "white": "#3D2E05", "dark": "#3D2E05" } } }
+    },
     "neutral": {
       "0": { "$type": "color", "$extensions": { "modes": { "white": "#FFFFFF", "dark": "#FFFFFF" } } },
       "50": { "$type": "color", "$extensions": { "modes": { "white": "#F3F6F4", "dark": "#F3F6F4" } } },
@@ -657,6 +672,70 @@
     "gap": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.3}", "dark": "{space.3}" } } },
     "side-gap": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.5}", "dark": "{space.5}" } } },
     "padding-inline": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.4}", "dark": "{space.4}" } } }
+  },
+  "player-card": {
+    "$description": "The player card (requirement 0052): the metal frame coloured by level (its bevel from edge-light to edge-dark, the pill of the position with the text drawn on it, and the brushed metal from tint to tint-end with its sheen), the neutral frame of two teams, the name, and the row of the six values with each side's short name and the difference to the other series.",
+    "frame": {
+      "bronze": {
+        "color": { "$type": "color", "$extensions": { "modes": { "white": "#B97F4F", "dark": "#6E4A2E" }, "pair": "player-card.frame.bronze.on" } },
+        "on": { "$type": "color", "$extensions": { "modes": { "white": "#2B1808", "dark": "#FFFFFF" } } },
+        "edge-light": { "$type": "color", "$extensions": { "modes": { "white": "#FBE6D2", "dark": "#8A6040" } } },
+        "edge-dark": { "$type": "color", "$extensions": { "modes": { "white": "#8E5B32", "dark": "#23170D" } } },
+        "tint": { "$type": "color", "$extensions": { "modes": { "white": "#F6E1CC", "dark": "#3E2A1A" }, "pair": "player-card.row.red" } },
+        "tint-end": { "$type": "color", "$extensions": { "modes": { "white": "#D9AA80", "dark": "#261A10" }, "pair": "player-card.row.short" } }
+      },
+      "silver": {
+        "color": { "$type": "color", "$extensions": { "modes": { "white": "#B4BCC6", "dark": "#5A616A" }, "pair": "player-card.frame.silver.on" } },
+        "on": { "$type": "color", "$extensions": { "modes": { "white": "#1A202C", "dark": "#FFFFFF" } } },
+        "edge-light": { "$type": "color", "$extensions": { "modes": { "white": "#FFFFFF", "dark": "#707882" } } },
+        "edge-dark": { "$type": "color", "$extensions": { "modes": { "white": "#8A949F", "dark": "#1C1F23" } } },
+        "tint": { "$type": "color", "$extensions": { "modes": { "white": "#F4F6F9", "dark": "#2F3439" }, "pair": "player-card.row.red" } },
+        "tint-end": { "$type": "color", "$extensions": { "modes": { "white": "#CDD3DB", "dark": "#1E2125" }, "pair": "player-card.row.short" } }
+      },
+      "gold": {
+        "color": { "$type": "color", "$extensions": { "modes": { "white": "#C9A54E", "dark": "#6E5B25" }, "pair": "player-card.frame.gold.on" } },
+        "on": { "$type": "color", "$extensions": { "modes": { "white": "#2A2108", "dark": "#FFFFFF" } } },
+        "edge-light": { "$type": "color", "$extensions": { "modes": { "white": "#FFF4CC", "dark": "#8A7434" } } },
+        "edge-dark": { "$type": "color", "$extensions": { "modes": { "white": "#A8853A", "dark": "#241D0B" } } },
+        "tint": { "$type": "color", "$extensions": { "modes": { "white": "#F6E9BE", "dark": "#3B3114" }, "pair": "player-card.row.red" } },
+        "tint-end": { "$type": "color", "$extensions": { "modes": { "white": "#DCC27A", "dark": "#262009" }, "pair": "player-card.row.short" } }
+      },
+      "neutral": {
+        "color": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.600}", "dark": "{color.slate.200}" }, "pair": "player-card.frame.neutral.on" } },
+        "on": { "$type": "color", "$extensions": { "modes": { "white": "{color.neutral.0}", "dark": "{color.slate.900}" } } },
+        "edge-light": { "$type": "color", "$extensions": { "modes": { "white": "{color.neutral.0}", "dark": "{color.neutral.700}" } } },
+        "edge-dark": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.600}", "dark": "{color.neutral.950}" } } },
+        "tint": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.50}", "dark": "{color.neutral.850}" }, "pair": "player-card.row.red" } },
+        "tint-end": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.200}", "dark": "{color.neutral.900}" }, "pair": "player-card.row.short" } }
+      },
+      "width": { "$type": "dimension", "$extensions": { "modes": { "white": "4px", "dark": "4px" } } }
+    },
+    "cut": { "$type": "dimension", "$description": "How far the top corners of the card's outline are cut.", "$extensions": { "modes": { "white": "28px", "dark": "28px" } } },
+    "sheen": { "$type": "color", "$description": "The light lines of the brushed metal.", "$extensions": { "modes": { "white": "#FFFFFF26", "dark": "#FFFFFF0F" } } },
+    "padding": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.3}", "dark": "{space.3}" } } },
+    "padding-bottom": { "$type": "dimension", "$description": "The room of the outline's lower point, under the legend.", "$extensions": { "modes": { "white": "{space.6}", "dark": "{space.6}" } } },
+    "gap": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.2}", "dark": "{space.2}" } } },
+    "overall": {
+      "size": { "$type": "dimension", "$extensions": { "modes": { "white": "{font.size.title}", "dark": "{font.size.title}" } } },
+      "weight": { "$type": "fontWeight", "$extensions": { "modes": { "white": "{font.weight.bold}", "dark": "{font.weight.bold}" } } },
+      "red": { "$type": "color", "$extensions": { "modes": { "white": "{team.red}", "dark": "{team.red}" } } },
+      "blue": { "$type": "color", "$extensions": { "modes": { "white": "{team.blue}", "dark": "{team.blue}" } } }
+    },
+    "position": {
+      "size": { "$type": "dimension", "$extensions": { "modes": { "white": "{font.size.label}", "dark": "{font.size.label}" } } }
+    },
+    "name": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface}", "dark": "{on-surface}" } } },
+      "weight": { "$type": "fontWeight", "$extensions": { "modes": { "white": "{font.weight.semibold}", "dark": "{font.weight.semibold}" } } }
+    },
+    "row": {
+      "short": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface-variant}", "dark": "{on-surface-variant}" } } },
+      "value": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface}", "dark": "{on-surface}" } } },
+      "value-weight": { "$type": "fontWeight", "$extensions": { "modes": { "white": "{font.weight.bold}", "dark": "{font.weight.bold}" } } },
+      "label-size": { "$type": "dimension", "$extensions": { "modes": { "white": "{font.size.label}", "dark": "{font.size.label}" } } },
+      "red": { "$type": "color", "$extensions": { "modes": { "white": "#A3241D", "dark": "{team.red}" } } },
+      "blue": { "$type": "color", "$extensions": { "modes": { "white": "#155A9E", "dark": "{team.blue}" } } }
+    }
   },
   "player-header": {
     "$description": "The player's header of Mi radar (requirement 0051): the name, and Año de nacimiento with the year and its pencil, or the birth year's field.",

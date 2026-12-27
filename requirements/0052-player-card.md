@@ -1,11 +1,11 @@
 ---
 id: "0052"
 title: Player card - the radar on a card with overall rating, level and the row of values
-status: pending
+status: approved
 kind: feature
 projects: [backend, android, ios, web, workspace]
 created: 2026-12-27
-approved:
+approved: 2026-12-27
 done:
 depends_on: ["0050", "0051"]
 epic: E09
@@ -65,7 +65,7 @@ that shows a player or compares two series (the self-rating, a vote, two teams).
   64.6 shows 65 and is silver). The same thresholds for both radars.
 - The catalogue of module `ratings` declares the levels in order, each with its key
   and the lowest overall it starts at (`bronze` 1, `silver` 65, `gold` 75), and
-  `radarCatalogue` returns them. The clients never hold the thresholds in code: the
+  `radarCatalogue` returns them on each radar. The clients never hold the thresholds in code: the
   functions take the levels they receive.
 - Every player starts at the default (50, or 20 on the goalkeeper radar), so every new
   card is bronze.
@@ -91,9 +91,21 @@ flowchart TB
     row --> legend["Legend"]
 ```
 
-- **Frame**: the card's border and background tint take the colour of the level of the
-  **headline series** (below). Its tokens are `player-card.frame.bronze`, `.silver`
-  and `.gold`, with the text drawn on them paired for AA contrast (WCAG 2.2, 1.4.3).
+- **Frame**: the card has the outline of a collectible card, not a rectangle: the top
+  corners cut straight at an angle (chamfer) and the bottom closing in a shield point
+  with curved sides (a shape of our own). It is drawn in code, the same in the three
+  clients, from the colours of the level of the **headline series** (below): a bevelled
+  border (a light edge, the metal and a dark edge, with a thin dark line inside), and
+  inside brushed metal with a diagonal sheen. Above, behind the radar, a faint
+  honeycomb of small hexagons fading downwards; a thin light line divides it from the
+  lower part, smooth and lighter, which holds the name, the row and the legend. Its
+  tokens are `player-card.frame.bronze`, `.silver` and `.gold` (`color`, `edge-light`,
+  `edge-dark`, `tint` and `tint-end`), with the text drawn on the metal paired for AA
+  contrast (WCAG 2.2, 1.4.3). The overall is drawn straight on the metal and the
+  position in a pill of the level's colour.
+- **Fixed size**: the card keeps its size while it is edited: every cell of the row
+  keeps the room of the difference line, drawn or not, so a difference appearing or
+  disappearing moves nothing (decided by the developer on the web, 2026-12-27).
 - **Photo**: the player's photo (or the generic silhouette) behind the radar, under the
   surface veil of requirement 0051. It has an **optional action**: a screen that gives
   one shows the camera button on the photo's lower edge with its label (Mi radar:
@@ -118,16 +130,19 @@ flowchart TB
 
 - Option `comparison`: the card shows two teams, so it has **no photo**, **no
   position**, a **neutral frame** (`player-card.frame.neutral`) and no level.
-- The top left shows both overalls, red and blue, one beside the other; the name line
+- Its gradient is the neutral one (`player-card.frame.neutral`). The top left shows
+  both overalls, red and blue, one beside the other; the name line
   shows the screen's title (for instance "Equipo 1 vs Equipo 2").
-- The row shows both values in each cell, red over blue, with no difference.
+- The row shows both values in each cell, red over blue, with no difference; the blue
+  value takes the room of the difference line, so the card has the same size.
 
 ### `RadarChart`: corner values
 
 - New option `cornerValues`, default **on** (the drawing of requirement 0050).
 - **Off**: each corner shows only its side's name. While a corner is being dragged
-  (pointer or keyboard), that corner shows its value under the name, in the colour of
-  the editable series, and hides it on release. The chart's text alternative and the
+  (the pointer holds its handle, or the handle has the keyboard focus), that corner
+  shows its value under the name, in the colour of the editable series, and hides it
+  on release (or when the focus leaves). The chart's text alternative and the
   handles' accessible values do not change.
 
 ### Mi radar
@@ -154,10 +169,11 @@ The same options in the three clients, in each platform's style, data only (skil
 | `levels` | the catalogue's levels | required |
 | `name` | the player's name, or the comparison's title | required |
 | `photo` | the image, or none for the silhouette | none |
-| `photoAction` | its label and what to do on press | absent |
+| `photoAction` | the action placed on the photo (Mi radar: the camera button Cambiar foto with its menu) | absent |
 | `positions` | the positions to show (already filtered by the screen for the shown radar) | none |
 | `comparison` | the two-teams card | false |
-| `label` | the card's accessible name | required |
+
+The card builds its accessible name itself (below), so it takes no `label`.
 
 ### Accessibility
 
@@ -217,8 +233,9 @@ Catalogue entries `PlayerCard` in the three clients, white and dark:
 | Without photo or position | The silhouette, no position line |
 | Dragging | `cornerValues` off with one corner showing its value |
 
-`RadarChart` gets one more catalogue state: corners with names only. Mi radar's
-catalogue states of 0051 are taken again with the card.
+The corners with names only are seen in the `PlayerCard` states, so `RadarChart`'s
+catalogue entry keeps its states of 0050. Mi radar's catalogue states of 0051 are
+taken again with the card.
 
 ## Data model
 
@@ -231,7 +248,7 @@ Client and admin schemas (additive, ADR 0003):
 
 | Method | Path | Auth | Request | Response |
 |---|---|---|---|---|
-| GraphQL field | `radarCatalogue.levels` (on the query's result type) | user | | `[RadarLevel!]!`: `key` (`BRONZE`, `SILVER`, `GOLD`), `from: Int!`, `labelKey` |
+| GraphQL field | `Radar.levels` (each radar of `radarCatalogue`, the same levels on both) | user | | `[RadarLevel!]!`: `key` (`BRONZE`, `SILVER`, `GOLD`), `from: Int!`, `labelKey` |
 | GraphQL field | `RadarSide.shortLabelKey` | user | | `String!` |
 
 The new fields are registered with each client build's operations (ADR 0016). The
@@ -278,9 +295,9 @@ No new variables or settings.
   the behaviour of 0051 stays.
 - [ ] AC-10: the card's accessible name reads the name, the overall, the level and the
   position.
-- [ ] AC-11: every new text key exists in `es-AR` and `en`; `PlayerCard`'s states and
-  the new `RadarChart` state have catalogue entries with screenshot tests in white and
-  dark in the three clients, and the frame tokens pass the contrast check.
+- [ ] AC-11: every new text key exists in `es-AR` and `en`; `PlayerCard`'s states have
+  catalogue entries with screenshot tests in white and dark in the three clients, and
+  the frame tokens pass the contrast check.
 
 ## Open questions
 
@@ -290,14 +307,14 @@ No new variables or settings.
 
 Web phase (ADR 0004 section 6):
 
-- [ ] Backend: levels and short label keys in the catalogue and `radarCatalogue`, both
+- [x] Backend: levels and short label keys in the catalogue and `radarCatalogue`, both
   schemas exported
-- [ ] Design tokens `player-card.*` and level colours, generated
-- [ ] Text keys in `texts/base.json` and generated
-- [ ] Web: `PlayerCard`, `overallOf`, `levelOf`, `RadarChart` `cornerValues`, Mi radar
+- [x] Design tokens `player-card.*` and level colours, generated
+- [x] Text keys in `texts/base.json` and generated
+- [x] Web: `PlayerCard`, `overallOf`, `levelOf`, `RadarChart` `cornerValues`, Mi radar
   with the card, catalogue entries and screenshots
-- [ ] Tests for every acceptance criterion (one new test file per project)
-- [ ] Lint, types and the requirement's tests green
+- [x] Tests for every acceptance criterion (one new test file per project)
+- [x] Lint, types and the requirement's tests green
 - [ ] Approved by the developer on the web
 
 Mobile phase:
@@ -307,3 +324,41 @@ Mobile phase:
 - [ ] iOS: the same, catalogue entries and snapshots
 - [ ] Tests for every acceptance criterion (one new test file per project)
 - [ ] Lint and the requirement's tests green
+
+## Implementation notes
+
+Web phase:
+
+- Backend: `LevelKey` and `LevelDefinition` in `ratings/schemas.py`, `LEVELS` in
+  `catalogue.py` (each `RadarDefinition` carries them), `RadarLevel`, `Radar.levels` and
+  `RadarSide.shortLabelKey` in `ratings/api.py`; both schemas exported. No migration.
+- Workspace: 22 text keys (the 20 of the table, `player-card.label` and
+  `player-card.label-without-position`, used when no position is shown so the
+  accessible name has no trailing comma); palettes `color.bronze`, `color.silver`,
+  `color.gold` and the `player-card.*` tokens; contracts generated.
+- Web: `src/components/player-card/` (`PlayerCard`, `overallOf`, `levelOf`);
+  `RadarChart` gains `cornerValues` and `legend` and exports `RadarLegend`; `RadarSide`
+  gains `shortLabel`, `catalogueLevels` reads the levels; `PlayerHeader`'s name is
+  optional; Mi radar uses the card; catalogue entry `PlayerCard` and the Mi radar sample
+  with levels and short names.
+- The frame is the level colour with the tint inside; the dark tints are opaque (the
+  level colour at 20 % over the dark surface), since a translucent tint showed the
+  frame colour through it.
+- Web round 1 (developer, 2026-12-27): the card's outline (top corners cut, bottom in a
+  shallow point) instead of a rectangle, the inside a vertical gradient per level
+  (`tint` to `tint-end`), the overall without its box, and every cell keeps the room of
+  the difference line so the card does not change size while editing.
+- `RadarLegend`, now exported for the card, has its own catalogue entry (one and two
+  series). `scripts/texts.py` wraps a long `return TextCall(...)` of the backend
+  accessors as `ruff format` does (`player-card.label` is the first key with four
+  variables).
+- Web round 2 (developer, 2026-12-27): the frame drawn in code as a metal card, from
+  a design the developer made with an image generator (chamfered top corners, shield
+  point, bevelled border, brushed metal, a faint honeycomb above the dividing line and
+  the smooth lower part for the text), so the three levels come from the tokens and
+  work in white and dark.
+- With the developer's permission: seven assertions of `tests/my-radar.test.tsx` read
+  the card's row instead of the corners, its fake catalogue carries `levels` and
+  `shortLabelKey`, and the six `MyRadarScreen` screenshots were recorded again in both
+  themes.
+
