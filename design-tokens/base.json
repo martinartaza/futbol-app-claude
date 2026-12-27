@@ -599,6 +599,179 @@
       }
     }
   },
+  "radar-chart": {
+    "$description": "The player radar (requirement 0050): the grid, each series' stroke and fill, the corner labels with each series' value, the handles of the editable series, the legend, the Campo / Arquero switch above it, and the optional photo behind the chart under a veil of the surface colour (requirement 0051).",
+    "grid": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{radar.grid}", "dark": "{radar.grid}" } } }
+    },
+    "backdrop": {
+      "veil": { "$type": "color", "$extensions": { "modes": { "white": "#FFFFFFA6", "dark": "#121614A6" } } },
+      "empty": { "$type": "color", "$extensions": { "modes": { "white": "{color.neutral.50}", "dark": "{color.neutral.850}" } } },
+      "silhouette": { "$type": "color", "$extensions": { "modes": { "white": "{color.neutral.200}", "dark": "{color.neutral.700}" } } }
+    },
+    "red": {
+      "stroke": { "$type": "color", "$extensions": { "modes": { "white": "{radar.red}", "dark": "{radar.red}" } } },
+      "fill": { "$type": "color", "$extensions": { "modes": { "white": "#D63B3240", "dark": "#D63B3240" } } },
+      "value": { "$type": "color", "$extensions": { "modes": { "white": "{team.red}", "dark": "{team.red}" } } }
+    },
+    "blue": {
+      "stroke": { "$type": "color", "$extensions": { "modes": { "white": "{radar.blue}", "dark": "{radar.blue}" } } },
+      "fill": { "$type": "color", "$extensions": { "modes": { "white": "#3C8DDB40", "dark": "#3C8DDB40" } } },
+      "value": { "$type": "color", "$extensions": { "modes": { "white": "{team.blue}", "dark": "{team.blue}" } } }
+    },
+    "label": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface}", "dark": "{on-surface}" } } },
+      "size": { "$type": "dimension", "$extensions": { "modes": { "white": "{font.size.label}", "dark": "{font.size.label}" } } },
+      "weight": { "$type": "fontWeight", "$extensions": { "modes": { "white": 500, "dark": 500 } } }
+    },
+    "value": {
+      "weight": { "$type": "fontWeight", "$extensions": { "modes": { "white": "{font.weight.semibold}", "dark": "{font.weight.semibold}" } } }
+    },
+    "handle": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{surface}", "dark": "{surface}" } } },
+      "size": { "$type": "dimension", "$extensions": { "modes": { "white": "14px", "dark": "14px" } } }
+    },
+    "stroke": { "$type": "dimension", "$extensions": { "modes": { "white": "2px", "dark": "2px" } } },
+    "legend": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface}", "dark": "{on-surface}" } } },
+      "square": { "$type": "dimension", "$extensions": { "modes": { "white": "12px", "dark": "12px" } } },
+      "gap": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.2}", "dark": "{space.2}" } } }
+    },
+    "gap": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.4}", "dark": "{space.4}" } } }
+  },
+  "radar-sliders": {
+    "$description": "The sliders of one radar's skills grouped by side (requirement 0050): the side heading with its value, each skill's label and value, the track and the thumb.",
+    "heading": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface}", "dark": "{on-surface}" } } },
+      "weight": { "$type": "fontWeight", "$extensions": { "modes": { "white": "{font.weight.semibold}", "dark": "{font.weight.semibold}" } } }
+    },
+    "label": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface-variant}", "dark": "{on-surface-variant}" } } }
+    },
+    "value": {
+      "color": { "$type": "color", "$extensions": { "modes": { "white": "{on-surface}", "dark": "{on-surface}" } } }
+    },
+    "track": { "$type": "color", "$extensions": { "modes": { "white": "{surface-variant}", "dark": "{surface-variant}" } } },
+    "indicator": { "$type": "color", "$extensions": { "modes": { "white": "{primary}", "dark": "{primary}" } } },
+    "thumb": { "$type": "color", "$extensions": { "modes": { "white": "{primary}", "dark": "{primary}" } } },
+    "gap": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.3}", "dark": "{space.3}" } } },
+    "side-gap": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.5}", "dark": "{space.5}" } } },
+    "padding-inline": { "$type": "dimension", "$extensions": { "modes": { "white": "{space.4}", "dark": "{space.4}" } } }
+  },
+  "player-header": {
+    "$description": "The player's header of Mi radar (requirement 0051): the name, and Año de nacimiento with the year and its pencil, or the birth year's field.",
+    "gap": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "{space.3}",
+          "dark": "{space.3}"
+        }
+      }
+    },
+    "name": {
+      "color": {
+        "$type": "color",
+        "$extensions": {
+          "modes": {
+            "white": "{on-surface}",
+            "dark": "{on-surface}"
+          }
+        }
+      }
+    },
+    "year": {
+      "color": {
+        "$type": "color",
+        "$extensions": {
+          "modes": {
+            "white": "{on-surface-variant}",
+            "dark": "{on-surface-variant}"
+          }
+        }
+      }
+    },
+    "error": {
+      "color": {
+        "$type": "color",
+        "$extensions": {
+          "modes": {
+            "white": "{error}",
+            "dark": "{error}"
+          }
+        }
+      }
+    }
+  },
+  "position-picker": {
+    "$description": "The four position checkboxes, several at once (requirement 0051).",
+    "gap": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "{space.3}",
+          "dark": "{space.3}"
+        }
+      }
+    },
+    "label": {
+      "color": {
+        "$type": "color",
+        "$extensions": {
+          "modes": {
+            "white": "{on-surface}",
+            "dark": "{on-surface}"
+          }
+        }
+      }
+    }
+  },
+  "my-radar": {
+    "$description": "Mi radar (requirement 0051): the part pinned at the top (role row, radar, legend, player header) over the details that scroll under it; the role not in force is a muted text button.",
+    "role": {
+      "other": {
+        "color": {
+          "$type": "color",
+          "$extensions": {
+            "modes": {
+              "white": "{on-surface-variant}",
+              "dark": "{on-surface-variant}"
+            }
+          }
+        }
+      }
+    },
+    "pinned": {
+      "background": {
+        "$type": "color",
+        "$extensions": {
+          "modes": {
+            "white": "{surface}",
+            "dark": "{surface}"
+          },
+          "pair": "player-header.name.color"
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$extensions": {
+          "modes": {
+            "white": "{space.3}",
+            "dark": "{space.3}"
+          }
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$extensions": {
+        "modes": {
+          "white": "{space.6}",
+          "dark": "{space.6}"
+        }
+      }
+    }
+  },
   "backoffice": {
     "background": { "$type": "color", "$description": "Fixed backoffice theme (ADR 0007, ADR 0010): shadcn roles, the same value in white and dark.", "$extensions": { "modes": { "white": "{color.slate.50}", "dark": "{color.slate.50}" }, "pair": "backoffice.foreground" } },
     "foreground": { "$type": "color", "$extensions": { "modes": { "white": "{color.slate.900}", "dark": "{color.slate.900}" } } },

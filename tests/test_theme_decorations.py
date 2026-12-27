@@ -186,13 +186,14 @@ def test_ac1_android_tokens_hold_an_image_as_an_optional_url(workspace: Path) ->
     assert sync(workspace).returncode == 0
     source = (workspace / ANDROID_TOKENS).read_text()
 
-    assert "val homeBackgroundImage: String?," in source
-    assert "homeBackgroundImage = null," in source
     assert (
-        '"home.background-image" to { value -> readImage(value)?.let '
-        "{ copy(homeBackgroundImage = it) } }," in source
+        'val homeBackgroundImage: String? = values.getValue("home.background-image") as String?'
+        in source
     )
-    assert "val appFavicon: String?," in source
+    assert '"home.background-image" to null,' in source
+    assert '"home.background-image" to "image",' in source
+    assert '"image" -> readImage(value)' in source
+    assert 'val appFavicon: String? = values.getValue("app.favicon") as String?' in source
 
 
 def test_ac1_ios_tokens_hold_an_image_as_an_optional_url(workspace: Path) -> None:

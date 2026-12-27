@@ -7,9 +7,8 @@ description: Run the web, the Android emulator and the iOS Simulator against the
 
 The three clients talk to the backend behind the shared local Traefik, with the mkcert
 certificate. Host names are never fixed in tracked files (CLAUDE.md): they come from
-each project's `.env`. Today `BACKEND_HOST` is `api.local-fulbito`, `WEB_HOST`
-`local-fulbito`, and the images host `img.local-fulbito`; read the names from the
-`.env` files, never print secret values.
+each project's `.env` (`BACKEND_HOST`, `WEB_HOST` and the images host); read the names
+from the `.env` files, never print secret values.
 
 ```mermaid
 flowchart LR

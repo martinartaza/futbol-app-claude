@@ -104,9 +104,11 @@ Fowler's temporal patterns (Audit Log, Temporal Property), early 2000s.
 and depends on a context (the group). Used: the radar (ADR 0002 section 9). Reference:
 G. Adomavicius and A. Tuzhilin, work on context-aware recommender systems (around 2011).
 
-**Bayesian average.** An average pulled towards a base value while there are few votes,
-so one vote does not jump to the extreme. Used: radar averages (ADR 0002 section 9).
-Reference: IMDb's weighted rating formula; any text on Bayesian estimation.
+**Hierarchical composite indicator.** An indicator calculated as the weighted mean of
+its sub-indicators, the weights of one level adding up to 100. Used: each side of the
+radar is the weighted mean of its skills, as the face stats of the EA Sports FC cards
+(ADR 0002 section 9). Reference: OECD and JRC, *Handbook on Constructing Composite
+Indicators* (2008).
 
 **Placeholder profile claimed later.** Someone is added by name before having an
 account and inherits that record when signing up. Used: group guests (ADR 0002 section
@@ -117,6 +119,16 @@ end)`, so two periods that follow each other never overlap and a period's length
 minus start. Used: the start and end of seasonal themes (requirement 0017). Reference:
 Edsger W. Dijkstra, "Why numbering should start at zero" (EWD 831, 1982); PostgreSQL
 range types, whose default bounds are `[)`.
+
+**Downsampling with retention.** Recent detail is kept row by row; older detail is
+replaced by one aggregate per period (a monthly snapshot) and deleted, so storage grows
+with time, not with activity. Used: the radar history, ADR 0002 section 9 and
+requirement 0051 (the compression in a later epic). Reference: RRDtool's round-robin
+archives (Tobias Oetiker, around 1999); TimescaleDB continuous aggregates and
+retention policies.
+
+**Data minimisation.** Ask only for the data the purpose needs: the birth year, not the
+date. Used: requirement 0051. Reference: GDPR article 5(1)(c) (2016).
 
 **Optimistic Offline Lock.** An edit that spans several requests sends the version it
 read, and the save is refused when the record's version moved in between, so two
@@ -510,7 +522,7 @@ language" (Richard Ishida); Android per-app language preferences; Apple per-app
 language settings.
 
 **Translatable fields in a JSON map.** A displayed name stored as a map from language
-to text in one column. Used: radar skills and award categories (ADR 0011 section 8).
+to text in one column. Used: award categories (ADR 0011 section 8).
 Reference: spatie/laravel-translatable.
 
 **Cross-document messaging.** A page and a frame of the same origin talk through

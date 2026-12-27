@@ -271,6 +271,76 @@
         }
       }
     },
+    "account-menu.label": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:AppShell",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Menú de la cuenta"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Account menu"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "account-menu.account": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:AppShell",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cuenta"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Account"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
     "navigation.notifications": {
       "type": "plain",
       "variables": {},
@@ -1044,7 +1114,7 @@
     "profile.sign-out": {
       "type": "plain",
       "variables": {},
-      "where": "catalogue:ProfileAccount",
+      "where": "catalogue:AppShell",
       "values": {
         "es-AR": {
           "type": "doc",
@@ -1079,7 +1149,7 @@
     "profile.sign-out-confirm": {
       "type": "plain",
       "variables": {},
-      "where": "catalogue:ProfileAccount",
+      "where": "catalogue:AppShell",
       "values": {
         "es-AR": {
           "type": "doc",
@@ -1114,7 +1184,7 @@
     "profile.cancel": {
       "type": "plain",
       "variables": {},
-      "where": "catalogue:ProfileAccount",
+      "where": "catalogue:AppShell",
       "values": {
         "es-AR": {
           "type": "doc",
@@ -1149,7 +1219,7 @@
     "profile.sign-out-failed": {
       "type": "plain",
       "variables": {},
-      "where": "catalogue:ProfileAccount",
+      "where": "catalogue:AppShell",
       "values": {
         "es-AR": {
           "type": "doc",
@@ -1317,7 +1387,7 @@
     "profile.sessions": {
       "type": "plain",
       "variables": {},
-      "where": "catalogue:ProfileAccount",
+      "where": "catalogue:AppShell",
       "values": {
         "es-AR": {
           "type": "doc",
@@ -7435,6 +7505,2639 @@
                 {
                   "type": "text",
                   "text": "We could not save the change."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.outfield": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Jugador"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Player"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.goalkeeper": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Arquero"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Goalkeeper"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.pace": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ritmo"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Pace"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.shooting": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Tiro"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Shooting"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.passing": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Pase"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Passing"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.dribbling": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Gambeta"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Dribbling"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.defending": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Defensa"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Defending"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.physical": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Físico"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Physical"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.diving": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Estirada"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Diving"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.handling": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Manos"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Handling"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.kicking": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Saque"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Kicking"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.reflexes": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reflejos"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reflexes"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.speed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Velocidad"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Speed"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.side.positioning": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ubicación"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Positioning"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.acceleration": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Aceleración"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Acceleration"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.sprint-speed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Velocidad final"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Sprint speed"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.finishing": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Definición"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Finishing"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.shot-power": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Potencia"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Shot power"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.short-passing": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Pase corto"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Short passing"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.long-passing": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Pase largo"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Long passing"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.dribbling": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Regate"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Dribbling"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.ball-control": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Control"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ball control"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.standing-tackle": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Quite"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Standing tackle"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.interceptions": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Intercepción"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Interceptions"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.strength": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Fuerza"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Strength"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.stamina": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Resistencia"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Stamina"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.side-dive": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Estirada lateral"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Side dive"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.aerial-reach": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Juego aéreo"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Aerial reach"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.catching": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Atajada"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Catching"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.parrying": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Despeje"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Parrying"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.kick": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Saque con el pie"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Kick"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.throw": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Saque con la mano"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Throw"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.reactions": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reacción"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reactions"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.recovery": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Recuperación"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Recovery"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.positioning": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ubicación"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Positioning"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "radar.skill.coming-out": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:RadarChart",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Salida"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Coming out"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Mi radar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "My radar"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.chart": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Tu radar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Your radar"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.series-self": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Autoevaluación"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Self-rating"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.series-before": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Antes"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Before"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.series-now": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ahora"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Now"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.detail": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Detalles"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Details"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.ask-goalkeeper": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "¿Arquero?"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Goalkeeper?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.ask-outfield": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "¿Jugador?"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Player?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.to-goalkeeper-title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "¿Cambiar a arquero?"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Switch to goalkeeper?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.to-goalkeeper-body": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Solo podés tener un rol. Te van a ver y votar como arquero. Tus valores de jugador quedan guardados por si volvés."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You can only have one role. Others will see and rate you as a goalkeeper. Your player values stay saved in case you switch back."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.to-goalkeeper": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cambiar a arquero"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Switch to goalkeeper"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.to-outfield-title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "¿Cambiar a jugador?"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Switch to player?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.to-outfield-body": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Solo podés tener un rol. Te van a ver y votar como jugador. Tus valores de arquero quedan guardados por si volvés."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You can only have one role. Others will see and rate you as a player. Your goalkeeper values stay saved in case you switch back."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.to-outfield": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cambiar a jugador"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Switch to player"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.save": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Guardar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Save"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.cancel": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancelar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cancel"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.skip": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Omitir"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Skip"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.saved": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Guardamos tu radar."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We saved your radar."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.save-failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos guardar tu radar. Probá de nuevo."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We couldn't save your radar. Try again."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.load-failed": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "No pudimos cargar tu radar."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We couldn't load your radar."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.retry": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reintentar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Try again"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.offline": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Necesitás conexión para guardar."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You need a connection to save."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.leave-confirm": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "¿Salir sin guardar los cambios de tu radar?"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Leave without saving the changes to your radar?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.leave": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Salir"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Leave"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.keep-editing": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Seguir editando"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Keep editing"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.refine-title": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "¿Querés afinar tu autoevaluación?"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Do you want to fine-tune your self-rating?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.refine-body": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Podés ajustar cada habilidad y elegir tus posiciones."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You can adjust each skill and choose your positions."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.refine": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Afinar"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Fine-tune"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "my-radar.go-home": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:MyRadarScreen",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ir a Inicio"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Go to Home"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "player-header.birth-year-label": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerHeader",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Año de nacimiento"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Year of birth"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "player-header.change-birth-year": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerHeader",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cambiar año de nacimiento"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Change year of birth"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "player-header.birth-year": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PlayerHeader",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Año de nacimiento (opcional)"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Year of birth (optional)"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "player-header.birth-year-invalid": {
+      "type": "plain",
+      "variables": {
+        "first": "text",
+        "last": "text"
+      },
+      "where": "catalogue:PlayerHeader",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Escribí un año entre "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "first"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " y "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "last"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Enter a year between "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "first"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " and "
+                },
+                {
+                  "type": "variable",
+                  "attrs": {
+                    "name": "last"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "position-picker.label": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PositionPicker",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Posiciones"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Positions"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "position.goalkeeper": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PositionPicker",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Arquero"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Goalkeeper"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "position.defender": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PositionPicker",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Defensor"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Defender"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "position.midfielder": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PositionPicker",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Mediocampista"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Midfielder"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "position.forward": {
+      "type": "plain",
+      "variables": {},
+      "where": "catalogue:PositionPicker",
+      "values": {
+        "es-AR": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Delantero"
+                }
+              ]
+            }
+          ]
+        },
+        "en": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Forward"
                 }
               ]
             }

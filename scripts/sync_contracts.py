@@ -718,6 +718,11 @@ def render_kotlin(
 ) -> str:
     """The Android tokens as a Compose `Tokens` class and its two instances.
 
+    `Tokens` holds its values in a map keyed by token name and reads each into a typed
+    property once, so its constructor takes one argument however many tokens there are
+    (a JVM method takes at most 255 argument slots). Each theme's values are built in a
+    function of their own, which keeps every generated method under the JVM size limit.
+
     Args:
         resolved: values per theme and path.
         types: the `$type` of each path.
@@ -727,28 +732,26 @@ def render_kotlin(
         A Kotlin file with `Tokens`, `whiteTokens` and `darkTokens`.
     """
     fields = [
-        f"    val {kotlin_name(path)}: {KOTLIN_TYPES[types[path]]}," for path in resolved["white"]
+        f"    val {kotlin_name(path)}: {KOTLIN_TYPES[types[path]]} = "
+        f'values.getValue("{path}") as {KOTLIN_TYPES[types[path]]}'
+        for path in resolved["white"]
     ]
     instances: list[str] = []
     for theme in THEMES:
-        instances += ["", f"val {theme}Tokens = Tokens("]
         instances += [
-            f"    {kotlin_name(path)} = {kotlin_value(types[path], value)},"
+            "",
+            f"/** The {theme} theme bundled in the app. */",
+            f"val {theme}Tokens = Tokens({theme}Values())",
+            "",
+            f"/** The values of the {theme} theme, by token name. */",
+            f"private fun {theme}Values(): Map<String, Any?> = mapOf(",
+        ]
+        instances += [
+            f'    "{path}" to {kotlin_value(types[path], value)},'
             for path, value in resolved[theme].items()
         ]
         instances.append(")")
-    readers = {
-        "color": "readColor",
-        "dimension": "readDimension",
-        "fontWeight": "readWeight",
-        "fontFamily": "readFamily",
-        IMAGE: "readImage",
-    }
-    branches = [
-        f'    "{path}" to {{ value -> '
-        f"{readers[types[path]]}(value)?.let {{ copy({kotlin_name(path)} = it) }} }},"
-        for path in resolved["white"]
-    ]
+    type_lines = [f'    "{path}" to "{types[path]}",' for path in resolved["white"]]
     fonts = ", ".join(json.dumps(font) for font in bundled)
     overrides = [
         "",
@@ -765,16 +768,24 @@ def render_kotlin(
         " */",
         "fun Tokens.withOverrides(values: Map<String, String>): Tokens =",
         "    values.entries.fold(this) { tokens, (name, value) ->",
-        "        overriders[name]?.invoke(tokens, value) ?: tokens",
+        "        readValue(tokenTypes[name], value)?.let { tokens.replacing(name, it) } ?: tokens",
         "    }",
         "",
-        "/**",
-        " * How each token takes a value: these tokens with it replaced, or null when the value",
-        " * cannot be read for its type.",
-        " */",
-        "private val overriders: Map<String, Tokens.(String) -> Tokens?> = mapOf(",
-        *branches,
+        "/** The `$type` of each token, by name. */",
+        "private val tokenTypes: Map<String, String> = mapOf(",
+        *type_lines,
         ")",
+        "",
+        "/** A value read for a token of `type`, or null when it cannot be read. */",
+        "private fun readValue(type: String?, value: String): Any? =",
+        "    when (type) {",
+        '        "color" -> readColor(value)',
+        '        "dimension" -> readDimension(value)',
+        '        "fontWeight" -> readWeight(value)',
+        '        "fontFamily" -> readFamily(value)',
+        f'        "{IMAGE}" -> readImage(value)',
+        "        else -> null",
+        "    }",
         "",
         "/** `#RRGGBB` or `#RRGGBBAA` as a colour. */",
         "private fun readColor(value: String): Color? {",
@@ -822,10 +833,22 @@ def render_kotlin(
             "import androidx.compose.ui.unit.Dp",
             "import androidx.compose.ui.unit.dp",
             "",
-            "/** Every design token, typed; one instance per bundled theme. */",
-            "data class Tokens(",
+            "/**",
+            " * Every design token, typed; one instance per bundled theme. Two instances are",
+            " * equal when they hold the same values.",
+            " */",
+            "class Tokens(private val values: Map<String, Any?>) {",
             *fields,
-            ")",
+            "",
+            "    /** These tokens with the token `name` set to `value`. */",
+            "    fun replacing(name: String, value: Any): Tokens =",
+            "        Tokens(values + (name to value))",
+            "",
+            "    override fun equals(other: Any?): Boolean =",
+            "        other is Tokens && other.values == values",
+            "",
+            "    override fun hashCode(): Int = values.hashCode()",
+            "}",
             *instances,
             *overrides,
             "",

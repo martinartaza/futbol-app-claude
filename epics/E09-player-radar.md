@@ -1,10 +1,11 @@
 ---
 id: E09
 title: Player radar
-status: idea
+status: in progress
+version: v0.9
 origin: Previous app (the hexagon of the logo), bootstrap session 2026-11-02 and 2026-11-03, design session 2026-12-25
 adrs: ["0002"]
-requirements: []
+requirements: ["0050", "0051", "0052"]
 depends_on: [E06, E08]
 ---
 
@@ -32,7 +33,7 @@ screen that shows players shows it.
 ### The radar screen (self-rating, first time and in Perfil)
 
 - Shown right after the first sign-in (a step that can be skipped; skipped, every skill
-  stays at 50) and later from Perfil.
+  stays at its default) and later from Perfil.
 - From the top, without scrolling: the radar; its legend (a red square with its label,
   a blue square with its label); the player's photo in a small circle with the name at
   its right and the age under the name. Below: the positions and the skill values. While
@@ -42,7 +43,7 @@ screen that shows players shows it.
   when comparing teams; the previous and the new self-rating; the average with its
   count of votes and the vote being cast), as the values are: each screen decides where
   they come from.
-- Existing users: no data to keep; every skill of every user starts at 50.
+- Existing users: no data to keep; every user starts at the defaults.
 - After the first sign-in: the player's radar to edit (dragging the corners), the photo,
   the age to edit (pencil in place under the name) and one **Guardar** below; saving
   with the details untouched is allowed. On saving it asks whether to fine-tune the
@@ -63,16 +64,20 @@ screen that shows players shows it.
 
 ### Two radars, sides and skills (the model of EA Sports FC)
 
-- Two radars: **outfield** and **goalkeeper**. Every player has the outfield radar; the
-  goalkeeper radar is used by players who mark that they play in goal (ADR 0002
-  section 9: the goalkeeper has its own skills).
+- Two radars: **outfield** and **goalkeeper**, and **every player keeps both** (ADR 0002
+  section 9: the goalkeeper has its own skills). The goalkeeper radar of a player who
+  does not mark Arquero keeps a low default, so a team without a goalkeeper still has
+  the values of whoever goes in goal; only the outfield radar is shown for them.
+- A player who marks **Arquero** among their positions sees, at the top of the radar
+  screen, a **Campo / Arquero** segmented control that switches the chart and the
+  details between the two radars. One Guardar saves both.
 - Each radar has **six sides**, as the cards of EA Sports FC:
   - outfield: Pace, Shooting, Passing, Dribbling, Defending, Physical;
   - goalkeeper: Diving, Handling, Kicking, Reflexes, Speed, Positioning.
   Their names are text keys (ADR 0011), so the es-AR wording can differ ("Gambeta").
-- Sides are **fixed in code**, at most ten per radar. Adding a side is a change to a
-  few files (the list of sides, its texts, the radar constant of each client), never a
-  setting.
+- The sides are **fixed in code**, written so that following a change (EA FC adding a side, or a decision of ours) is an
+  edit of a few files (the list of sides, its texts), never a redesign or a setting:
+  the chart draws the sides it is given.
 - Each side groups **skills**, each with a **weight**; the weights of one side add up
   to 100. The side's value is the weighted mean of its skills (a hierarchical composite
   indicator, OECD *Handbook on Constructing Composite Indicators*, 2008).
@@ -80,6 +85,30 @@ screen that shows players shows it.
   weighting. Skills and weights live **in code**, written so that adding a skill or
   changing a weight is an edit of a few files, never a redesign.
 - The calculation is the same for every position the player plays.
+
+The starting skills and their weights (each side adds up to 100). Outfield, close to
+the community estimates of EA FC:
+
+| Side | Skill | Weight | Skill | Weight |
+|---|---|---|---|---|
+| Pace | Acceleration | 45 | Sprint speed | 55 |
+| Shooting | Finishing | 60 | Shot power | 40 |
+| Passing | Short passing | 60 | Long passing | 40 |
+| Dribbling | Dribbling | 55 | Ball control | 45 |
+| Defending | Standing tackle | 55 | Interceptions | 45 |
+| Physical | Strength | 55 | Stamina | 45 |
+
+Goalkeeper: EA FC builds most goalkeeper sides from one attribute, so the second skill
+of each side is this product's, chosen for amateur football:
+
+| Side | Skill | Weight | Skill | Weight |
+|---|---|---|---|---|
+| Diving | Side dive | 55 | Aerial reach | 45 |
+| Handling | Catching | 60 | Parrying | 40 |
+| Kicking | Kick | 50 | Throw | 50 |
+| Reflexes | Reactions | 60 | Recovery | 40 |
+| Speed | Acceleration | 45 | Sprint speed | 55 |
+| Positioning | Positioning | 60 | Coming out | 40 |
 
 ### Values and the chart
 
@@ -96,7 +125,8 @@ screen that shows players shows it.
 
 ### Self-rating and votes
 
-- The self-rating starts at **50 in every skill** and **is not a vote**.
+- The self-rating starts at the radar's **default** in every skill (**50** on the
+  outfield radar, a **low value** on the goalkeeper radar) and **is not a vote**.
 - Only contacts vote (public figures are the exception, E17). A vote holds a value for
   **every skill** of the radar; voters rate skills, never positions.
 - A voter has **one current vote** per player and radar: voting again **replaces** the
@@ -105,8 +135,8 @@ screen that shows players shows it.
 - The average shown is the **plain mean** of the current votes, per skill, with the
   **count of votes** beside it, from the first vote. Votes are not anonymous: each one
   will be shown in the gossip epic.
-- Without votes the player's radar shows 50 in every skill; with one or more, their
-  average.
+- Without votes the player's radar shows the radar's default in every skill; with one
+  or more, their average.
 - Voting needs a connection (ADR 0014); reading radars works offline on the phones.
 - Each player sees their own radar and their contacts' radars.
 - Voting declares a quota in the `ratings` service (ADR 0016 section 4).
@@ -122,15 +152,64 @@ screen that shows players shows it.
   from the voter's previous vote when there is one). On voting, red becomes the **new
   average** with this vote counted (one vote among all), not the blue values.
 
-## Open questions
+## Tickets
 
-- The two starting skills of each side and their weights (close to the community
-  estimates of EA FC).
-- Where the Campo / Arquero choice sits on the radar screen for goalkeepers.
-- The tickets of the epic (draft: ratings module; `RadarChart`; my radar and
-  self-rating; voting a contact; viewing radars; close).
+1. `RadarChart` and `RadarSliders` in the three clients, in the catalogue only: any
+   number of sides from the data, drag in steps of 5, linked sliders in steps of 1,
+   proportional scaling with the largest remainder, the legend of one or two series,
+   the optional Campo / Arquero switch, the text keys of both radars.
+2. My radar: module `ratings` (catalogue in code, self-ratings of both radars,
+   positions, birth year), the screen after the first sign-in and from Perfil, Guardar
+   and "afinar", offline read, the user's radars in the backoffice; the radar drawn
+   over the user's photo, and the account menu on the navigation's photo.
+3. Player card (`PlayerCard`): three layers, a frame coloured by level, the photo (or
+   the subject's image) with its optional action, and the radar on top; the overall
+   rating and the position at the top left, the name below, and the row of the six
+   values under it. The same card for the self-rating (Antes / Ahora), voting (the
+   average and the vote being cast, the voted player's photo without action) and the
+   red and blue teams. Prior art: the Ultimate Team cards of EA Sports FC (levels by
+   overall rating), with a design of our own. To define before writing it: the overall
+   rating (plain mean or weights per position), the position shown when there are
+   several, the levels and their colours, the comparison of two teams (one card or
+   two), the corner values once the row exists, and the row with two series.
+4. Contacts' radars: a contact's radar (average with its count), voting (one current
+   vote, replaced), the quota and the events.
+5. Closing ticket (skill `close-epic`): the full suite of every project and the
+   architecture review.
+
+## Decided while defining (2026-12-25)
+
+- Ticket 2 (2026-12-26): the birth year lives on `users` (any age from 0 to 120); the
+  positions in `player_positions`; the step after the first sign-in in
+  `radar_prompts`, shown once per user; every save appends to `self_rating_history`.
+
+- Ticket 3 (2026-12-27), the player card: the overall rating is the plain mean of the
+  six sides; the position shows the marked outfield positions in a fixed order
+  (DEF · MED · DEL) on the outfield card and ARQ on the goalkeeper card; levels as EA
+  FC (bronze under 65, silver 65 to 74, gold 75 and above), frame colours as tokens in
+  white and dark; two teams compare on one card with both series overlaid, no photo
+  and a neutral frame; on the card the corners show only the side's name and the
+  values live in the row below, a dragged corner showing its value while dragging; with
+  two series the row shows the moving series' value and its difference with the
+  reference (+6, −3), coloured.
+
+- The goalkeeper radar's default value is **20**.
+- `RadarChart` takes the switch as **one optional parameter** (its options, the one
+  selected and what to do on change): absent, nothing is drawn and no space is kept.
+  Each screen decides: the backoffice radar of a user, to see both; team comparison
+  never. Mi radar uses a role row instead: one role per player (Jugador by default, or
+  Arquero), read from the positions, changed with a confirmation; the other radar's
+  values stay stored.
 
 ## Possible requirements of later epics
+
+- Compress the radar history into one snapshot per user, radar and month (the
+  self-rating, or the average of the current votes with their count, at month end) and
+  delete the older rows, so a year of evolution is 12 rows per radar (ADR 0002 section
+  9).
+- Sharing the player card outside the app; memes with the radar.
+- The player card changes when clubs or teams exist (groups E11, tournaments E16,
+  professional football E17): the player's club or team is shown on it.
 
 - Average per position (EA FC's overall per position, weights per position).
 - A new skill added to a side: a job fills each player's value for it so that the side

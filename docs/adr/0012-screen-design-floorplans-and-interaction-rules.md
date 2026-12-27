@@ -83,7 +83,7 @@ every screen of a kind behaves the same.
 | Place | Android (Material 3) | iOS (HIG) | Web |
 |---|---|---|---|
 | Create in a `ListScreen` | Floating action button | `+` in the navigation bar, trailing | List action at the right of the toolbar |
-| Save in a `FormScreen` | Top app bar: close at the leading side, `Guardar` at the trailing side | Navigation bar: `Cancelar` leading, `Guardar` trailing | Footer at the end of the form: `Cancelar`, then the primary `Guardar` at the right; sticky when the form is longer than the screen |
+| Save in a `FormScreen` | Top app bar: close at the leading side, `Guardar` at the trailing side | Navigation bar: `Cancelar` leading, `Guardar` trailing | Footer at the end of the form: `Cancelar` at the left edge and the primary `Guardar` at the right edge; sticky when the form is longer than the screen |
 | Edit in a `DetailScreen` | Top app bar action | `Editar` in the navigation bar, trailing | Header, at the right |
 | Secondary actions | Overflow menu of the top app bar | `...` menu in the navigation bar | Menu button in the header |
 | Confirmation | `AlertDialog`: dismissive, then confirming action at the right | Alert or confirmation dialog, destructive role | `AlertDialog`: `Cancelar`, then the confirming action at the right |

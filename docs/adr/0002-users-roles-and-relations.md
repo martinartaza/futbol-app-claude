@@ -39,10 +39,10 @@ erDiagram
     USER ||--o{ RATING : "gives"
     USER ||--o{ RATING : "receives"
     GROUP |o--o{ RATING : "scope"
-    POSITION ||--o{ RATING : "rated as"
-    POSITION ||--|{ SKILL : "has"
     RATING ||--|{ RATING_SCORE : "one per skill"
-    SKILL ||--o{ RATING_SCORE : "rated"
+    USER ||--o{ SELF_RATING : "rates themselves"
+    SELF_RATING ||--|{ SELF_RATING_SCORE : "one per skill"
+    USER ||--o{ PLAYER_POSITION : "plays"
 ```
 
 ### 1. One user, without user types
@@ -135,35 +135,59 @@ Each module that owns a context exposes its permission questions from its servic
 caller's relation to the context. Routers and other modules ask; they never read roles
 themselves. *Why*: when a rule changes, it changes in one function.
 
-### 9. Ratings: who rates whom, in which scope, in which position, per skill
+### 9. Ratings: who rates whom, in which scope, on which radar, per skill
 
 Module `ratings` owns:
 
-- `positions`: `outfield` and `goalkeeper`. Each position has its own skills;
-- `skills`: the configurable list of skills of each position (rows, not a fixed set);
-- `user_positions`: the positions a user plays (outfield, goalkeeper or both). A user
-  has one radar per position they play;
-- `ratings`: `rater_id`, `rated_id`, scope, `position`, timestamps; one current rating
-  per `(rater, rated, scope, position)` (unique constraint). Rating again **replaces**
-  the previous rating: its scores are overwritten, the average takes the new values
-  instead of the old ones, and the rated user's count of ratings does not grow (a
-  player who trains and gets faster is re-rated, not rated twice). The scope is general
-  or one group: a nullable `group_id` FK. A later scope (a tournament) adds its own nullable FK, with a check that
-  at most one scope column is set;
-- `rating_scores`: one value per `(rating, skill)`, and the skill belongs to the
-  rating's position (checked by the service and by a composite foreign key);
-- self-rating is a general rating with `rater_id = rated_id`.
+- **the radar catalogue, in code**: two radars, `outfield` and `goalkeeper`; each radar
+  has its **sides** (six, as the cards of EA Sports FC) and each side its **skills** with a **weight**, the
+  weights of one side adding up to 100. The catalogue is a declared list in the module,
+  not tables: adding a skill or changing a weight is an edit of a few files. Skill keys
+  are stable identifiers; their displayed names are text keys (ADR 0011);
+- `player_positions`: the positions a user plays (`goalkeeper`, `defender`,
+  `midfielder`, `forward`), as data of the player; `goalkeeper` is never combined with
+  the others. They give the player's **role**: goalkeeper when the only position is
+  `goalkeeper`, outfield otherwise. The role decides the radar shown and voted; the
+  values of the other radar are kept, hidden, so a player who switches role gets them
+  back. The birth year is personal
+  data of the person and lives on `users` (module `accounts`), as the name;
+- `radar_prompts`: one row per user once the radar step after the first sign-in was
+  closed, saved or skipped, so it appears once per user on every device;
+- `self_ratings`: one per `(user, radar)`, with `self_rating_scores`, one value per
+  skill. The self-rating **is not a rating**: it never enters an average. A user
+  without a self-rating reads the radar's default (50 on the outfield radar, a low
+  value on the goalkeeper radar, constants of the catalogue);
+- **history**: `self_rating_history` (and `rating_history` for ratings) appends one row
+  per save with every skill's value in one JSON column, keyed by skill, and the time,
+  so a skill added later does not change its shape. A later compression keeps one
+  snapshot per user, radar and month (`monthly_radars`: the self-rating, or the average
+  of the current ratings with their count, on the last day of the month) and deletes
+  the older rows; current ratings are never deleted (downsampling with retention);
+- `ratings`: `rater_id`, `rated_id`, scope, `radar`, timestamps; one current rating per
+  `(rater, rated, scope, radar)` (unique constraint), and `rater_id <> rated_id` (check).
+  Only contacts rate (the service asks `contacts`); public figures are the exception
+  below. Rating again **replaces** the previous rating: its scores are overwritten, the
+  average takes the new values instead of the old ones, and the rated user's count of
+  ratings does not grow (a player who trains and gets faster is re-rated, not rated
+  twice). The scope is general or one group: a nullable `group_id` FK. A later scope (a
+  tournament) adds its own nullable FK, with a check that at most one scope column is
+  set;
+- `rating_scores`: one integer value from 1 to 100 per `(rating, skill)`, a value for
+  **every skill** of the rating's radar (checked by the service against the
+  catalogue). Raters rate skills, never sides or positions.
 
-Averages are calculated per `(rated user, scope, position, skill)` as a Bayesian
-average (a weighted mean pulled towards a base value while there are few ratings). The
-`ratings` service exposes the calculation over any set of score rows, so the other
-rated subjects below reuse it.
+Averages are the **plain mean** of the current ratings per `(rated user, scope, radar,
+skill)`, always shown with the **count** of ratings beside it; without ratings the
+radar shows the default. A side's value is the weighted mean of its skills
+(a hierarchical composite indicator), calculated when read, so a changed weight applies
+to every player at once. The `ratings` service exposes the calculation over any set of
+score rows, so the other rated subjects below reuse it.
 
-A match registration states the position played that day; teams are compared outfield
-against outfield and goalkeeper against goalkeeper.
+A match registration states the radar played that day (outfield or in goal); teams are
+compared outfield against outfield and goalkeeper against goalkeeper.
 
 **Rated subjects without an account** keep their scores in the module that owns them,
-with the same `positions` and `skills`, never as a second kind of user:
+with the same radar catalogue, never as a second kind of user:
 
 - an external guest (module `groups`): a **group guest** that lives in the group and is
   reused week after week, with a name, the member who brings them, and that member's
@@ -188,9 +212,11 @@ Nothing is voted again and nothing is lost. This is the "claim a placeholder pro
 pattern of products where people are added before they have an account (for example,
 shared-expense apps).
 
-*Why*: the same player is rated differently in different groups and positions, the
+*Why*: the same player is rated differently in different groups and on each radar, the
 radar must draw any number of skills, and a goalkeeper's values are never mixed with an
-outfield player's. Keeping guests and public figures out of `users` preserves the single
+outfield player's. Among a group of friends every vote is known (votes are not
+anonymous), so the plain mean with its count tells more than an average pulled towards
+a base value. Keeping guests and public figures out of `users` preserves the single
 identity of section 1, and the claim carries a regular guest's history into their new
 account.
 
@@ -232,13 +258,18 @@ Good:
 - Notifications, feed posts and real-time updates hang off events, not off the code
   that changes relations.
 - Ratings per scope and any number of skills are part of the model from the start.
+- A skill or a weight changes with an edit of the catalogue, and sides are recalculated
+  for every player when read.
 
 Bad:
 
 - Each context repeats the members table and its change table: some duplication of
   shape across modules.
 - The outbox needs a consumer process and monitoring.
-- Bayesian averages need a base value and a weight, tuned with real data.
+- With few votes the mean moves a lot with each one; the count beside it says how much
+  to trust it.
+- A new skill leaves the existing ratings without a value for it until a job fills
+  them (a later requirement).
 
 ## Alternatives considered
 
@@ -254,8 +285,14 @@ Bad:
 - **An external relationship-based authorization service**: the same model as section
   8, run as a separate service; too much operation for one developer at this size.
 - **Skills stored as a fixed JSON object**: it froze the radar at six skills before.
-- **A goalkeeper flag on the player**: it never said whether the stored values were
-  goalkeeper or outfield skills.
+- **A goalkeeper flag on the player holding one set of values**: it never said whether
+  the stored values were goalkeeper or outfield skills.
+- **Skills as rows edited in the backoffice**: a weight changed by hand would change
+  every radar without review or tests.
+- **An average pulled towards a base value**: it hides the real votes of a small group
+  where every vote is known.
+- **The self-rating as one more rating**: it would weigh in the average a player's own
+  opinion of themselves.
 - **A "rated person" entity shared by users, guests and public figures**: one ratings
   table for all, at the cost of a second identity next to `users`, the duality that
   broke the previous version.
@@ -270,4 +307,6 @@ Bad:
 - Bill Karwin, *SQL Antipatterns* (2010): Polymorphic Associations.
 - G. Adomavicius and A. Tuzhilin, *Context-Aware Recommender Systems* (2011): ratings
   as (user, item, context, value).
+- OECD and JRC, *Handbook on Constructing Composite Indicators* (2008): weighted
+  aggregation of sub-indicators into an indicator.
 - Chris Richardson, microservices.io: Transactional Outbox pattern.

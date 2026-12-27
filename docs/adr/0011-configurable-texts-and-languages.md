@@ -32,8 +32,8 @@ superseded_by: null
   must not break an app built before its key existed.
 - Some texts are composed by the backend (push, notifications), so it must know each
   user's language.
-- Data created in the backoffice and shown in the apps (radar skills, award categories)
-  is shown in the user's language too.
+- Data created in the backoffice and shown in the apps (award categories) is shown in
+  the user's language too.
 - Fonts are bundled in the apps (ADR 0008 section 6).
 
 ## Decision
@@ -169,9 +169,9 @@ in one place; both edit the same overrides.
 
 ### 8. Translatable data
 
-Data created in the backoffice and shown in the apps (radar skills, award categories)
-keeps its displayed name as a map from language tag to text in one JSONB column
-(`{"es-AR": "Velocidad", "en": "Speed"}`), resolved with the same fallback of section
+Data created in the backoffice and shown in the apps (award categories) keeps its
+displayed name as a map from language tag to text in one JSONB column
+(`{"es-AR": "Goleador", "en": "Top scorer"}`), resolved with the same fallback of section
 1. What users write (posts, group names) is shown as written.
 
 *Why*: adding a language adds a key to the map, never a column or a migration.

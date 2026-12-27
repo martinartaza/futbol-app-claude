@@ -60,7 +60,7 @@ notifications.
 | [E06](E06-accounts-and-profile.md) | Accounts, social login and profile | done (`v0.6`) | Bootstrap |
 | [E07](E07-continuous-deployment-to-staging.md) | Continuous deployment to staging | done (`v0.7`) | Developer's plan |
 | [E08](E08-contacts-network.md) | Contacts network | done (`v0.8`) | Previous app |
-| [E09](E09-player-radar.md) | Player radar | idea | Previous app |
+| [E09](E09-player-radar.md) | Player radar | in progress | Previous app |
 | [E10](E10-notifications-and-live-updates.md) | Notifications | idea | Previous app |
 | | **First store release, `1.1.0`** (ADR 0004 section 6) | | |
 | [E11](E11-groups.md) | Groups | idea | Previous app |
